@@ -125,7 +125,7 @@ export function SearchResultMessage({displayOptions}: SearchResultMessageProps) 
     return (
         <div
             ref={messageRef}
-            className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-800 px-6 py-3 rounded-lg shadow-lg border border-gray-200 z-50 animate-blink"
+            className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-surface text-ink px-6 py-3 rounded-lg shadow-lg border border-line z-50 animate-blink"
         >
             {messageParts.map((part, index) => {
                 let className = "";
@@ -134,7 +134,7 @@ export function SearchResultMessage({displayOptions}: SearchResultMessageProps) 
                 } else if (part.type === 'inconsistency') {
                     className = "font-semibold text-highlight-inconsistency-text ";
                 } else {
-                    className = "text-gray-800 ";
+                    className = "text-ink ";
                 }
 
                 return (

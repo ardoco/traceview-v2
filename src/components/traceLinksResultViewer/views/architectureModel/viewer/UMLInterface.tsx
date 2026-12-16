@@ -45,7 +45,7 @@ export default function UMLInterfaceNode({usedInterface, position, setTooltip, s
                 fontSize="12"
                 fontFamily="sans-serif"
                 textAnchor="middle"
-                fill={isTraceLinkHighlighted ? "var(--color-highlight-tracelink)" : isInconsistencyHighlighted ? "var(--color-highlight-inconsistency)" : hovered ? "#00876c" : "black"}
+                fill={isTraceLinkHighlighted ? "var(--color-highlight-tracelink-text)" : isInconsistencyHighlighted ? "var(--color-highlight-inconsistency-text)" : hovered ? "var(--color-accent)" : "var(--color-ink-muted)"}
                 fontWeight={(hovered || isTraceLinkHighlighted || isInconsistencyHighlighted) ? "bold" : "normal"}
                 style={{userSelect: 'none', cursor: 'default'}}
                 onMouseEnter={(e) => {

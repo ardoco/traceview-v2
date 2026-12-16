@@ -75,11 +75,11 @@ function MultiStepFormLoadProject() {
         <div className="content-center flex flex-col w-full mt-8">
             <StepContainer>
                 {/* Heading */}
-                <h2 className="text-3xl font-bold text-black mb-4">
+                <h2 className="text-[1.625rem] font-semibold leading-tight text-ink mb-4">
                     {steps[currentStep].title}
                 </h2>
                 {/* Description */}
-                <p className="text-base leading-relaxed text-black-700 mb-8">
+                <p className="text-base leading-relaxed text-ink-muted mb-8">
                     {steps[currentStep].description}
                 </p>
 

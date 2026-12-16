@@ -115,15 +115,15 @@ export default function UMLViewer({umlComponents, umlEdges}: UMLViewerProps) {
                         // the svg fills this container, so clamp the tooltip to the container size
                         left: `min(calc(100% - 240px), ${tooltip.x}px)`,
                         top: `min(calc(100% - 150px), ${tooltip.y}px)`,
-                        background: 'white',
-                        border: '1px solid #ccc',
+                        background: 'var(--color-surface-2)',
+                        border: '1px solid var(--color-line-strong)',
                         borderRadius: '8px',
                         padding: '12px 16px',
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+                        boxShadow: '0 4px 12px rgb(0 0 0 / 0.4)',
                         zIndex: 1000,
                         pointerEvents: 'none',
                         maxWidth: 240,
-                        fontFamily: 'sans-serif',
+                        fontFamily: 'inherit',
                     }}>
                     {tooltip.content}
                 </div>

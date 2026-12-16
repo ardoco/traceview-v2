@@ -32,12 +32,12 @@ export default function ManualInputSection({onReset}: Props) {
     };
 
     return (
-        <div className=" bg-white w-full max-w-4xl p-6 rounded-lg border border-gray-100">
-            <h4 className="text-md font-semibold text-gray-800 mb-4 text-center">Edit Configuration Parameters</h4>
+        <div className="bg-surface w-full max-w-4xl p-6 rounded-lg border border-line">
+            <h4 className="text-md font-semibold text-ink mb-4 text-center">Edit Configuration Parameters</h4>
             <div className="flex justify-end mb-4">
 
                 {/*Download File Button*/}
-                <div className="flex items-center px-3 mr-1 hover:bg-red-500">
+                <div className="flex items-center px-3 mr-1 hover:bg-danger-dim">
                     <DownLoadFileComponent
                         fileName="ardoco_configuration.json"
                         prepareDataToExport={() => {
@@ -50,7 +50,7 @@ export default function ManualInputSection({onReset}: Props) {
                 {/*Reset Configuration Button*/}
                 <Button
                     onClick={onReset}
-                    className="px-3 py-1.5 bg-gray-200 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-300 transition-colors duration-200"
+                    className="px-3 py-1.5 bg-surface-3 text-ink rounded-lg text-sm font-semibold hover:bg-line-strong transition-colors duration-200"
                 >
                     Reset to Default
                 </Button>
@@ -59,9 +59,9 @@ export default function ManualInputSection({onReset}: Props) {
                 {formData.traceLinkConfiguration && Object.keys(formData.traceLinkConfiguration).length > 0 ? (
                     Object.entries(formData.traceLinkConfiguration).map(([key, value]) => (
                         <div key={key}
-                             className="flex flex-col sm:flex-row items-start sm:items-center py-2 border-b border-gray-100 last:border-b-0">
+                             className="flex flex-col sm:flex-row items-start sm:items-center py-2 border-b border-line last:border-b-0">
                             <label htmlFor={`config-${key}`}
-                                   className="font-medium text-gray-700 w-full sm:w-1/2 shrink-0 pr-4">
+                                   className="font-medium text-ink w-full sm:w-1/2 shrink-0 pr-4">
                                 {formatKey(key)}:
                             </label>
                             <div className="w-full sm:w-1/2">
@@ -74,7 +74,7 @@ export default function ManualInputSection({onReset}: Props) {
                         </div>
                     ))
                 ) : (
-                    <p className="text-center text-gray-500 italic">No custom settings loaded.</p>
+                    <p className="text-center text-ink-muted italic">No custom settings loaded.</p>
                 )}
             </div>
         </div>

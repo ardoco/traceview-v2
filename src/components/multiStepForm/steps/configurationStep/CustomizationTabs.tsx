@@ -12,7 +12,7 @@ export default function CustomizationTabs({
                                               setMethod
                                           }: Props) {
     return (
-        <div className="flex justify-center mb-6 border-b border-gray-200 w-full max-w-md">
+        <div className="flex justify-center mb-6 border-b border-line w-full max-w-md">
             <CustomizationTabButton
                 currentMethod={currentMethod}
                 targetMethod={ConfigurationMethod.FILE_UPLOAD}
@@ -41,8 +41,8 @@ function CustomizationTabButton({currentMethod, targetMethod, setMethod, descrip
         <button
             className={clsx(
                 "px-6 py-3 font-medium transition-colors duration-200",
-                currentMethod === targetMethod ? 'text-blau-500 border-b-2 border-blau-500'
-                    : 'text-gray-600 hover:text-gray-800'
+                currentMethod === targetMethod ? 'text-accent border-b-2 border-accent'
+                    : 'text-ink-muted hover:text-ink'
             )}
             onClick={() => setMethod(targetMethod)}
         >

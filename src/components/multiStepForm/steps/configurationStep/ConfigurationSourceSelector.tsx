@@ -42,8 +42,8 @@ function ConfigurationButton({onClick, isActive, title}: ConfigurationButtonProp
     return (
         <Headless.Button
             className={clsx(
-                "px-6 py-3 rounded-lg border shadow-xs hover:shadow-md hover:border-blau-500  cursor-pointer",
-                isActive ? 'border-blau-500 border-2' : "border-gray-200"
+                "px-6 py-3 rounded-lg border hover:border-accent  cursor-pointer",
+                isActive ? 'border-accent border-2' : "border-line"
             )}
             onClick={onClick}
         >

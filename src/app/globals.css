@@ -4,107 +4,151 @@
 
 @theme {
     /*
-      Colors aligned with ardoco.de (https://ardoco.de, :root in its main stylesheet).
-      gruen is based on the ardoco.de teal (#4ec2e0), blau on its azure (#7aa2f7).
-      Darker shades keep the same hue and are chosen so that blau-400/500/600 reach
-      WCAG AA (>= 4.5:1) as text on white and with white text on top.
+      Design tokens of the ARDoCo website (https://ardoco.de, src/styles/tokens.css).
+      Dark only: neutral surfaces, one muted teal accent for links, the current/selected
+      state and focus, and depth from borders rather than colour or glow.
     */
-    --color-gruen-100: #092b34;
-    --color-gruen-200: #0f4857;
-    --color-gruen-300: #156579;
-    --color-gruen-400: #1a7b93;
-    --color-gruen-500: #1d8aa5;
-    --color-gruen-600: #4ec2e0;
-    --color-gruen-700: #8ed9ee;
-    --color-gruen-800: #b1e4f1;
-    --color-gruen-900: #dcf3f9;
-    --color-gruen: #1d8aa5;
 
-    --color-blau-100: #0c1831;
-    --color-blau-200: #142852;
-    --color-blau-300: #1f3c7a;
-    --color-blau-400: #274c9b;
-    --color-blau-500: #2d58b4;
-    --color-blau-600: #3363cc;
-    --color-blau-700: #7aa2f7;
-    --color-blau-800: #a8c3fb;
-    --color-blau-900: #d9e4fd;
-    --color-blau: #2d58b4;
+    /* surfaces */
+    --color-page: #0c0d10;
+    --color-surface: #121418;
+    --color-surface-2: #171a1f;
+    --color-surface-3: #1d2127;
+    --color-line: rgb(255 255 255 / 8%);
+    --color-line-strong: rgb(255 255 255 / 15%);
 
-    /* Dark surface and text colors of the ardoco.de header and footer */
-    --color-ardoco-bg: #0b0e13;
-    --color-ardoco-surface: #171d28;
-    --color-ardoco-border: #ffffff17;
-    --color-ardoco-text: #eceff4;
-    --color-ardoco-muted: #a3adbe;
-    --color-ardoco-accent: #4ec2e0;
-    --color-ardoco-accent-strong: #8ed9ee;
+    /* ink */
+    --color-ink: #e6e8eb;
+    --color-ink-muted: #a7adb7;
+    --color-ink-faint: #8c939e;
 
-    --color-black-100: #000000;
-    --color-black-200: #000000;
-    --color-black-300: #000000;
-    --color-black-400: #000000;
-    --color-black-500: #000000;
-    --color-black-600: #333333;
-    --color-black-700: #666666;
-    --color-black-800: #999999;
-    --color-black-900: #cccccc;
-    --color-black: #000000;
+    /* accent: base / strong / line / dim; on-accent is text on an accent fill */
+    --color-accent: #7dbfcf;
+    --color-accent-strong: #b2dbe5;
+    --color-accent-line: rgb(125 191 207 / 40%);
+    --color-accent-dim: rgb(125 191 207 / 9%);
+    --color-on-accent: #0c0d10;
 
-    --color-maigruen-100: #182100;
-    --color-maigruen-200: #304100;
-    --color-maigruen-300: #486200;
-    --color-maigruen-400: #608300;
-    --color-maigruen-500: #77a200;
-    --color-maigruen-600: #abe900;
-    --color-maigruen-700: #c8ff2f;
-    --color-maigruen-800: #daff74;
-    --color-maigruen-900: #edffba;
-    --color-maigruen: #77a200;
+    /* status colours, calmed to sit next to the accent */
+    --color-warn: #d9a35b;
+    --color-danger: #e0857c;
+    --color-danger-strong: #f0aaa3;
+    --color-danger-dim: rgb(224 133 124 / 12%);
+    --color-success: #8cc59a;
 
-    --color-lila-100: #200319;
-    --color-lila-200: #410631;
-    --color-lila-300: #610a4a;
-    --color-lila-400: #820d63;
-    --color-lila-500: #a3107c;
-    --color-lila-600: #df16a9;
-    --color-lila-700: #ed4ac2;
-    --color-lila-800: #f386d6;
-    --color-lila-900: #f9c3eb;
-    --color-lila: #a3107c;
+    /*
+      Highlight colours of the result views. They carry meaning and must stay apart:
+        tracelink      a calm azure (the old blau), not the UI accent
+        inconsistency  the website's warn amber
+        source         the element that was clicked last
+      The plain variants are opaque fills (sentence rows, model nodes); the -text variants
+      are the strong tone for text, outlines, edges and small marks.
+    */
+    --color-highlight-tracelink: #26324a;
+    --color-highlight-tracelink-text: #8fb0ea;
+    --color-highlight-inconsistency: #3a2f1f;
+    --color-highlight-inconsistency-text: #d9a35b;
+    --color-highlight-none: var(--color-surface);
+    --color-highlight-source: var(--color-ink-muted);
 
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
+    /* geometry: the website uses only 4px and 8px */
+    --radius-sm: 4px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
 
-    /* Space Grotesk and JetBrains Mono as on ardoco.de; the variables are set by next/font in layout.tsx */
-    --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
-    --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", SFMono-Regular, monospace;
+    /* motion */
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 
-    --color-highlight-tracelink: var(--color-blau-800);
-    /*--color-highlight-inconsistency: var(--color-lila-900);*/
-    --color-highlight-inconsistency: #e0d2b2; /*complementary of blau-800*/
-    --color-highlight-none: var(--color-white);
-    --color-highlight-tracelink-text: var(--color-blau-400);
-    /*--color-highlight-inconsistency-text:  var(--color-lila-600);*/
-    --color-highlight-inconsistency-text: #887038; /*complementary of blau-400*/
-    --color-highlight-source: var(--color-black-700);
+    /* System UI for text and headings; JetBrains Mono (set by next/font in layout.tsx) for code and identifiers */
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
+    :root {
+        color-scheme: dark;
+    }
+
+    /*
+      Tailwind CSS v4 defaults the border colour to `currentColor`; keep the hairline
+      default so that bare `border` utilities stay subtle.
+    */
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--color-line, currentColor);
+    }
+
+    body {
+        background-color: var(--color-page);
+        color: var(--color-ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3, h4 {
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline-color: var(--color-accent);
+    }
+
+    code, kbd, pre, samp {
+        font-family: var(--font-mono);
+    }
+
+    ::selection {
+        background-color: var(--color-accent-line);
+    }
+}
+
+/*
+  Form controls of @tailwindcss/forms on the dark surfaces. In the components layer so that
+  they override the plugin's base styles while utilities still override them.
+*/
+@layer components {
+    [type='text'], [type='url'], [type='search'], [type='email'], [type='number'],
+    input:where(:not([type])), select, textarea {
+        background-color: var(--color-surface);
+        border-color: var(--color-line-strong);
+        color: var(--color-ink);
+    }
+
+    [type='text']:focus, [type='url']:focus, [type='search']:focus, [type='email']:focus, [type='number']:focus,
+    input:where(:not([type])):focus, select:focus, textarea:focus {
+        border-color: var(--color-accent);
+        --tw-ring-color: var(--color-accent);
+    }
+
+    ::placeholder {
+        color: var(--color-ink-faint);
+    }
+
+    [type='checkbox'], [type='radio'] {
+        color: var(--color-accent);
+    }
+
+    /* unchecked only: the plugin fills checked controls with currentColor */
+    [type='checkbox']:not(:checked), [type='radio']:not(:checked) {
+        background-color: var(--color-surface);
+        border-color: var(--color-line-strong);
+    }
+
+    [type='checkbox']:focus, [type='radio']:focus {
+        --tw-ring-color: var(--color-accent);
+        --tw-ring-offset-color: var(--color-page);
+    }
+
+    option {
+        background-color: var(--color-surface);
+        color: var(--color-ink);
     }
 }
 

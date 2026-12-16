@@ -34,7 +34,7 @@ export default function DragAndDrop({handleFilesChangeAction, singleFileUpload =
         <div className={'grow'}>
             <div
                 className={`rounded-lg content-center border-2 border-dashed w-full p-5 mx-auto text-center ${
-                    dragActive ? "border-blau-400" : "border-gray-300"
+                    dragActive ? "border-accent" : "border-line-strong"
                 }`}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
@@ -53,10 +53,10 @@ export default function DragAndDrop({handleFilesChangeAction, singleFileUpload =
 
                 {!singleFileUpload ? (
                         <div>
-                            <p className="text-gray-700">Drag and drop files here or</p>
+                            <p className="text-ink">Drag and drop files here or</p>
                             <button
                                 onClick={() => inputRef.current?.click()}
-                                className="text-gray-700 text-center py-2.5 px-5 inline-block my-0.5 mx-1 cursor-pointer"
+                                className="text-ink text-center py-2.5 px-5 inline-block my-0.5 mx-1 cursor-pointer"
                             >
                                 Select Files
                             </button>
@@ -65,7 +65,7 @@ export default function DragAndDrop({handleFilesChangeAction, singleFileUpload =
                     (
                         <button
                             onClick={() => inputRef.current?.click()}
-                            className="text-gray-700 text-center px-5 inline-block my-0.5 mx-1 cursor-pointer"
+                            className="text-ink text-center px-5 inline-block my-0.5 mx-1 cursor-pointer"
                         >
                             Drop file here or select
                         </button>

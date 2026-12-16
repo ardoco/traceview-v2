@@ -41,14 +41,14 @@ export default function TooltipInstruction({
                     if (e.key === "Escape") setOpen(false);
                 }}
                 onBlur={() => setOpen(false)}
-                className="w-6 h-6 rounded-full bg-gray-300 text-black text-center cursor-pointer leading-6 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blau-500"
+                className="w-6 h-6 rounded-full bg-line-strong text-ink text-center cursor-pointer leading-6 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
                 ?
             </button>
             <div
                 id={tooltipId}
                 role="tooltip"
-                className={`absolute bottom-8 right-0 w-64 text-sm text-white bg-black/80 p-3 rounded-md transition-opacity duration-300 pointer-events-none group-hover:opacity-100 ${open ? "opacity-100" : "opacity-0"}`}
+                className={`absolute bottom-8 right-0 w-64 text-sm text-ink bg-surface-3 border border-line-strong p-3 rounded-md transition-opacity pointer-events-none group-hover:opacity-100 ${open ? "opacity-100" : "opacity-0"}`}
             >
                 <strong className="block font-semibold mb-2">{title}</strong>
                 {instructions.map((inst, idx) => (

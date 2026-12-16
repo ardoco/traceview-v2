@@ -53,39 +53,39 @@ export default function EditApiAddressModal({isOpen, onClose}: EditApiAddressMod
 
     return (
         <Dialog as="div" className="relative z-[100]" open={isOpen} onClose={handleClose}>
-            <div className="fixed inset-0 bg-black/30"/>
+            <div className="fixed inset-0 bg-black/60"/>
             <div className="fixed inset-0 overflow-y-auto">
                 <div className="flex min-h-full items-center justify-center p-4 text-center">
                     <DialogPanel
-                        className="w-full max-w-md transform overflow-hidden rounded-lg bg-white p-6 text-left align-middle shadow-xl transition-all">
-                        <DialogTitle as="h3" className="text-lg font-medium leading-6 text-gray-900">
+                        className="w-full max-w-md transform overflow-hidden rounded-lg border border-line bg-surface p-6 text-left align-middle shadow-xl transition-all">
+                        <DialogTitle as="h3" className="text-lg font-medium leading-6 text-ink">
                             Edit API Server Address
                         </DialogTitle>
                         <div className="mt-4">
-                            <p className="text-sm text-gray-600">
+                            <p className="text-sm text-ink-muted">
                                 Enter the base URL for the ARDoCo REST API.
                             </p>
                             <input
                                 type="url"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                className="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-blau-500 focus:ring-blau-500 sm:text-sm"
+                                className="mt-2 block w-full rounded-md border-line-strong focus:border-accent focus:ring-accent sm:text-sm"
                             />
 
                             {warningMessage && (
-                                <p className="mt-2 text-sm text-red-600">
+                                <p className="mt-2 text-sm text-danger">
                                     {warningMessage}
                                 </p>
                             )}
                         </div>
                         <div className="mt-6 flex justify-end gap-x-3">
                             <button type="button"
-                                    className="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+                                    className="rounded-md bg-surface-2 px-4 py-2 text-sm font-medium text-ink hover:bg-surface-3"
                                     onClick={handleClose}>
                                 Cancel
                             </button>
                             <button type="button"
-                                    className="rounded-md bg-blau-500 px-4 py-2 text-sm font-medium text-white hover:bg-blau-400 focus:outline-hidden"
+                                    className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-strong focus:outline-hidden"
                                     onClick={handleSave}>
                                 Save
                             </button>

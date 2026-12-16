@@ -23,7 +23,7 @@ export default function DownloadFileComponent({fileName, prepareDataToExport, ti
 
     return (
         <Button onClick={handleDownloadClick}
-                className="text-gray-700 hover:text-gray-500 p-1.5 -mr-2"
+                className="text-ink hover:text-ink-muted p-1.5 -mr-2"
                 title={title}>
             <ArrowDownTrayIcon className="h-4"/>
         </Button>

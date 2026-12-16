@@ -175,11 +175,11 @@ export default function MultiStepFormNewProject() {
         <div className="content-center flex flex-col w-full mt-8">
             <StepContainer>
                 {/* Heading */}
-                <h2 className="text-3xl font-bold text-black mb-4">
+                <h2 className="text-[1.625rem] font-semibold leading-tight text-ink mb-4">
                     {steps[currentStep].title}
                 </h2>
                 {/* Description */}
-                <p className="text-base leading-relaxed text-black-700 mb-8">
+                <p className="text-base leading-relaxed text-ink-muted mb-8">
                     {steps[currentStep].description}
                 </p>
 
@@ -236,22 +236,22 @@ export function ErrorModalFileUpload({isOpen, message, onClose}: {
 
     return (<Dialog as="div" className="relative z-[100]" open={isOpen} onClose={() => { /* Do nothing on overlay click */
     }}>
-        <div className="fixed inset-0 bg-black/30"/>
+        <div className="fixed inset-0 bg-black/60"/>
         <div className="fixed inset-0 overflow-y-auto">
             <div className="flex min-h-full items-center justify-center p-4 text-center">
                 <DialogPanel
-                    className="w-full max-w-md transform overflow-hidden rounded-lg bg-white p-6 text-left align-middle shadow-xl">
-                    <DialogTitle as="h3" className="text-lg font-medium leading-6 text-red-600">
+                    className="w-full max-w-md transform overflow-hidden rounded-lg border border-line bg-surface p-6 text-left align-middle shadow-xl">
+                    <DialogTitle as="h3" className="text-lg font-medium leading-6 text-danger">
                         An Error Occurred
                     </DialogTitle>
                     <div className="mt-4">
-                        <p className="text-sm text-gray-700">
+                        <p className="text-sm text-ink">
                             {message}
                         </p>
                     </div>
                     <div className="mt-6 flex justify-end gap-x-3">
                         <button type="button"
-                                className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                                className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-strong"
                                 onClick={onClose}>
                             Okay
                         </button>

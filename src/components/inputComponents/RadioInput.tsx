@@ -47,8 +47,8 @@ export default function MultiOptionSelectWithInfo({
                     key={traceLinkType.name}
                     className={clsx("flex items-center gap-3 p-3 border rounded-lg",
                         checkCanBeSelected(traceLinkType) ?
-                            "shadow-xs border-gray-200 cursor-pointer hover:shadow-sm"
-                            : "border-gray-50 cursor-not-allowed")
+                            "border-line cursor-pointer hover:border-line-strong"
+                            : "border-line cursor-not-allowed")
                     }
                 >
                     {/* Radio Input */}
@@ -59,12 +59,12 @@ export default function MultiOptionSelectWithInfo({
                         checked={selectedValue?.name === traceLinkType.name}
                         onChange={() => handleOptionChange(traceLinkType)}
                         disabled={!checkCanBeSelected(traceLinkType)}
-                        className="h-4 w-4 shrink-0 text-blau-500 focus:ring-blau-500 rounded-full border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="h-4 w-4 shrink-0 text-accent focus:ring-accent rounded-full border-line-strong disabled:opacity-50 disabled:cursor-not-allowed"
                     />
 
                     <span
                         className={`block text-sm font-medium ${
-                            checkCanBeSelected(traceLinkType) ? "text-gray-800" : "text-gray-400"
+                            checkCanBeSelected(traceLinkType) ? "text-ink" : "text-ink-faint"
                         }`}
                     >
                         {traceLinkType.name + " (" + traceLinkType.alternative_name + ")"}

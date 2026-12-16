@@ -12,7 +12,7 @@ export default function ACMLink({diagonal, link, isHighlighted}: ACMLinkProps) {
         <path
             d={diagonal(link)!}
             fill="none"
-            stroke={isHighlighted ? "var(--color-highlight-tracelink)" : "#D3D3D3"}
+            stroke={isHighlighted ? "var(--color-highlight-tracelink-text)" : "var(--color-line-strong)"}
             strokeWidth={isHighlighted ? 4 : 1.5}
         />
     );

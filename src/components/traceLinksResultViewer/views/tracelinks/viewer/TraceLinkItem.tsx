@@ -28,8 +28,8 @@ export function TraceLinkItem({link, showCode, showModel, showSentence}: TraceLi
             <button
                 type="button"
                 aria-pressed={isHighlighted}
-                className={clsx("block w-full text-left p-2 border rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blau-500",
-                    isHighlighted ? "bg-highlight-tracelink" : "bg-highlight-none hover:bg-gray-100",
+                className={clsx("block w-full text-left p-2 border rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    isHighlighted ? "bg-highlight-tracelink" : "bg-highlight-none hover:bg-surface-2",
                     isSource && "border-2 border-highlight-tracelink-text shadow-highlight-tracelink-text",
                 )}
                 onClick={() => {

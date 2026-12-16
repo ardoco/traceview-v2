@@ -19,7 +19,7 @@ export function ResultDisplay({id, traceLinkType, displayOptions}: ResultDisplay
     const panelsToRender = displayOptions.slice(0, 3);
 
     return (
-        <div className="bg-white z-1 relative h-full">
+        <div className="bg-page z-1 relative h-full">
 
             {/*panel*/}
             <Group orientation="horizontal" className="h-full">
@@ -33,7 +33,7 @@ export function ResultDisplay({id, traceLinkType, displayOptions}: ResultDisplay
                             id={id}
                             traceLinkType={traceLinkType}
                         />
-                        {index !== panelsToRender.length - 1 && <Separator className="w-0.5 bg-gruen"/>}
+                        {index !== panelsToRender.length - 1 && <Separator className="w-0.5 bg-line-strong"/>}
                     </React.Fragment>
                 ))}
             </Group>

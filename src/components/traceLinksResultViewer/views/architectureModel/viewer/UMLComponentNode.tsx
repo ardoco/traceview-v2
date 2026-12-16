@@ -131,7 +131,7 @@ export default function UMLNode({component, position}: UMLNodeProps) {
                 fill={`url(#${gradientId})`}
                 stroke={isSource && isTraceLinkHighlighted ? "var(--color-highlight-tracelink-text)" :
                     isSource && isInconsistencyHighlighted ? "var(--color-highlight-inconsistency-text)" :
-                        "#4b5563"
+                        "var(--color-ink-faint)"
                 }
                 strokeWidth={isSource ? 3 : 1}
             />
@@ -141,6 +141,7 @@ export default function UMLNode({component, position}: UMLNodeProps) {
                 y={lineHeight}
                 textAnchor="middle"
                 fontSize={fontSize}
+                fill="var(--color-ink-muted)"
             >
                 {"<<component>>"}
             </text>
@@ -154,6 +155,7 @@ export default function UMLNode({component, position}: UMLNodeProps) {
                     fontSize={fontSize}
                     fontFamily={fontFamily}
                     fontWeight="bold"
+                    fill="var(--color-ink)"
                 >
                     {line}
                 </text>
@@ -161,9 +163,9 @@ export default function UMLNode({component, position}: UMLNodeProps) {
 
             {/* UML component symbol (top-right corner) */}
             <g transform={`translate(${calculatedWidth - 16}, 6)`}>
-                <rect width={10} height={14} fill="white" stroke="black"/>
-                <rect y={2} x={-4} width={8} height={3} fill="white" stroke="black"/>
-                <rect y={7} x={-4} width={8} height={3} fill="white" stroke="black"/>
+                <rect width={10} height={14} fill="var(--color-surface)" stroke="var(--color-ink-muted)"/>
+                <rect y={2} x={-4} width={8} height={3} fill="var(--color-surface)" stroke="var(--color-ink-muted)"/>
+                <rect y={7} x={-4} width={8} height={3} fill="var(--color-surface)" stroke="var(--color-ink-muted)"/>
             </g>
         </g>
     );

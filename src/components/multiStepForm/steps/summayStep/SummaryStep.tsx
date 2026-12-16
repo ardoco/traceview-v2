@@ -19,7 +19,7 @@ export default function SummaryStep() {
 
     const displayConfig = (config: TraceLinkConfiguration | null) => {
         if (!config || Object.keys(config).length === 0) {
-            return <p className="text-sm text-gray-500 italic">No configuration details available.</p>;
+            return <p className="text-sm text-ink-muted italic">No configuration details available.</p>;
         }
         const configEntries = Object.entries(config);
         const visibleEntries = isConfigExpanded ? configEntries : configEntries.slice(0, 3);
@@ -28,8 +28,8 @@ export default function SummaryStep() {
             <div className="flex flex-col space-y-1">
                 {visibleEntries.map(([key, value]) => (
                     <div key={key} className="flex text-sm">
-                        <span className="font-medium text-gray-700 w-2/5 shrink-0">{formatKey(key)}:</span>
-                        <span className="text-gray-700 w-3/5 text-wrap text-ellipsis ml-2 break-all">
+                        <span className="font-medium text-ink w-2/5 shrink-0">{formatKey(key)}:</span>
+                        <span className="text-ink w-3/5 text-wrap text-ellipsis ml-2 break-all">
                             {String(value) === "" ? "Default/Empty" : String(value)}
                         </span>
                     </div>
@@ -37,7 +37,7 @@ export default function SummaryStep() {
                 {configEntries.length > 3 && (
                     <button
                         onClick={() => setIsConfigExpanded(!isConfigExpanded)}
-                        className="text-blau-500 hover:text-blau-400 text-sm mt-2 self-start"
+                        className="text-accent hover:text-accent-strong text-sm mt-2 self-start"
                     >
                         {isConfigExpanded ? 'See Less' : 'See More'}
                     </button>
@@ -47,7 +47,7 @@ export default function SummaryStep() {
     };
 
     return (
-        <div className="bg-gray-100 p-4 rounded-lg shadow-xs border border-gray-300 mb-4">
+        <div className="bg-surface p-4 rounded-lg border border-line mb-4">
             <SummaryItem
                 label={"Project Name"}
                 inlineValue={formData.projectName}
@@ -70,7 +70,7 @@ export default function SummaryStep() {
             ))}
 
             <SummaryItem label={"Configuration"} marginBottom={2}/>
-            <div className="p-3 bg-white rounded-md border border-gray-200">
+            <div className="p-3 bg-surface rounded-md border border-line">
                 {displayConfig(formData.traceLinkConfiguration)}
             </div>
 
@@ -86,7 +86,7 @@ interface SummaryItemProps {
 
 function SummaryItem({label, inlineValue, marginBottom = 2}: SummaryItemProps) {
     return (
-        <h3 className={`text-md font-semibold text-gray-800  mb-${marginBottom}`}>
+        <h3 className={`text-md font-semibold text-ink  mb-${marginBottom}`}>
             {label}:
             {inlineValue && <span className="text-grey-700 font-medium text-sm ml-2">{inlineValue}</span>}
         </h3>

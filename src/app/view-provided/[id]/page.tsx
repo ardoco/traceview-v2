@@ -135,7 +135,7 @@ function ErrorDisplay({message, onRetry, retryAllowed}: {
     const {controller} = useNavigation();
 
     return (
-        <div className="w-full bg-gray-100 text-gray-700 p-3 text-center font-semibold border-gray-300 animate-fade-in">
+        <div className="w-full bg-surface-2 text-ink p-3 text-center font-semibold border-line-strong animate-fade-in">
             {message}
             {retryAllowed && (
                 <Button

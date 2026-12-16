@@ -20,7 +20,7 @@ export function showInterfaceTooltip(
                     style={{
                         fontSize: "14px",
                         lineHeight: "1.4",
-                        color: "#333",
+                        color: "var(--color-ink)",
                     }}
                 >
                     <div style={{fontWeight: "bold", marginBottom: 4}}>

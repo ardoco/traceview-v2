@@ -35,9 +35,9 @@ export default function DroppedFile({
 
     return (
         <div
-            className="flex flex-row items-center w-full border border-gray-300 rounded-lg px-4 py-2 mb-2 shadow-xs bg-white mt-2">
+            className="flex flex-row items-center w-full border border-line-strong rounded-lg px-4 py-2 mb-2 bg-surface mt-2">
             <div
-                className="flex-1 truncate text-sm font-medium text-gray-700"
+                className="flex-1 truncate text-sm font-medium text-ink"
                 title={file.name}
             >
                 {file.name}
@@ -56,7 +56,7 @@ export default function DroppedFile({
                 onClick={onDelete}
                 aria-label={`Remove ${file.name}`}
                 title="Remove file"
-                className="text-red-600 hover:text-red-800 transition-colors"
+                className="text-danger hover:text-danger-strong transition-colors"
             >
                 X
             </Button>

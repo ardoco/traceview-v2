@@ -40,9 +40,9 @@ export default function ResultPanel({
             collapsedSize={0}
         >
             {/*drop down*/}
-            <div className="sticky top-0 flex bg-white">
+            <div className="sticky top-0 flex bg-page">
                 <Select value={selectedPanel} onChange={(e) => handleOptionChange(e.target.value as DisplayOption)}
-                        className="border-none grow focus:ring-2 focus:ring-gruen focus:outline-hidden">
+                        className="border-none grow focus:ring-2 focus:ring-accent focus:outline-hidden">
                     {displayOptions
                         .map((option) => (
                             <option key={option} value={option}>

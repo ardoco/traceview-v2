@@ -25,8 +25,8 @@ const HOVERED_LOLLIPOP_RADIUS = 8;
 
 const DEFAULT_STROKE_WIDTH = 1.5;
 const HOVER_STROKE_WIDTH = 2.5;
-const DEFAULT_STROKE_COLOR = "black";
-const HOVER_COLOR = "var(--color-black-700)";
+const DEFAULT_STROKE_COLOR = "var(--color-ink-faint)";
+const HOVER_COLOR = "var(--color-ink)";
 
 const STROKE_DASH_ARRAY = "4";
 

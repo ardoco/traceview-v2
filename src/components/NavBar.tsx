@@ -34,7 +34,7 @@ export function ArdocoLogo({onClick}: ArdocoLogoProps) {
     return (
         <Link
             href={href}
-            className="inline-flex items-center gap-2 font-mono font-semibold tracking-tight text-ardoco-text hover:text-ardoco-accent"
+            className="inline-flex items-center gap-2 font-semibold tracking-tight text-ink transition-colors hover:text-accent-strong"
             onClick={handleClick}
         >
             <Image
@@ -42,7 +42,7 @@ export function ArdocoLogo({onClick}: ArdocoLogoProps) {
                 src="/ardoco-logo.png"
                 width={480}
                 height={600}
-                className="h-7 w-auto rounded-md"
+                className="h-7 w-auto rounded-sm"
             />
             <span>ARDoCo TraceView</span>
         </Link>
@@ -52,11 +52,11 @@ export function ArdocoLogo({onClick}: ArdocoLogoProps) {
 function ApiAddressDisplay({apiAddress, onEdit}: { apiAddress: string | null, onEdit: () => void }) {
     return (
         <div
-            className="flex min-w-0 items-center gap-x-2 rounded-full border border-white/15 bg-ardoco-surface px-3 py-1 hover:border-white/30">
-            <span className="min-w-0 truncate text-ardoco-muted" title={apiAddress ?? "loading"}>
-                Connected API: <span className="font-semibold text-ardoco-text">{apiAddress ?? "loading"}</span>
+            className="flex min-w-0 items-center gap-x-2 rounded-lg border border-line bg-surface px-3 py-1 transition-colors hover:border-accent-line">
+            <span className="min-w-0 truncate text-ink-muted" title={apiAddress ?? "loading"}>
+                Connected API: <span className="font-mono text-[0.8125rem] text-ink">{apiAddress ?? "loading"}</span>
             </span>
-            <button type="button" onClick={onEdit} className="shrink-0 text-ardoco-muted hover:text-ardoco-accent">
+            <button type="button" onClick={onEdit} className="shrink-0 text-ink-muted transition-colors hover:text-accent">
                 <span className="sr-only">Edit API Address</span>
                 <PencilIcon className="h-4 w-4" aria-hidden="true"/>
             </button>
@@ -83,7 +83,7 @@ export default function NavBar() {
 
     return (
         <>
-            <header className="fixed inset-x-0 top-0 z-50 border-b border-ardoco-border bg-ardoco-bg">
+            <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-page/90 backdrop-blur-md">
                 <nav aria-label="Global" className="flex items-center justify-between px-4 lg:px-8 h-16">
                     {/* Logo */}
                     <div className="flex lg:flex-1">
@@ -95,7 +95,7 @@ export default function NavBar() {
                         <button
                             type="button"
                             onClick={() => setMobileMenuOpen(true)}
-                            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-ardoco-muted hover:text-ardoco-text"
+                            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-ink-muted hover:text-ink"
                         >
                             <span className="sr-only">Open main menu</span>
                             <Bars3Icon aria-hidden="true" className="h-6 w-6"/>
@@ -103,7 +103,7 @@ export default function NavBar() {
                     </div>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex lg:items-center lg:gap-x-5 font-mono text-[0.8125rem]">
+                    <div className="hidden lg:flex lg:items-center lg:gap-x-6 text-sm font-medium">
 
                         <ApiAddressDisplay apiAddress={apiAddress} onEdit={() => setIsModalOpen(true)}/>
 
@@ -114,7 +114,7 @@ export default function NavBar() {
                                     key={item.name}
                                     href={item.href}
                                     onClick={(e) => onClickNavigation(item.href, e)}
-                                    className="border-b border-transparent py-1 text-ardoco-muted hover:border-ardoco-accent hover:text-ardoco-accent"
+                                    className="text-ink-muted transition-colors hover:text-ink"
                                 >
                                     {Icon ? (
                                         <>
@@ -137,17 +137,17 @@ export default function NavBar() {
                     className="lg:hidden"
                 >
                     {/* Overlay */}
-                    <div className="fixed inset-0 z-50 bg-gray-800/50"/>
+                    <div className="fixed inset-0 z-50 bg-black/60"/>
 
                     {/* Mobile Menu Panel */}
                     <DialogPanel
-                        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-ardoco-bg px-6 py-4 font-mono text-ardoco-text sm:border-l sm:border-ardoco-border">
+                        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-page px-6 py-4 text-ink sm:border-l sm:border-line">
                         <div className="flex items-center justify-between">
                             <ArdocoLogo onClick={onClickMobileNavigation}/>
                             <button
                                 type="button"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="-m-2.5 rounded-md p-2.5 text-ardoco-muted hover:text-ardoco-text"
+                                className="-m-2.5 rounded-md p-2.5 text-ink-muted hover:text-ink"
                             >
                                 <span className="sr-only">Close menu</span>
                                 <XMarkIcon aria-hidden="true" className="h-6 w-6"/>
@@ -168,7 +168,7 @@ export default function NavBar() {
                                             key={item.name}
                                             href={item.href}
                                             onClick={(e) => onClickMobileNavigation(item.href, e)}
-                                            className="block rounded-lg px-3 py-2 text-sm text-ardoco-muted hover:bg-ardoco-surface hover:text-ardoco-accent"
+                                            className="block rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-surface hover:text-ink"
                                         >
                                             {Icon && <Icon className="h-5 w-5 inline-block mr-2" aria-hidden="true" />}
                                             <span>{item.name}</span>

@@ -19,7 +19,7 @@ export function SentenceView({sentence}: { sentence: Sentence }) {
 
     const backgroundClass = clsx(
         {
-            "hover:bg-gray-100 bg-highlight-none": !traceLinkHighlight && !inconsistencyHighlight,
+            "hover:bg-surface-2 bg-highlight-none": !traceLinkHighlight && !inconsistencyHighlight,
             "bg-highlight-inconsistency": !traceLinkHighlight && inconsistencyHighlight,
             "bg-highlight-tracelink": traceLinkHighlight && !inconsistencyHighlight,
             "bg-gradient-to-r from-highlight-tracelink to-highlight-inconsistency":
@@ -51,7 +51,7 @@ export function SentenceView({sentence}: { sentence: Sentence }) {
             }}
         >
             <span className="mr-3 font-bold">{sentence.identifier}.</span>
-            <p className="flex-1 text-black">{sentence.getContent()}</p>
+            <p className="flex-1 text-ink">{sentence.getContent()}</p>
 
         </div>
     );

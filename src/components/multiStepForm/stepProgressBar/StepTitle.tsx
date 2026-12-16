@@ -10,8 +10,8 @@ export default function StepTitle({title, active, muted}: StepTitleProps) {
         <span
             className={`block text-sm sm:text-lg font-medium text-center ${
                 active
-                    ? "text-blau"
-                    : muted ? "text-gray-500" : "text-black-700"
+                    ? "text-accent"
+                    : muted ? "text-ink-faint" : "text-ink-muted"
             }`}
         >
             {title}

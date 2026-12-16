@@ -7,7 +7,7 @@ import MultiStepFormLoadProject from "@/components/multiStepForm/MultiStepFormLo
 export default function Page() {
 
     return (
-        <div className="bg-white h-full z-1 relative">
+        <div className="bg-page h-full z-1 relative">
             <FormProvider allowedFileTypes={Object.values(FileType)}>
                 <MultiStepFormLoadProject/>
             </FormProvider>

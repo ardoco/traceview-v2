@@ -28,8 +28,8 @@ export function InconsistencyItemDisplay({inconsistency}: { inconsistency: Incon
         <button
             type="button"
             aria-pressed={isHighlighted}
-            className={clsx("block w-full text-left p-2 border rounded-lg transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blau-500",
-                isHighlighted ? "bg-highlight-inconsistency" : "bg-highlight-none hover:bg-gray-100",
+            className={clsx("block w-full text-left p-2 border rounded-lg transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                isHighlighted ? "bg-highlight-inconsistency" : "bg-highlight-none hover:bg-surface-2",
                 isSource && "border-2 border-highlight-inconsistency-text shadow-highlight-inconsistency-text",
             )}
             onClick={() => {
@@ -37,23 +37,23 @@ export function InconsistencyItemDisplay({inconsistency}: { inconsistency: Incon
                 highlightSingleInconsistency(inconsistency)
             }}
         >
-            <span className="block text-black"><strong>Type: </strong>{inconsistency.type}</span>
+            <span className="block text-ink"><strong>Type: </strong>{inconsistency.type}</span>
 
             {showSentenceNumber && (
-                <span className="block text-black">
+                <span className="block text-ink">
                     <strong>Sentence: </strong>
                     {(inconsistency as TextEntityAbsentFromModelInconsistency).sentenceNumber?.toString() || "N/A"}
                 </span>
             )}
 
             {showModelElement && (
-                <span className="block text-black">
+                <span className="block text-ink">
                     <strong>Model Id: </strong>
                     {(inconsistency as ModelEntityAbsentFromTextInconsistency).modelElementId?.toString() || "N/A"}
                 </span>
             )}
 
-            <span className="block text-black">
+            <span className="block text-ink">
                 <strong>Reason: </strong>
                 {inconsistency.reason || "No reason provided"}
             </span>

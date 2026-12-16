@@ -84,19 +84,19 @@ export default function InconsistencyViewer({headerOffset = 10}: InconsistencyVi
         <div className="px-2 pb-2">
             {/* Sticky Top Bar */}
             <div
-                className={`sticky flex justify-between items-start bg-white z-10 border-b px-2 pt-2`}
+                className={`sticky flex justify-between items-start bg-page z-10 border-b px-2 pt-2`}
                 style={{top: `calc(var(--spacing) * ${headerOffset})`}}>
 
                 <div className="w-full">
 
                     <div className="flex flex-wrap justify-between items-center gap-1 mb-2">
                         <div className="flex-1">
-                            <label className="text-sm text-gray-600">Filter by: </label>
+                            <label className="text-sm text-ink-muted">Filter by: </label>
 
                             <select
                                 value={filterType}
                                 onChange={(e) => setFilterTypeFromString(e.target.value)}
-                                className={`border-gray-300 rounded-sm px-2 py-1 pr-8 focus:ring-2 focus:outline-hidden text-sm`}
+                                className={`border-line-strong rounded-sm px-2 py-1 pr-8 focus:ring-2 focus:outline-hidden text-sm`}
                             >
                                 <option value="All">All Types</option>
                                 <option value={InconsistencyType.TextEntityAbsentFromModel}>Text Entity Absent From Model

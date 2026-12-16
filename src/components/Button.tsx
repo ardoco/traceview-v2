@@ -11,8 +11,9 @@ function Button({text, onButtonClicked, disabled}: Props) {
     return (
         <button
             disabled={disabled}
-            className="flex items-center justify-center gap-x-6 bg-blau-500 text-white p-2 px-4 rounded-lg
-            enabled:hover:bg-blau-400 enabled:hover:outline-2 outline-offset-2 outline-blau-400 disabled:bg-blau-800"
+            className="flex items-center justify-center gap-x-6 bg-accent text-on-accent font-semibold p-2 px-4 rounded-lg
+            border border-accent transition-colors enabled:hover:bg-accent-strong enabled:hover:border-accent-strong
+            disabled:bg-surface-3 disabled:border-line disabled:text-ink-faint"
             onClick={onButtonClicked}>{text}
         </button>
     );

@@ -27,7 +27,7 @@ export default function Stepper({steps, currentStep, onStepChange, isStepReachab
                         {/* Line */}
                         <div
                             className={`h-1 w-full ${
-                                index <= currentStep - 1 ? index < currentStep - 1 ? "bg-blau" : "bg-gradient-to-r from-blau to-gruen" : "bg-black-900"
+                                index <= currentStep - 1 ? index < currentStep - 1 ? "bg-accent" : "bg-gradient-to-r from-accent to-accent-strong" : "bg-line-strong"
                             }`}
                         />
                     </div>
@@ -51,7 +51,7 @@ export default function Stepper({steps, currentStep, onStepChange, isStepReachab
                             <button
                                 type="button"
                                 onClick={() => onStepChange(index)}
-                                className="rounded-md px-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blau-500"
+                                className="rounded-md px-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                                 <StepTitle active={false} title={step}/>
                             </button>

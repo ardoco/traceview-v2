@@ -22,7 +22,7 @@ export default function ProjectDetailsStep() {
     return (
         <div className="grid grid-cols-1 gap-y-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4 sm:gap-y-6 sm:items-center">
             {/* Project Name Input */}
-            <label htmlFor="project-name" className="font-medium text-gray-700">Project Name</label>
+            <label htmlFor="project-name" className="font-medium text-ink">Project Name</label>
             <TextInput
                 id="project-name"
                 placeholderText="Enter your project name"
@@ -31,7 +31,7 @@ export default function ProjectDetailsStep() {
             />
 
             {/* Trace Link Type Selection */}
-            <span id="trace-link-type-label" className="font-medium text-gray-700 mt-4 sm:mt-0">Trace Link Type</span>
+            <span id="trace-link-type-label" className="font-medium text-ink mt-4 sm:mt-0">Trace Link Type</span>
             <MultiOptionSelectWithInfo
                 labelledBy="trace-link-type-label"
                 selectedValue={formData.selectedTraceLinkType}
@@ -42,7 +42,7 @@ export default function ProjectDetailsStep() {
 
             {/* Additional Options Label */}
             <span id="additional-options-label"
-                  className={`font-medium mt-4 sm:mt-0 ${isFindInconsistenciesDisabled ? 'text-gray-500' : 'text-gray-700'}`}>
+                  className={`font-medium mt-4 sm:mt-0 ${isFindInconsistenciesDisabled ? 'text-ink-muted' : 'text-ink'}`}>
                 Additional Options
             </span>
 

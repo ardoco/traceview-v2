@@ -14,10 +14,10 @@ export function ProvidedLollipop({
                                      facingVector,
                                      lineLength = 6,
                                      radius = 6,
-                                     strokeColor = "black",
+                                     strokeColor = "var(--color-ink-faint)",
                                      strokeWidth = 1.5
                                  }: LollipopProps) {
-    const fillColor = "white";
+    const fillColor = "var(--color-surface)";
 
     const norm = Math.hypot(facingVector.x, facingVector.y);
     const dx = (facingVector.x / norm) * lineLength;
@@ -54,7 +54,7 @@ export function RequiredLollipop({
                                      facingVector,
                                      lineLength = 6,
                                      radius = 6,
-                                     strokeColor = "black",
+                                     strokeColor = "var(--color-ink-faint)",
                                      strokeWidth = 1.5
                                  }: LollipopProps) {
     const norm = Math.hypot(facingVector.x, facingVector.y);

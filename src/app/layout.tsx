@@ -3,14 +3,13 @@
 // specified in every page.
 
 import type {Metadata} from "next";
-import {JetBrains_Mono, Space_Grotesk} from 'next/font/google' // same fonts as ardoco.de
+import {JetBrains_Mono} from 'next/font/google' // code font of ardoco.de; text uses the system UI font
 import './globals.css' // load the globals.css for every page we have
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import {ApiAddressProvider} from "@/contexts/ApiAddressContext";
 import {NavigationProvider} from "@/contexts/NavigationContext";
 
-const spaceGrotesk = Space_Grotesk({subsets: ['latin'], variable: '--font-space-grotesk'});
 const jetbrainsMono = JetBrains_Mono({subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-jetbrains-mono'});
 
 
@@ -28,8 +27,8 @@ export default function RootLayout({
     children: React.ReactNode
 }) {
     return (
-        <html lang="en" className={`h-full relative ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-        <body className="h-full font-sans" suppressHydrationWarning>
+        <html lang="en" className={`h-full relative ${jetbrainsMono.variable}`} suppressHydrationWarning>
+        <body className="h-full bg-page font-sans text-ink" suppressHydrationWarning>
         <ApiAddressProvider>
             <NavigationProvider>
                 <NavBar/>

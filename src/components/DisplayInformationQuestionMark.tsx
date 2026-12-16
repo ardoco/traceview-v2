@@ -16,12 +16,12 @@ export function DisplayInformationQuestionMark({
         <div className="relative group ml-auto">
             <InformationCircleIcon
                 aria-label={title}
-                className={`size-6 cursor-pointer ${disabled ? 'text-gray-400' : 'text-blau-500'}`}
+                className={`size-6 cursor-pointer ${disabled ? 'text-ink-faint' : 'text-accent'}`}
             />
             <div
-                className="absolute right-0 bottom-full mb-2 hidden group-hover:block bg-white border border-gray-300 p-3 rounded-md shadow-lg z-10 w-96">
-                <p className="font-bold mb-1 text-gray-800">{title}</p>
-                <div className="text-sm text-gray-600">
+                className="absolute right-0 bottom-full mb-2 hidden group-hover:block bg-surface border border-line-strong p-3 rounded-md shadow-lg z-10 w-96">
+                <p className="font-bold mb-1 text-ink">{title}</p>
+                <div className="text-sm text-ink-muted">
                     {descriptionToRender}
                 </div>
 

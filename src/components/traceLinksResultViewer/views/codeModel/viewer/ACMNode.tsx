@@ -24,9 +24,9 @@ export default function ACMNode({node, treeDataRoot, setTreeDataRoot}: ACMNodePr
     function textSymbol() {
         // 'node' is an ACMLayoutNode. Its 'children' are visible children after layout.
         if (node.children && node.children.length > 0) return <text dy=".3em" textAnchor="middle" fontSize={8}
-                                                                    fill="white">−</text>;
+                                                                    fill="var(--color-page)">−</text>;
         if (node._children && node._children.length > 0) return <text dy=".3em" textAnchor="middle" fontSize={8}
-                                                                      fill="white">+</text>;
+                                                                      fill="var(--color-page)">+</text>;
         return null;
     }
 
@@ -86,9 +86,9 @@ export default function ACMNode({node, treeDataRoot, setTreeDataRoot}: ACMNodePr
         >
             <circle
                 r={isHighlightedByTraceLink ? 6 : 4}
-                fill={hovered ? "#D3D3D3" : isHighlightedByTraceLink || isSource ? "var(--color-highlight-tracelink)" : "#999"}
+                fill={hovered ? "var(--color-ink)" : isHighlightedByTraceLink || isSource ? "var(--color-highlight-tracelink-text)" : "var(--color-ink-faint)"}
                 strokeWidth={1}
-                stroke={hovered ? "#A9A9A9" : isSource ? "var(--color-highlight-tracelink-text)" : (isHighlightedByTraceLink ? "var(--color-highlight-tracelink)" : "#555")}
+                stroke={hovered ? "var(--color-ink-muted)" : isSource ? "var(--color-ink)" : (isHighlightedByTraceLink ? "var(--color-highlight-tracelink-text)" : "var(--color-line-strong)")}
                 strokeDasharray={isSource ? "4 2" : "none"}
             />
 
@@ -97,10 +97,10 @@ export default function ACMNode({node, treeDataRoot, setTreeDataRoot}: ACMNodePr
                 dy={"0.34em"}
                 x={node.children || node._children ? -12 : 12}
                 textAnchor={node.children || node._children ? "end" : "start"}
-                fill={"#333"}
+                fill={"var(--color-ink)"}
                 fontSize={12}
                 paintOrder={"stroke"}
-                stroke={"white"}
+                stroke={"var(--color-page)"}
                 strokeWidth={2}
             >
                 {node.data.name}

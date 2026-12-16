@@ -101,17 +101,17 @@ export default function TraceLinkView({headerOffset = 10}: TraceLinkViewProps) {
         <div className="px-2 pb-2">
             {/*/!* Sticky header for type and sort control *!/*/}
             <div
-                className={`sticky flex justify-between items-start bg-white z-10 border-b px-2 pt-2`}
+                className={`sticky flex justify-between items-start bg-page z-10 border-b px-2 pt-2`}
                 style={{top: `calc(var(--spacing) * ${headerOffset})`}}>
                 <div className="w-full">
                     <div className="flex flex-wrap justify-between items-center gap-1 mb-2">
                         <div className="flex-1">
-                            <label className="text-sm text-gray-600">Sort by: </label>
+                            <label className="text-sm text-ink-muted">Sort by: </label>
 
                             <select
                                 value={selectedSortMethod}
                                 onChange={(e) => setSelectedSortMethod(e.target.value)}
-                                className={`border-gray-300 rounded-sm px-2 py-1 pr-8 focus:ring-2 focus:outline-hidden text-sm`}
+                                className={`border-line-strong rounded-sm px-2 py-1 pr-8 focus:ring-2 focus:outline-hidden text-sm`}
                             >
                                 <option value="None">None</option>
                                 {availableSortOptions.map((option) => (
@@ -125,8 +125,8 @@ export default function TraceLinkView({headerOffset = 10}: TraceLinkViewProps) {
                         <Button
                             className={`rounded-sm px-3 py-0.5 text-sm transition-colors border ${
                                 prioritizeHighlights
-                                    ? "border-blau text-blau bg-blau/10 hover:text-blau-600 hover:bg-blau-600/10 hover:border-blau-600"
-                                    : "border-gray-300 text-gray-700 hover:bg-gray-200"
+                                    ? "border-accent text-accent bg-accent-dim hover:text-accent hover:bg-accent-dim hover:border-accent-strong"
+                                    : "border-line-strong text-ink hover:bg-surface-3"
                             }`}
                             onClick={() => setPrioritizeHighlights((prev) => !prev)}
                         >

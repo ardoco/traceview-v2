@@ -40,20 +40,20 @@ export default function FullScreenResultDialog({
     const selectedIndex = selectedView ? displayOptions.indexOf(selectedView) : 0;
 
     return (
-        <Dialog onClose={onClose} open={selectedView !== null} className="bg-white fixed inset-0 z-1000 flex flex-col">
+        <Dialog onClose={onClose} open={selectedView !== null} className="bg-page fixed inset-0 z-1000 flex flex-col">
             <TabGroup selectedIndex={selectedIndex} onChange={(index) => onSelectView(displayOptions[index])} manual
                       className="flex flex-col h-full">
 
                 {/* Header */}
-                <TabList className="shrink-0 flex items-center bg-gray-100 border-b border-gray-300 px-4 z-1001">
+                <TabList className="shrink-0 flex items-center bg-surface border-b border-line px-4 z-1001">
                     {displayOptions.map((option) => (<Tab
                         key={option}
                         className="
-                                px-4 py-2 text-sm font-medium border-b-2 transition-colors duration-200 ease-in-out
+                                px-4 py-2 text-sm font-medium border-b-2 transition-colors
                                 focus:outline-hidden rounded-t-md
-                                data-[selected]:text-blau-600 data-[selected]:border-blau-500
-                                data-[not-selected]:text-gray-600 data-[not-selected]:border-transparent
-                                data-[not-selected]:hover:bg-gray-200 data-[not-selected]:hover:text-gray-800
+                                data-[selected]:text-accent data-[selected]:border-accent
+                                data-[not-selected]:text-ink-muted data-[not-selected]:border-transparent
+                                data-[not-selected]:hover:bg-surface-2 data-[not-selected]:hover:text-ink
                             "
                     >
                         {displayOptionName(option, traceLinkType)}
@@ -62,7 +62,7 @@ export default function FullScreenResultDialog({
 
                     {/* Close button */}
                     <Button onClick={onClose}
-                            className="p-2 text-gray-500 hover:text-gray-800 hover:bg-gray-200 rounded-full focus:outline-hidden">
+                            className="p-2 text-ink-muted hover:text-ink hover:bg-surface-3 rounded-full focus:outline-hidden">
                         <XMarkIcon className="w-6 h-6"/>
                     </Button>
                 </TabList>

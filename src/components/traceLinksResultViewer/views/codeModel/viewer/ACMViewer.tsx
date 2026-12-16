@@ -230,7 +230,7 @@ export default function ACMViewer({codeModel}: ACMViewerProps) {
     }
 
     return (
-        <div className="relative w-full h-full bg-white overflow-hidden">
+        <div className="relative w-full h-full bg-page overflow-hidden">
             <svg ref={svgRef} style={{width: "100%", height: "100%"}}>
                 <g ref={zoomRef}>
                     {links.map((link, index) => (
