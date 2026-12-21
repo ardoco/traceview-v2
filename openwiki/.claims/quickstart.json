@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3ef3ba2b58fedfc9385c9f3175eb0d70d3fe620ad26d4dd6747608585a6b01e6",
+  "pageVersion": "sha256:43ebdd32275a5574485b0586ccc79ee01cc052f53a78a3a8ae4550994cc7233d",
   "claims": [
     {
       "id": "claim_8e09ffa7347d45e1a3a6b5bcf8b3fef1",
@@ -11,8 +11,8 @@
           "version": "repo-lines-v1:sha256:f9c5532ab12b86f3812e3c9d0aac3c721068ab13b50daf776a82c6f0fb410645:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYzY5MGNjNjgzYzY1MDIyMTBjOWNkYWMyNTM0OGM3YTRhZmU1NDdkYWM5M2U1MjJkNzRmNThiYWNlYWJlYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOWQ2ZTljMGQ3YzNlYzBjNzQxMzQ0MmIxMTc3Zjg3NjJiY2Y0NzNhNzk0MzlhZmY1MWY0NTk1ZWI2ZGQ0M2EifQ"
         },
         {
-          "resource": "repo://src/app/layout.tsx#L13-L18",
-          "version": "repo-lines-v1:sha256:e238b8ec85294998d574bc82b75a506547f61e0878fec4eca4356ebf4e44d07a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I2YjI3MmUzOGIxNTEwZTA3MWRhNjYzNmEzYjRkZDhhOTVhNWMxMTYwYmU0NjllMWQ3ODI0YmFlNjlmZDlmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxMzFmODM5MmZiZGMxOGViY2FhZDAxZjBlZTE2MjdhOTBhMWE5ZjUyYzJiOWVhZjE4ODEwM2JiOTk0YzM4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMwYmEzMGRmOTAzY2ZmYTA3ZTNiYTJhOGMzYzA2ODU3MWU5MzZlODBjOWYyYzY0M2UyN2ZjZDhhODQ3NmRkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ1NTM0NzE5NDExNDdmYzI2NzM1YjE4ZWJjOTU4NTkwYjJkNDMxZWRhNDM0MDU5MzlhNTBjMGZjYjUxMDRlYiJ9"
+          "resource": "repo://src/app/layout.tsx#L13-L17",
+          "version": "repo-lines-v1:sha256:c9f90120e87b8921ae34174e5da3c5267ef1b63244d87c6b51da839773d7465e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWViNDA2M2M1MjJkMjI3NmVhMWFhZmQ0MmZjMDhlYWRkMDViMzBjMjY2NmY3NTU1ZDA2OTM0YTcwZTJhMzI4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxMzFmODM5MmZiZGMxOGViY2FhZDAxZjBlZTE2MjdhOTBhMWE5ZjUyYzJiOWVhZjE4ODEwM2JiOTk0YzM4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMwYmEzMGRmOTAzY2ZmYTA3ZTNiYTJhOGMzYzA2ODU3MWU5MzZlODBjOWYyYzY0M2UyN2ZjZDhhODQ3NmRkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ1NTM0NzE5NDExNDdmYzI2NzM1YjE4ZWJjOTU4NTkwYjJkNDMxZWRhNDM0MDU5MzlhNTBjMGZjYjUxMDRlYiJ9"
         },
         {
           "resource": "repo://src/app/page.tsx#L1-L7",
@@ -40,11 +40,11 @@
       "evidence": [
         {
           "resource": "repo://src/app/load-project/page.tsx#L1-L16",
-          "version": "repo-lines-v1:sha256:83619580553ecd2d683e12fc1dc6d4a6c2f68e390d146c7971369e52a046b08c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:437be4816bd9d3038d8856d7973a45188ab9306c044cf497cf9307b77a3be1a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/app/new-project/page.tsx#L1-L19",
-          "version": "repo-lines-v1:sha256:21aeba5712ed6490837d3a52b8145379dfc19067e2467c9b402a50f2ef7a6b93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NjRlMDBlYTU3ZWMzOWQ4OGZjM2Y2OTM0YzRiNzA5MWRiMDU2YTZjMmQ1YjExYTk3MTIzMDBkMDZmOGQyM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:8e121e56f49c3bc5cf065c8f35499c3247f565c78fa592915983dd52185fbdd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NjRlMDBlYTU3ZWMzOWQ4OGZjM2Y2OTM0YzRiNzA5MWRiMDU2YTZjMmQ1YjExYTk3MTIzMDBkMDZmOGQyM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/app/page.tsx#L1-L7",
@@ -332,15 +332,23 @@
     },
     {
       "id": "claim_64f59635eafc473d9edd0c6e345d7a1a",
-      "statement": "The client is branded 'ARDoCo TraceView' in the root layout metadata and the NavBar logo link, and the root layout loads the ardoco.de font pair — Space Grotesk (sans) and JetBrains Mono — as CSS variables for every page.",
+      "statement": "The client is branded 'ARDoCo TraceView' in the root layout metadata and the NavBar logo link (favicon /ardoco-logo.png); the root layout loads only JetBrains Mono via next/font/google as the --font-jetbrains-mono CSS variable for every page, while text and headings use the system UI font stack (--font-sans) and code and identifiers use JetBrains Mono (--font-mono), both defined in globals.css — there is no separate webfont for text.",
       "evidence": [
         {
-          "resource": "repo://src/app/layout.tsx#L13-L18",
-          "version": "repo-lines-v1:sha256:e238b8ec85294998d574bc82b75a506547f61e0878fec4eca4356ebf4e44d07a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I2YjI3MmUzOGIxNTEwZTA3MWRhNjYzNmEzYjRkZDhhOTVhNWMxMTYwYmU0NjllMWQ3ODI0YmFlNjlmZDlmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxMzFmODM5MmZiZGMxOGViY2FhZDAxZjBlZTE2MjdhOTBhMWE5ZjUyYzJiOWVhZjE4ODEwM2JiOTk0YzM4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMwYmEzMGRmOTAzY2ZmYTA3ZTNiYTJhOGMzYzA2ODU3MWU5MzZlODBjOWYyYzY0M2UyN2ZjZDhhODQ3NmRkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ1NTM0NzE5NDExNDdmYzI2NzM1YjE4ZWJjOTU4NTkwYjJkNDMxZWRhNDM0MDU5MzlhNTBjMGZjYjUxMDRlYiJ9"
+          "resource": "repo://src/app/globals.css#L63-L65",
+          "version": "repo-lines-v1:sha256:635bfa7d50cb0c94cc8a3c40605b1f39780e0466df0ac79b3c887e44bfe88ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmExMDM0MGE3MjY2MzMxOTk4YTNhZjYwNzdjN2EzY2Y0ZWViMjg1ZWMwNjY1OGI0NjdhMzA5OGEwNDJkMzAzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NDdkNzY2MDI4OWFhNDcyNDc0NDg5ZmIyZjk0MTEyZjhmY2IwNzUxYzViNDZhMTVjNjE3YjdhOTE1MWYyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjAwYzA4YzczYmFmNjk2Y2RiOTA1MWZhYjc0ODVjZWFlMWU3NTQzNTQzZDA4NzY4NTI1MmI4MTA1ZmFmMDlkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI1ZTAxMzUwNDVmMzhjYmM1N2M1MjYyODVjYzg3NzgyOTJkMzU0ZmE4NDM3NmMzOGYwZTI2YjBlYmQ4ODRmNCJ9"
         },
         {
-          "resource": "repo://src/components/NavBar.tsx#L24-L47",
-          "version": "repo-lines-v1:sha256:1b319cac9ead08228b6c52123fecee901df86c4cd8525a10242785a334b69b6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MzJjZjYzYTFkNDY3YTMwM2EwMTEzZDFiMjRhNTU2MTM0YjE2MDU5ODg0ZmNjMTg3M2U1NDIxOTZlODkzMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZDY4Yjc3ZDg4ZTNlYTJkNzUxMDgyOTc1ZGJiNjYzODJmYzkyNDE3ZjZhYmY2NDMwOWI3Yjg1ZDQ2OWM2ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MjRjZDBmMjgxYzgyYjA4Y2MyYmY2NTg5NTFlYWM4YmRmYjJhYjE2NGMyZWE4NjVlYjdiNThkOWJhMTAzMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyZjYwZTkyYjBkNGI5ZWY5Y2M5NWVjMTUxOWZlODI4MGFjZmUyZWEzYjczY2UwM2Q5NDVkNTA3ODg3MDM0ZjQifQ"
+          "resource": "repo://src/app/layout.tsx#L16-L22",
+          "version": "repo-lines-v1:sha256:258f49161eb914d951343f824b0a248f7731e05d22934b4be1fb50d87fa31a35:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMxM2U0ODRiNmM1MjI0YTE0YWI1ZTM1YzA1YmI5NzliZmZkNGIzYjY4NDc1MDM3ODhiOWMyZjBhNjI2NzA2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJlOGVmMTYwY2EzNjgzOGM5NDQ5ZmU5OWZmNTAzMzc5MTFmMmEyNjUxMWM0NjIzYTVmNGM0MDlkZjM0ZDZhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDExYTBiNTQ4OWRkNGIwYjc1ODRjNjE0MWJkZDEwNDYwODVlNDY1OTFhYTNlNjQwNmM4NjZlMjNlNTAwZTliMCJ9"
+        },
+        {
+          "resource": "repo://src/app/layout.tsx#L6-L13",
+          "version": "repo-lines-v1:sha256:d1fb164970a848fec8690a28382cfecbb31df14cbdf9da063dc876ecd7f833de:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FjM2ExY2NhNjFhNTRjMWFiYTQwYTAxMGIzNzUxM2M0YWY3MjVhMGY5ZTJhZmY4NGYwMWNmMjhmMDFhZjkxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWViNDA2M2M1MjJkMjI3NmVhMWFhZmQ0MmZjMDhlYWRkMDViMzBjMjY2NmY3NTU1ZDA2OTM0YTcwZTJhMzI4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA4ZWI4ZTUzMDJiMjlmNTdhNDU3NmE4NDE0NjVmNmVmMjdlNDdkMWZmNWJhZDVjMDUxNWYzNTk2NDNkMDZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk2NTVjZmZjYmQzYjdlMWE4NGE4ZGU3MWEzYmI1NTAwMWIwNjk2MzNhMGJhYmIzNjEzOGQwODU2OGU0MGFjNiJ9"
+        },
+        {
+          "resource": "repo://src/components/NavBar.tsx#L34-L48",
+          "version": "repo-lines-v1:sha256:06486aa2c9701460b4a818e1aff0076487b3d62e4fe0cb01bbc766f9cae869e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzZiY2ZlN2M4ZDdlZWM4NTVlMDE5NzJjOTUwYzIyZWJmMDg4Yjc0MzE4ZDQ1MTQwYzEwZWRjOGY0MzBjZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYTBjYmIyNzI4N2RkMGM1MjNiYzA0YTJjZWQwMmY4ZWI2ZTAxZGRjMmRmNmZiMjE3NmE2NzdlNWI4ZWRkOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNTU4YTk5MzM5YzQ2OWNiMGI0NzM0ZGI2MWQ0YWVhOWRmNjhkMzViZDMwODMxM2NkZmY3NzI1ZWQ5ODVlOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OTM3Njc5MWU2OTQ3NmY3YTA3MTg5NmRjMjViOTEzN2VmODQyM2UzZTk2MzQwY2NmYWMzMzIzZDQyY2E1MWUifQ"
         }
       ]
     },
@@ -367,10 +375,82 @@
           "version": "repo-lines-v1:sha256:44b93d1dfd3c9890be5b8e5985f97433835824b2e6dcf2c8ace114a46c6b786b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_d07fd46dc56f40818c2aba688be008ab",
+      "statement": "src/app/globals.css defines the design tokens of the ARDoCo website (https://ardoco.de) as Tailwind v4 @theme variables — a dark-only palette of neutral page/surface layers, one muted teal accent used for links and focus, status colours, and the dedicated trace-link/inconsistency highlight colours — and the root layout imports globals.css, so every route inherits the tokens.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/globals.css#L5-L52",
+          "version": "repo-lines-v1:sha256:82e64dee68cc9627cb9aab31dafe8344935455d77d941128a9b4d40ba545b2cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNzY5NWFiYzIyZWYxNzFhMmIyNDQ3MDk3NzdiZmQyZTE1YmE0YzdhYjk1YjFjOWZjMTA1MjY1M2MwNjk1YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMjg0MjZmNTM1NzEwZDcxNmFiMzA4YmU1NDg1ZWEwZjUwY2I1ODU4NjhmOWJjZjQ0YTdiMzIwNzFhOGYxYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMWE1YTY5MDUzZGNmM2ViZWQxZWY4OTAwNjcwYmYyOTg4ZTIxMDk5NDcxZjk3MDVmNjJiZmQ5M2UwY2RhZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYTQzZDIxMTk5M2EwMzQyNWQ4MmFiZjRmZGMwOTFiMGQyNDAyM2VhNWQxYTdkMjQ5OGMxMjM2NjU3Mjc1NmEifQ"
+        },
+        {
+          "resource": "repo://src/app/globals.css#L63-L65",
+          "version": "repo-lines-v1:sha256:635bfa7d50cb0c94cc8a3c40605b1f39780e0466df0ac79b3c887e44bfe88ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmExMDM0MGE3MjY2MzMxOTk4YTNhZjYwNzdjN2EzY2Y0ZWViMjg1ZWMwNjY1OGI0NjdhMzA5OGEwNDJkMzAzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NDdkNzY2MDI4OWFhNDcyNDc0NDg5ZmIyZjk0MTEyZjhmY2IwNzUxYzViNDZhMTVjNjE3YjdhOTE1MWYyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjAwYzA4YzczYmFmNjk2Y2RiOTA1MWZhYjc0ODVjZWFlMWU3NTQzNTQzZDA4NzY4NTI1MmI4MTA1ZmFmMDlkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI1ZTAxMzUwNDVmMzhjYmM1N2M1MjYyODVjYzg3NzgyOTJkMzU0ZmE4NDM3NmMzOGYwZTI2YjBlYmQ4ODRmNCJ9"
+        },
+        {
+          "resource": "repo://src/app/layout.tsx#L7-L7",
+          "version": "repo-lines-v1:sha256:77cc340a9c37dbbe91f59ca0c232cdb56f4f719f2cf2c867f5d9840ea9885fa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdjYzM0MGE5YzM3ZGJiZTkxZjU5Y2EwYzIzMmNkYjU2ZjRmNzE5ZjJjZjJjODY3ZjVkOTg0MGVhOTg4NWZhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdjYzM0MGE5YzM3ZGJiZTkxZjU5Y2EwYzIzMmNkYjU2ZjRmNzE5ZjJjZjJjODY3ZjVkOTg0MGVhOTg4NWZhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgyY2JlNzA3MWVmZWIyYWE3ZDczZGM1MGY0ZDUwYzAxZDEzYjczMzhjNTkyMGRmNDZjZTkzODk1NjU0ZmQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVlOGRkMTQ0ODUyNTI4ZGRhY2I0OGJjODI4ZmU2MDc1OWY3NTliYWUyODQ1ODkzNGE1NWUwMjAxZmRhMDAxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e71f76cead9d4cb4a023ed0ea9857157",
+      "statement": "The NavBar renders a 'Connected API' pill whose pencil button opens EditApiAddressModal, and routes its navigation items — New Project (/new-project), Load Project (/load-project), and the external About (https://ardoco.de) and GitHub links — through the NavigationContext guard's handleNavigation (preventDefault + confirm), in both the desktop nav bar and the mobile dialog.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/NavBar.tsx#L106-L130",
+          "version": "repo-lines-v1:sha256:db9d58d1892c199f3bf6bcfc90e7de7c40fcc8d0d1a0a4dfe245030a7f19d9fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZjM2Y2MxMjczYmIzNDRkMmQxMzM2Y2ZkODM0OWVlYzRkNTk3ZTk4Mjg0ZDQwMDQwYTg2MWE1MjY4MTA4ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YWMwNzBjNzliNzNlNGRiMmQ4MWNkZGFlNjVkY2UxMGUxMzViNDkwYzE0Yzk0ZmVjMmIwMjhmODIwZDJmY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MDljNjMzZTg0NWQ1ZDFmYjQwYjY1YzRmYTdhMjYxNjZhNzVlYzM2YTUyZGQzMmYxZDM5NzE2NzMyZjMxNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZmE2YWJlNDk2ZTk0ZmQ1NjdkYjAzZmY2YjI1NTUzMDU3ODY4NmY2OWZiM2Q4ZjIzZDZhMWYyYjBjZGY1NTEifQ"
+        },
+        {
+          "resource": "repo://src/components/NavBar.tsx#L145-L177",
+          "version": "repo-lines-v1:sha256:16f6a99c54ba9e6a63c0d59d8b46223c50251019f87b18b0388ec0c0ee9a1d0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwOWI1MWRiZWU3ZDJiNGJkYmUyZGU0OTQ4ODRhY2ZlM2IyZjViNTBlMTZhYzY3ZjI4ODM4OGZkOWY0NTg3ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNjNjZjE2MDgxMDM3ZWY4Njk5MmQ0ODgzMDcxYzRhZDE1ZWEzODhlNmY2ZjA5NDU1ZDEwNGFiM2VkNDAzNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkZjY4ZDBmY2MzMjU5ZmIwYzE3Mjc2M2Q0NTE0NDdlM2U1NDE5NGQ2M2M0ZjJkZmI1NzY0NjI3ZjEzNDU2OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMTFhZGZmMGFmYjAzYWQxZmM1MjRhODdhYTA3MDk4ZjliNGI5MzI2ZGY4Mzc1MDkzNTBiMjZmYWVhZDcxNzgifQ"
+        },
+        {
+          "resource": "repo://src/components/NavBar.tsx#L15-L21",
+          "version": "repo-lines-v1:sha256:fe3f1e62a0e71fa2e1e4e041478904fba811f6ef18cb3a0eec69c97df9ad27a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZhZDI1MzQzZGI3OTQ1Njc3ZDk3YmNiNmJhNzc5ZDVkYjA1ZGU5OGY4NjY4MzMwYzczOTY5MTU4M2JmODdjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM3YWUzY2E3NmM3MmQxMWExYmEwMmZkMzUyZjI2OTdkOTdkOTI5Y2UxMDhiMzEzN2UzNWQwODMwMTQxNjQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZiMWMyZGYxMzI3YzkwODI3ZGY1MzZiMThlODgyMTFiYTQ4MjUxZTM0NWIzZThiNGJiYzBkY2UzMTA2YTIzYSJ9"
+        },
+        {
+          "resource": "repo://src/components/NavBar.tsx#L181-L186",
+          "version": "repo-lines-v1:sha256:c20e0d8c148636d0c25c35cbe041f2bfeed143458b2b2f62ef247bf35511b438:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJlYjRlNzNmOGFmMDM4ZWQ4YzBhMzI1NWI0ZjU3ZDgxMjE3MGZlYmJlMDUxY2Y0YTM5MTc4NzJhNzJlZDdhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTExMWFkZmYwYWZiMDNhZDFmYzUyNGE4N2FhMDcwOThmOWI0YjkzMjZkZjgzNzUwOTM1MGIyNmZhZWFkNzE3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/components/NavBar.tsx#L52-L65",
+          "version": "repo-lines-v1:sha256:fb818fa06b11e4d02dba329a0972d02c48f2b395e24225bcd8db1ec0d20ca555:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NTIyZjM2ZmQwMWRiN2U1NTFjOWFlMzM2MTNmMDA5MzM4NDEwY2ExMDliN2Y5OGJiYTViMjZjMzRkYzBmOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OTM3Njc5MWU2OTQ3NmY3YTA3MTg5NmRjMjViOTEzN2VmODQyM2UzZTk2MzQwY2NmYWMzMzIzZDQyY2E1MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkOTU0YTI3OGZlNjdkYTE5Yjc5ZjgxNWM4ZDBlNjNkNzIzYmNhYjhiYjYwMTQ5MWMzYzQ5NmJmOWQzNTZjNDkifQ"
+        },
+        {
+          "resource": "repo://src/components/NavBar.tsx#L73-L82",
+          "version": "repo-lines-v1:sha256:3e8c81472b8750e434e3308f8cf4c798e31d3656e33b98002627c76805092e5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MmNhMWUxZDY0MTUyMTA5NzA5ZTM2YjY4NGMxYTkzOTNiMTk0MzYwOWJiZjJiYzBmNWYyZjZjNDg5YzFiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZWExMjhjOTJhMTAxMjhlZGMyNjliMDA1ZDgyZWJlM2I1ZWUyNzVlZDViZmY1ODcwYTg4MTI4ODJkMDllNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ODI5ZjExZTgzYWRhNTFlOTc4ZWVjYzE5OTk0ZTkxMzM3OTZkMWM3MTY4Y2IwNzcwZTE3YmJjOTRlNGJkNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff6f7c9aeceb46e2a1d5d19ce3805bdb",
+      "statement": "The root layout wraps every route in ApiAddressProvider and NavigationProvider and renders the NavBar and Footer around the scrollable page content; the html element carries the JetBrains Mono CSS variable and the body element applies the token-based classes (bg-page, font-sans, text-ink), so global state and the navigation guard come from src/app/layout.tsx rather than individual pages.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/layout.tsx#L29-L43",
+          "version": "repo-lines-v1:sha256:a4602acfbe13f55be906c9c5289296a08354defd14c84c2c491e59ed962ca711:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzZiY2ZlN2M4ZDdlZWM4NTVlMDE5NzJjOTUwYzIyZWJmMDg4Yjc0MzE4ZDQ1MTQwYzEwZWRjOGY0MzBjZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNTNjMmViZWZlZmU4MDU3MTVmNjlhY2NjMDRlYTk4N2NhZDEwMDBjMmRkZjc3M2NlNDc5YTNhZDBjZjBkYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZGViOWI1MzA3YzRhNTc1ODFlZTA4ZWRkYjNjZGI0MzUxN2JkYzU4MjAyMTQ3NzEzZjAxY2EyMmJkYTZjYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMGFmNTQ1MjY3MWY5OTQ0MjMyMDY0NGY0ZjM0YTgzN2RkZDc4NDRhZjgxYzY5MjQ3YTlhYmZjMzM3M2IzZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10a43e3026394d64ab26b142bf7faced",
+      "statement": "The Footer deliberately opens its external links (the KASTEL/KIT credits and the ARDoCo introduction video) in new tabs with rel='noopener noreferrer' so that leaving for product information does not lose a running project — the counterpart of the NavBar's guard-intercepted in-app links.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/Footer.tsx#L1-L4",
+          "version": "repo-lines-v1:sha256:3db01dcbf7f76a0c24bf613be3de7287f9f50050defdb8695da9b79deb6c15e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE0M2YzN2RlNzgyMzg5YjZhNzEwZGNhODllYjA0NTIxODQ2YWE1Yjg1OTczNzY5ZDZiMjNmM2VhZDQxMmUyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdiYWQ4MmFhN2EzN2Q2MjE5MjdjMzFiNzJiY2ZmNjI1ZjhlYjE3N2M5NGY3OTc3NmM5NTVhYzI2MWUyZmU5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTUxZDFkMzVjYzdkM2UzNTBjMjY3MTI1YTFlZWE3MmNiYWZiNTg3MmYwMjliZTAxYjY2YzFmOTE4YWQwYWQzMyJ9"
+        },
+        {
+          "resource": "repo://src/components/Footer.tsx#L10-L21",
+          "version": "repo-lines-v1:sha256:2e4221e844b0e91e0807cdc6d5bcba56ef086c7c7763789c51a963561c135256:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTM5YmM0YjdhZmViYTdjYzBlYzA5ZjE4NDNjYjY0NmZhZWRhYzM1YWIwZGIyZTc5YTc5MGRjZjRkYWMyMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YTQ0NzgxYmJiZWI0ODUzOTA1MjVjZTg3OTM1NmJhMmQ3YTJmNDVmN2FmOGQ1Y2IwYWMxMTZmMmUwODdkOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MWU5OTE0YzVjYzI3OGU4NGM3NmNmYzhiN2JkOTFmZDgzNzIzY2ZhOGI3MDNkNDA5Yjc3NmYxNzQ1OWVmMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MWUzMmFjMzliMjFiOWRhYmUxNjA2ZWFjYzE0NWI5MjNjZWVkN2FjYjEyZGMzYzgzNjc5ODNlM2FiMzI1MDcifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-23T17:35:55.991Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T14:30:10.188Z"
   }
 }

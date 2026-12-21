@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a89321b753818cced84b4e06cd49e2e285aacd7ccb09582b6fdea17b76dabad1",
+  "pageVersion": "sha256:5f53ff8e36403a66f66bafbc5626799b2ddbfcb904679d951b0f26b4d829d7d2",
   "claims": [
     {
       "id": "claim_0c77c629e4024b348f32f3aed645b48b",
       "statement": "The two form routes differ only in the allowedFileTypes passed to FormProvider: /new-project excludes the TRACELINKS and INCONSISTENCIES FileType values while /load-project allows every FileType, and this prop is exposed by the form context to gate type selection in the forms.",
       "evidence": [
         {
-          "resource": "repo://src/app/load-project/page.tsx#L7-L14",
-          "version": "repo-lines-v1:sha256:10341e626512585f879500c4d730d64e404595d68e9d05bbd5cc49458195c8a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyNzZiNGNhNDhkYTNlODM5NmQwMmI1YmRmZTZlZmY1NjRkNGE4NDY1MWFjMDk3Y2FjMTc4MjEzMDFjMzE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZlNDI1NDE2NWI3MzNjODY5Zjc3OTNiNjJmODBmNjI2NzkzNWM1ZDk4MmUyZDI4MjFmYWIwMDRkOTJkYzIxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxNjFmZGVjNGQ2MmNlY2E1NWU3NGExYjc0NDEwNTNkZThlNDljNmVmOGI2ZGVlYjg0Mjk0N2I2YzkwOTkzNiJ9"
+          "resource": "repo://src/app/load-project/page.tsx#L4-L12",
+          "version": "repo-lines-v1:sha256:ff9dd04044c39486a2a2304a6510b0ae85923bb23b786ecf66af3b2ab05d28db:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYxYjU0ODFkNzA4ZDFmZDQ3YmQ2MDFkNDc5NDZjMDRkYzFlYzkxOTZhYzM3ZTRkMzE1YTAxZTQ2NWJiZjU4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYyOGZmNGViOTA2ODM4OTI2NjQyMmVjYWNlMTM2YzE4YTk1YmFmZWVhZWEwZmI4YWE1YTc4ODRlOGIyYTYyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA1YTI3MjhhN2I1ODYyNDVlYWQzMDA3YTlmMGVkNjljNmRkYTNlZGY0ZTAxMTcxNTMwZjVmM2E0OTg4MjNkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhhZmViMjNmNGE5ODE0OWJiNDIzOTk3YjIxM2I3YzE4YzFjNGI0YWI4YWUxNjg2NTNiOWFhMTY4NDZiNTM5YiJ9"
         },
         {
-          "resource": "repo://src/app/new-project/page.tsx#L10-L14",
-          "version": "repo-lines-v1:sha256:184ed0fe482b415a0a90f609c9f291f6901655d1a59ff2199b651dac09dc4f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2MTM3MTZlZWY0ZDZkMWFjMDAyMmFmNzc2MTYwZmI3Yzk2NzFjYWM3NjMzMGFmYjUxZTIzYTE3Mzk0ZDNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIzYmIwNGRlZjUxNDIzNDhjZDU5Y2FhNDRkY2I3YjM5YWRjZjVlMmJjOGM3YWQ3ODA4ZWRhZGJmNTIxZWEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU2ODMxMjhjOWJlYjFhZTI0M2M3ZDI3MzljNWY2OGEwZjZmOTVmZDhkMjA4MTkzNTE5YTc1MTcwOGFhZWNlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlMGQ2YzY2MDNlOGRhMDAzY2UxYzdhMzVkMzAxMmY3YjdhMjhiYWMyZjYwODBhMTgwMjI4MzMwOGIwZThjNiJ9"
+          "resource": "repo://src/app/new-project/page.tsx#L6-L14",
+          "version": "repo-lines-v1:sha256:a9bc8cddc35df74d0bc6abf548a66558cfcae727dac1f0e866b230d49f6fb262:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIzYmIwNGRlZjUxNDIzNDhjZDU5Y2FhNDRkY2I3YjM5YWRjZjVlMmJjOGM3YWQ3ODA4ZWRhZGJmNTIxZWEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY5ZDhhMGFjZDcwMTBmYmRkZDU4NTQ4MDUwMjZmYTQwZGNlNWY5YjA5ZDY2NmE1ODU4NDdiNDc0MzAzYzEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlMGQ2YzY2MDNlOGRhMDAzY2UxYzdhMzVkMzAxMmY3YjdhMjhiYWMyZjYwODBhMTgwMjI4MzMwOGIwZThjNiJ9"
         },
         {
           "resource": "repo://src/contexts/ProjectUploadContext.tsx#L22-L34",
@@ -141,8 +141,8 @@
       "statement": "Each DroppedFile row offers a type Dropdown whose options are exactly the route's allowedFileTypes (so preselection can be overridden but not extended) and a delete control that removes the list entry matching both the file name and the currently selected type.",
       "evidence": [
         {
-          "resource": "repo://src/components/multiStepForm/steps/fileUploadStep/dragAndDrop/DroppedFile.tsx#L21-L53",
-          "version": "repo-lines-v1:sha256:c26067643781e13748f4537027813e28c216bce91e2b638974717527c41d784c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjNjYTk1ODVkMTdmYTg5YzRiOTg0MThlYzY4M2I0OTVmZjUzNjUxNGQxMzk1ZjA3NTM3NTE2NmE1NjY2YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTAwNTlmNDhjYTU2ZjZiNTBmZGM2OWExNWM3YjdlNjMzY2MxZTEzNjA4ZGFhNTBlZDkyM2JlYjBmNjM2ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYmY0Mjk2ZTRkNzA4ODA3OWVmYTg1ZDVlODY0YmNmODEyYjk4MWMxNDhlNDFjYWVhMDFkN2FjNWMyMTY1ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNjlhZjdiZWExNTIyMmE5MjUzNjA0Y2VkN2ZkYzNmMTg1MmEzNmMyZTI0YzM1MDUxMDQ0ZjEwYjMzNzA5YzAifQ"
+          "resource": "repo://src/components/multiStepForm/steps/fileUploadStep/dragAndDrop/DroppedFile.tsx#L21-L66",
+          "version": "repo-lines-v1:sha256:61cf61bfff068fa67faf87a270ea4004009cf627c170824572423e5e502011b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjNjYTk1ODVkMTdmYTg5YzRiOTg0MThlYzY4M2I0OTVmZjUzNjUxNGQxMzk1ZjA3NTM3NTE2NmE1NjY2YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYmY0Mjk2ZTRkNzA4ODA3OWVmYTg1ZDVlODY0YmNmODEyYjk4MWMxNDhlNDFjYWVhMDFkN2FjNWMyMTY1ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/components/multiStepForm/steps/fileUploadStep/dragAndDrop/DroppedFilesList.tsx#L13-L22",
@@ -169,12 +169,12 @@
       "statement": "The configuration source selector groups FILE_UPLOAD and MANUAL_INPUT under a single Customize Configuration button that is active while either is selected, while the default button both switches to DEFAULT and immediately triggers the reset handler; CustomizationTabs then switches between the Upload File and Manual Input tabs.",
       "evidence": [
         {
-          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ConfigurationSourceSelector.tsx#L12-L33",
-          "version": "repo-lines-v1:sha256:87e2d3410680d4ecc591a998a722f1d8c34e712893d742187b73cecf893ef2c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZGFlZTc5NjJkZmM2ZTM3NzlmOTJjZTRmMThkNWNjYmY4YmIwMGFhMzRkMTBhYTgzNjZjZTFmYWJlMWZhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMjgxMDY3NjJiZDVkMzQwYTc3ZjU1MjEyNzM1MDEyZjhjNGZjMDg3M2Q5ZmM2ZjljZDUyODE1MTEwOTI2ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwZjEyOWQ2ZWRjYTc1OGRjZmQ0YWEyNjIzZTlhNGE2ODJlZTk4ZDYxODBhMDA4NGMyN2NiZjJmOTgzNjgwZDIifQ"
+          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ConfigurationSourceSelector.tsx#L12-L53",
+          "version": "repo-lines-v1:sha256:d13ce199791b22d9c53c55b50168be8cae56e30486b6ede135a8bbea2c40248d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZGFlZTc5NjJkZmM2ZTM3NzlmOTJjZTRmMThkNWNjYmY4YmIwMGFhMzRkMTBhYTgzNjZjZTFmYWJlMWZhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMjgxMDY3NjJiZDVkMzQwYTc3ZjU1MjEyNzM1MDEyZjhjNGZjMDg3M2Q5ZmM2ZjljZDUyODE1MTEwOTI2ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/steps/configurationStep/CustomizationTabs.tsx#L10-L30",
-          "version": "repo-lines-v1:sha256:a8f7440a4ba9d89bf553dc14a8625978f6344c538e99b50b3925816c524682c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllN2U3NjQzZWFiMjg4ZGRjNmMxMWQ0ZDFjYmNjMTQ1NDQ0YTc4MGU1ZjhjNDg5NDdhNDBiZTBhMDY5NTY1MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNDcyODU4YjRkNTg0OGU3YTlmYTFlODYyZjljYjA5NjRlYzhjMDljNTY4NDRkODkwNTgxNDFmMWNkZmRlNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1Mjc1NWNmZTZjZDY2ZGMwODZiYzNjY2I0NDUxZTNjYTNjNWRhMjg4Mjc2N2I0Y2FlOWIwYjkxYTVmMzJjYzYifQ"
+          "resource": "repo://src/components/multiStepForm/steps/configurationStep/CustomizationTabs.tsx#L10-L52",
+          "version": "repo-lines-v1:sha256:1cf87c56ac149f3e870ab9bfaa21caa912a134449138511fea56d4dc568d95f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllN2U3NjQzZWFiMjg4ZGRjNmMxMWQ0ZDFjYmNjMTQ1NDQ0YTc4MGU1ZjhjNDg5NDdhNDBiZTBhMDY5NTY1MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNDcyODU4YjRkNTg0OGU3YTlmYTFlODYyZjljYjA5NjRlYzhjMDljNTY4NDRkODkwNTgxNDFmMWNkZmRlNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -183,12 +183,12 @@
       "statement": "The configuration file-upload source accepts a single file via DragAndDrop, reads it as text with FileReader, and a successful JSON.parse replaces formData.traceLinkConfiguration wholesale, whereas a parse or read failure sets a fileParseError that is displayed while leaving the previously loaded configuration untouched; clearing the selection resets both the file and the error.",
       "evidence": [
         {
-          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ConfigurationStep.tsx#L35-L60",
-          "version": "repo-lines-v1:sha256:0602f34cace20a8d34f12133ba6fbb09df9af7701401a0e603e7cde5a1a74d83:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMTQ2ZDFiOGJhNThhYjA3ZjljZGRmYWFhOTZjYTBmZGNhNGI2M2ExOTY5NGFiZDZjZmM1NWRiOTNiNjY4NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYzNlMWEzMWU0ZWZiYjhjNGQ1MTdmMDhkODNlYjVhMTg2MGQ5OTgwNmYzM2VjMGJlNDMyNGQ0ZGFiODMwMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNjEwZTQwMGZlNWQyOTc3MDFiODlmZDNiOWJhY2EzMjZlYTk1ODRlY2UzMGU1YWYxNGRmMGIzZDk4ZmJiNjQifQ"
+          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ConfigurationStep.tsx#L17-L60",
+          "version": "repo-lines-v1:sha256:03bddcbb48de6fba1c3a394ae8f11045e8aa3bab81d804ba6427e88c3bfd15f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMjI2NWE1MGNiYWZlODYxZjRlYjJiZTk3OGE4MjNjNTgyYWI5ZjUwMTIyNjZlMzQ4NTZiOWJhMGVhOThmZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4YTgxOTk4ZGUxNTBhNjZhZTFlNGQ1N2UwNjZhMzYxM2FmOGEyYjY3M2U0NTg1ZmQ3ZDhmNGZmZDM1Yzc3NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNjEwZTQwMGZlNWQyOTc3MDFiODlmZDNiOWJhY2EzMjZlYTk1ODRlY2UzMGU1YWYxNGRmMGIzZDk4ZmJiNjQifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/steps/configurationStep/FileUploadSection.tsx#L10-L29",
-          "version": "repo-lines-v1:sha256:70bba3d5453f1911e7b625a6e7033f4cc4bd111fc67c2e8aa25cbb427ae96a00:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MjhmY2NhZWQ5MzcwNDc1N2I4MWNlMTIxMTg4MTg1NDkzYjI4NTgyZDIyY2RjYTdhMDM2ZWMzYWYxMWM4YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3N2QzZmE4ZGQ3MjJiMzZhYTI2ODlhYjY3ZThlY2UxMWJlNDc2YjU2MmIwZjQ1NWRmYTM1MDhlMTdhY2JiZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/components/multiStepForm/steps/configurationStep/FileUploadSection.tsx#L9-L30",
+          "version": "repo-lines-v1:sha256:5173ddae60d0634533c8fe96a47d60c53f530146c6c9f33eb35697cfdd1082cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZDYxNTJiNjM1NzVmY2Q4MjgxNDQ5YzVlMDY2Zjg4YzdiMmQxNDc0ZDFmZjA5M2E1Yzc1OWRlNTQyZjUxZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -197,8 +197,8 @@
       "statement": "ManualInputSection renders one text input per traceLinkConfiguration key (labels title-cased with :: separators spaced out), merging each single-key edit back into the configuration, and provides a download button exporting the current configuration as pretty-printed ardoco_configuration.json plus a Reset to Default action restoring the backend baseline.",
       "evidence": [
         {
-          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ManualInputSection.tsx#L15-L77",
-          "version": "repo-lines-v1:sha256:8d9e4e0a2d453b5f6cbf8b3f5f62d68c292a2b987b6441be51ce0dc587d740a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNjhjZmRlMmU5YzZmZjY1NGIyOTk4NDVjMTI4NTExNWI5ODM2NGZiMzhjYTgwNmQ3NTYxYmEzODY5MGYyNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NTM5NjIzYjVhMjdkZGU0Y2QwNzIxZTE5MGM5ZDNkZWE4Mjg1YmQ4Y2Y4MThmNTg4YmM3YzE2Mzk4OGU5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OTg3ODBhN2NhNWY1NGY0Nzc4YjYyMzM0ZThjMzZkMTAxNGFlN2U3NGViYjNlYzYxNDRiMGIxMmY2ZTJlZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YTIyNWI0YmM3NTUxYjY5OWQ3NjU3OGVmYjk3MDVhN2YxNDA3Y2RlMDcxMGJjYThhODBkODI1YzBmNGY1ZmUifQ"
+          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ManualInputSection.tsx#L11-L78",
+          "version": "repo-lines-v1:sha256:4b2e2fda07a5779e2aeaaea823632ae2290b47090c17fb1fbb9f9a1fd4943b9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMTMyMjZlZmI2YjhlOTEyNjc1OWZmOWYyYzc0MjMxZjU4ODNiNzFiNzhmOGNkODNjYmZkYWRlZDA4NDAyOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YTdiZmUwODMxZmNlNzA4MzNiOWU5NzVlNGM1N2M5MTcyZDA5YWM3N2I5NTFjNmJiZGI0YTAyMjFmOTU3ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MDYwNjViZDNjZTYwMGUwMWU3ZGU0NDI0MDZjYTZiNzQ0NTllMTQ1NTQ1ZTFiMTIxODE2NjE4NGU3NjFiNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYzc0ZmZhMTY4Nzc1MzYzNjBlOWNhNzIwMWIwMWM5Mjk5ZjUxZTlkZmQyZjU4NzZmODM1MzFhYWY4ODJiOGEifQ"
         }
       ]
     },
@@ -211,8 +211,8 @@
           "version": "repo-lines-v1:sha256:51f163dc7222057b4ef9dc4b8fc7a948b41fde8970c173d9224b93590352b909:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU3YjlkOWFjNjUwMjJhZDY2YWU3ZTBmMGZkMDFmMjAzMjJmYWQ1ZDI5NjdlMDlkOWEzODNkNzVhYzE3NDhlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBiMWVhNjZiZjY2ZTc3YWMwYWUyMzU4MWU0NDE0NWJkOGQzZDIwZjVkNDc3YTEzYjEyYjVhMzhlZDkwMjU0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWIxNGE5YzcyZDIyNWE1M2M4YjBjOTEyNWJjMTAzZDBjZmYwNWNmOTg2ZDBkYWFlNmNiZWY5Zjg0ZDViMDhhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc2Y2ZiYmJjNjc5ZmZlZDA0M2E3ZWZmOGE3MzBkYWIzYWMxNGM3MTMyY2JjMzFlYzhlMjBhNWVkMzY2NWFhZSJ9"
         },
         {
-          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ErrorState.tsx#L5-L27",
-          "version": "repo-lines-v1:sha256:32fb4109f89a9d235ecfafa9d19c3f3aa090e6a7fba492cb433277f6f9c72e50:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjAxZWZlYjdlYTE2ODE4OWJhN2IyNjU4NjE0ODI0YTVmYWZmMGEwYjI5NmYzNGI0NDRlOTRmYzU0ZmIzMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyOThhZDhiYzM1ZDZkMWE2ZDMzMjZkZjI4ZTVhZWQ2MDNkZGE4NDZiMzcyYTVlMWY0YWM4Yjc1ZmQ1NTIxYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/components/multiStepForm/steps/configurationStep/ErrorState.tsx#L1-L28",
+          "version": "repo-lines-v1:sha256:f91d655602b3628f945dd7f41ff0dc54532d3ff09bda01da5287a1b048c63591:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNjM0NmM1ZmM2ZGM1MDcyODBkM2ZhMWRmYWFiMzMyNGZlYTNiMzU0NDdkYjdmZTcwYzRiYmNhZjc1ZGQyODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/contexts/ProjectUploadContext.tsx#L57-L86",
@@ -243,8 +243,12 @@
       "statement": "SummaryStep is read-only: it shows the project name, the selected trace-link type, the inconsistencies flag as enabled/disabled, the file list with types, and a collapsible configuration preview that shows only the first three entries with a See More/See Less toggle and marks empty values as default/empty.",
       "evidence": [
         {
-          "resource": "repo://src/components/multiStepForm/steps/summayStep/SummaryStep.tsx#L20-L77",
-          "version": "repo-lines-v1:sha256:656b66eb72f53c4bc4294cc75b2a61e8669eacffa14739ac1a89345b59b8c1ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MWY4Y2EzZTlmMWQ3ZjM3MDgzZjE4MzMwNTcyN2Y4NWY0YzZkMDI5MGZjOGYyZWMwMzA3ODUwOWUzODhiMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjE1ZmQwM2NmYzJiZWViZjgwNGExN2FjNWU5NDc5NTFmN2NkMmRjMDU2MDUyMjQ5OWM2MDZmZGJjZDcxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMTkyMmRjNjJjNzljMzg3NzhkMzk3YWZkMGRhMWIxZjAyZjRlNjk5OGNhNTFmNGI5ZTlmYzNkMzM3NTliODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OTM3Njc5MWU2OTQ3NmY3YTA3MTg5NmRjMjViOTEzN2VmODQyM2UzZTk2MzQwY2NmYWMzMzIzZDQyY2E1MWUifQ"
+          "resource": "repo://src/components/multiStepForm/steps/summayStep/SummaryStep.tsx#L18-L51",
+          "version": "repo-lines-v1:sha256:af3502b0282b219e18503fb33a0a428d171951ec6181d2e906328c993215aee4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MDQ5NGFkYzllODFjMDVhOWQzN2ExNWNiODM4N2VjMzdjN2Q2NDQwMWQ4YzU2NTg4YTA4YTI4N2U3ZmE2ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOTRhNjY0Y2ZiNmE1NDRmYTVmZGMwNThiMTA3YzRkZjBlNmIwN2ZmNjI3NjUxYjhiMTViZTVlMjJkNWIyY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZjk3ZGMzYzhhYzM5ZGM1Y2Y1MWY0NTZiYzVhZjc1M2JkMWNkN2RlMDc1NDZkMmYxMDBlMmUzMjUzNTdjNDYifQ"
+        },
+        {
+          "resource": "repo://src/components/multiStepForm/steps/summayStep/SummaryStep.tsx#L53-L94",
+          "version": "repo-lines-v1:sha256:c52cc2ab8d245535f2b2f2087ed9d4c96600185173a9b93a486351550e886ce5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYTNkNjgxY2NlMTY2Zjk0ZDFlMmI1ZTZiNDQ4YWJmMDRlZDNmYWNlMjI1NWVjODMyYzYwMWYxNTZlODY1MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YWRiNGRjM2QzOTQ3MjMyYWVmZWU5YzUyOTI3NjdjNjA0ZDk5NjNkZjc4NWZlMGYzMTg4NDE1ZTdhNjgyMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -253,20 +257,16 @@
       "statement": "The wizard's handleSubmit runs two fallible stages — fetchArdocoApi, then storing the submitted usedFiles via storeProjectFiles and metadata for all uploaded files via storeProjectMetadata under the returned requestId with the inconsistencyRequestId recorded as a metadata extra — and on success nextStep redirects to /view/{encodedRequestId}?type={traceLinkType}&inconsistencies={param}, where inconsistenciesParam maps to true (SWATTR same-run), a separate request id, failed, or false. An API failure opens LoadingErrorModal while a storage failure opens the single-Okay ErrorModalFileUpload defined in the same file.",
       "evidence": [
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L123-L146",
-          "version": "repo-lines-v1:sha256:637c18c352a692eab56f97da2033dd2517212cd50804610a25e9d983ba43e8f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZDhkMzNiMmY2MmVkOTE4NGVjNDYyYTg2MGFiMzE4YTlkMmY2ZWU4MTUzMGZmMTkwZGIyNmNlZjcxMWJiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNjY5OGRmYzQ0YTEwODY0OGVhMDEyNTIzMGNiMjQ3M2U2ZmI5N2ZlZWU3MTQyNmUzYTUyZjIwNDYyMDhkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNGVhM2I4YTNlYTgxNzg5Y2QyNDJkNGFjYzA4YTJiMDcyMzU0NjViNGQ2YmE3NmJiZjA4ODJhNDk5MzlkZDgifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L126-L150",
+          "version": "repo-lines-v1:sha256:c85c2a872e61bed4fb8d6b1f6a416c6242a7180b06130f3702e6ba3eb8dc062d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMjQ5MTJkZDcxM2E2MDUwYzBhZjU5YTc0NmEyZWIyNDNmZjY0MWJhZGY4ZjM1YzJkMTM4YzIyZDlkZmU0MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MDE4ZjYwNWIxMjU4MTAwNmE4ZjZhZDk3MjA4YjZlNzE3YTI2MTFkOGQxNzUzN2IyNWQ3MDEzYWNiOGVjOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNzUzMmUzODliODlkNWQzOTM1M2E5YzcwNjU2ZGZkOTc0YjAxMTBiNThkYzgxNzA4YzJhNDdiN2NlNzgzOGEifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L229-L263",
-          "version": "repo-lines-v1:sha256:7a0ac428e86bb8854cdaef6fe410c04308750e4c7f6329cfe8d8036f98f7303e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzIxZWM4MmQyZWMwNWJiNWI1ZTJmYzYxNmFmNTg5ODllNjRiOTBjMmYyZjMzZjZhYjk3N2E2ODM4ZWY4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNWNhYjhkN2ZmOWRkNzhmODdkMjEyMjM5NDBiZWZlZjJmYmYyYTBmZGZiMjIwYTc3ZDAwMjRhZDA2NmY2M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L210-L221",
+          "version": "repo-lines-v1:sha256:931a32022ba128cf52e8d84fbfb053c6bf23ab7cf121865e1c6bd963d1ecb894:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOTNlYmY4OTMwNjljZmY5NDlhNjM0OTI3Zjk5OGQwMDYxNzE5NmMzMThlZGM3Y2E1ZWU0NmJjNDNmMzQzMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NTUyYjZiNjYzYjUxZDA1ZDRiMTM3NmRmYzZlODBhNmQ5NjJkZmM3MzQ4NzQxMmJjMDIzYWZjYmFmODFkYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5OGM1YWRhMDg4ZWE0NjFjZmNjZDRlMzBjMzAwMGZiMjAxZjAwZTVjZjQ5NzdjYmYyOGE1MTgyODJhZTY1YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZWUyZGYwZjJhODU0ZmZiNjk5NTI4YzA0YmQzZjU5ZDRkZGM1ZTIwZTE5MjNiNTM4ZmY4MWY4MDA2MmNlYzQifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L24-L33",
-          "version": "repo-lines-v1:sha256:a3dc125391eef9d18ce1a0fb707ee323dfda3a34a08380ff4ce21269535129e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYzhiMTU2YTJkNzU1OGM4ODc2MjBjM2QxNjcxY2I4ZTA3YmI2ZTgyMmJhMmY2OWJlYTU3MGQxMWU2MDIwNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NDIwMzNmMGMzYzFlYjgzMDcwZjlhZTRmZGRlOGZlMzk4MjFjMjY0YmNhMWVhYjM1ZWZiYjk5OTZhNGNkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYWQ3NmViZmEyZTVhM2E5MTM5NTFhNjYxNWNiMDQzOGZhYTdlYjI5NWM3ZDU2ZWU3ODNkMjg1ZDBkYzk2ZTYifQ"
-        },
-        {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L96-L118",
-          "version": "repo-lines-v1:sha256:32367479957e5268e0cc6c977aa4a97808530edd04666238e815eff6220c63cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWFkYjhlZTFjYjRmYjc2NmM0Y2ZlYmVmY2VhYzY2YTI5OTYxODE1MmEzNGQzZTllMzU0ODIyNTZlNTlhMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYjZlODM1YjIzNGUwNmZlMmIwM2U4MzRjODA3NmYwYjg1ZmJiZGY3MmY1NWRlNjYwZmZkNTE5NzhjYmRjNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNWQ2M2ViNjg3ZWU5OTYxMDllZjJlMDJiOWQ3ZjVlMDVjZGJkNzdhOTgwOTYzNDJjZTQzMzA0NTZkZDAxNDQifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L22-L33",
+          "version": "repo-lines-v1:sha256:a852fdf1d2b60726e779bfd5434cdd6528bf92f73472a9efa0093e3e23981a01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3ODQ5ZDdhZGEzNGQzMGM1ODI2OTU4NTRmMDZkMWYzMTY5NDQ3NGJkMGMyMDhjNDRlNTIwMWQ4Y2RiY2QzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYWQ3NmViZmEyZTVhM2E5MTM5NTFhNjYxNWNiMDQzOGZhYTdlYjI5NWM3ZDU2ZWU3ODNkMjg1ZDBkYzk2ZTYifQ"
         }
       ]
     },
@@ -289,20 +289,20 @@
       "statement": "LoadingErrorModal is an overlay-click-immune dialog with two actions: Retry merely closes the modal (the user stays on the Summary step), while View Files Only closes the modal and takes a purely local escape hatch — generating a fresh uuidv4 storage id, storing all uploaded files plus metadata under it with no second API call, and redirecting to /view-provided/{storageId}; a storage failure on this path opens ErrorModalFileUpload instead of redirecting. The same modal component is reused by the /view/[id] polling page, where Retry re-runs the result polling and View Files Only merely dismisses the error.",
       "evidence": [
         {
-          "resource": "repo://src/app/view/%5Bid%5D/page.tsx",
-          "version": "repo-file-v1:sha256:691b031e98235a4cb2b7aa284787901408682439625724bf2a7da347d4f70976"
+          "resource": "repo://src/app/view/%5Bid%5D/page.tsx#L175-L186",
+          "version": "repo-lines-v1:sha256:3c50320d13a811f1d399e99aeebf7dffdfb2a66feb6a43981d679f74bb4ed8cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MDZmMDI1ZTk5MTI1Y2ExMTVlNzJiNWY5ZmM5NzNiZTVkYWU1NWI2ODAzZmUwMjQxMzBlMTE4ZjIxNzRkZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4N2E1NWI3ODY3ZmEzZGQ4NDg4NGM1YWY3NGZjMWFkZmU2YzI3MTBjMDM3NTI0ODJiMThlZDAzZTJjYWFiODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MWE3ZjVkZTExZmY2YjM2MGY5MTlkNDk5MjFmZTU5ZjA5ZGVmMjc0YzgxZDAyMjRjYzU2ZTdhYmJlMDY2YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NjUwZmMwMDNkNDc3MDE0MTU1Y2M5MDc3OGMxMjEyNjEyY2QwZjNjZjE2YWFhNmU0ZGI2MDliMzJhN2Q4NzgifQ"
         },
         {
-          "resource": "repo://src/components/LoadingErrorModal.tsx#L11-L48",
-          "version": "repo-lines-v1:sha256:47b67fdb47ee819ab9b4e89daffe08a9375c4e0f98962d196bf0cb6f217f2bb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYjgwMWU0NzdjMzQxOWNmMTQzNmQ5YjhmYmI0NjcwYTQ5Nzg1ZDdhY2VjMDkxNWYzMjczYTJmMDg5OWYwMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/app/view/%5Bid%5D/page.tsx#L240-L245",
+          "version": "repo-lines-v1:sha256:37aae0e2fcd8c892d37337422fd567724bf323cc2a107f6e1d8a195e3614fa62:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIwYWI0NGQ0MTA2ODRiYzIyNmQ1YzgzYmI0NGE2ZTllY2Y4YzRmYTcyNGM4NmFlNmQ1MWJhODFkZWUwYjRmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE0MTQzNjc2NmIyZjhjNGZkNzA3NmU5YTdiZTJmYjNjMjQ1NzI4MjI4YmNiOWRjM2E3NmY1MWE1YTQwYzFkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUyMmIxODMxZDE2ZGExODNiZTMyODNmZGNmYTdjNzhiZWQxNjk3M2JjMGFhMTlhMjdlNmFlMDA2YTNmNmIwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU5MDIwODU3MjA5MWJmMTcxMzdlMWYwOTVjMGI4ZDdkY2JkMThhYTkxMDI5ZTE0YjA0NDc4ZTI5N2NkNzg1OSJ9"
+        },
+        {
+          "resource": "repo://src/components/LoadingErrorModal.tsx#L10-L48",
+          "version": "repo-lines-v1:sha256:8636a0017fe31d7afd4541d51ae8cbcb937aa4c768d49536da146b2feb529992:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MmZkMDMwMThmZWM0MWI2ZjUwOWRiNGEyNGQ5NTBiYzBkNzgyZDZiMTg5MDg2ZTEyYTljNDBkNTdhZjhmY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L153-L166",
           "version": "repo-lines-v1:sha256:6d0b093e84c79e048ccd1230bc0b4665af5d91a93230c5b4ba184a62dc7a0025:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTM5MzNhYjkzNzMzZTJiMDJiMjUxOTc3ZTc1OTI5MDQ0Y2YxZTk5NGJmMWVkNDg5NDE5NzUwMjM4ODYwZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmM2ZjYWU3NmU1OTkwMTU4YTAxOWM5MzlmMjc5MDQ3NmZiNjBlMmQ2MjdlYzA4ZWJmMDkwYmQ5ODAxNjdhOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlM2MzZTMyMTJlM2QwODU3ZDBkZmVlNzQxM2M4NjU1N2RiZDgyYTQyMzEzYjkwN2FlZjFhZGI3ZjQxOWU0YWUifQ"
-        },
-        {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L208-L218",
-          "version": "repo-lines-v1:sha256:3619a2667f598196f7b2f2303a12dd72ec294e4e9c0991dcf5e1751268d4265e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjE1ZmQwM2NmYzJiZWViZjgwNGExN2FjNWU5NDc5NTFmN2NkMmRjMDU2MDUyMjQ5OWM2MDZmZGJjZDcxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MTQwODljYTgzMTYxODY1MDBmZjM2YTMzNzI2YTBjYWQ5YWM2MTdlNTliMjc2Y2E1YzI4Njg1YmVjODA1ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZmE2MWM4YmY0MGRkOWQwMzk2NDE4M2QyNTJkODk0NTlhMTg2OTgxN2I2MDcxMjgwZDM4NWZlNTZiODA0YjMifQ"
         }
       ]
     },
@@ -375,14 +375,18 @@
       "statement": "The /view-provided/[id] route is the local-only counterpart of /view/[id]: it loads the stored file-type list and the TraceLinks/Inconsistencies files from the browser's OPFS via loadProjectMetaData and loadProjectFile, parses them, and renders ResultDisplay without any backend polling.",
       "evidence": [
         {
-          "resource": "repo://src/app/view-provided/%5Bid%5D/page.tsx",
-          "version": "repo-file-v1:sha256:6d20d22f229464f791a9820b0bb0c8f8833138dfa0dc28c418d086e473b79918"
+          "resource": "repo://src/app/view-provided/%5Bid%5D/page.tsx#L37-L74",
+          "version": "repo-lines-v1:sha256:08d67453cad08fcfed764f9f6ce2814170e41b0bfd0021890e2c70e226086bcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhODcxMGUwOGJiNmRlZjlmYTdhZDg4M2Y5ZGZhYWViOGE4ODhmNmM3ZDU3NDI0NTEwNzk0YmQ4NTY2Njg4ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjBiZWVlNTEzMDhlOTM4ZmUzNTUxNjQyMzYxZDQ3NWViY2I4MDRlYjQ4ZjZhOGUwYjJkOWMyOGQyZTI2MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYjdjODIwYWQ2NmUwYTliMmQ4NWRjNjU2NmZlMGFlZTY2ZTFiOTkwODRlMTk5NzNjZTUzNDg1MTJlMjRhOTgifQ"
+        },
+        {
+          "resource": "repo://src/app/view-provided/%5Bid%5D/page.tsx#L76-L122",
+          "version": "repo-lines-v1:sha256:744c4e13acdd4be14e1afc557aee02615d721c6f7b559d458d88fd06ff58f787:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiYWMyOTZjOTYwYTgxYTE0YTIyNzliNGY2ZmVkMDljODYxYWRhMjVmZTQ4OWY3ZDMzMWU2MzcyNTk5NDA0N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMzRhYjk0OTNmN2RkYWNkZjE5Njk0MTczMmQzMzQ3MDVkMTI0MDkyNDlkZDQ2ZmNkMTYyNTFjZDY2YTQ3M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZWM5ZjhlY2QxYjc1ZmIxMDQ1N2RmODk4NDAwOTdkMzg5ZWU4NjY4OTRlZDJmOGRhMzQ0MjlkNjM1MTBjNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMzBjYmFkYmU5YTFmNjgyZDIyODY2Mjc2MGQ0YTRlYjQxNTA2ZmEzYWQ2OWVjMmQ1MzgyNTY1OGMzZjY0YzgifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-16T15:06:02.471Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T14:30:10.188Z"
   }
 }

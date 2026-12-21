@@ -4,8 +4,8 @@ title: "Client-side project storage"
 description: "How TraceView persists projects in the browser's Origin Private File System: one OPFS directory per project keyed by request id or uuid, project.meta.json with per-file metadata plus the inconsistency request id, the shared 'Architecture Model' stored name, load and delete semantics, and the navigation guard that deletes stored projects and aborts in-flight requests."
 tags: [architecture, opfs, client-storage, persistence, navigation-guard]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-16T15:06:02.471Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
@@ -51,7 +51,7 @@ sources:
     resource: repo://src/util/useDataLoader.ts
   - id: openwiki-source-b60decb03ea1c257f6cfbbf7
     resource: repo://test/test-sadsam-json.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-16T15:06:02.471Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # Client-side project storage
@@ -100,7 +100,7 @@ OPFS root/
 }
 ```
 
-The `inconsistencyRequestId` records the request id of the inconsistency detection: it equals the main project request id when inconsistencies come from the same SWATTR run, is a separate id when the wizard started a dedicated inconsistency detection, and is absent when none was requested or the separate run could not be started. `readMetadataFromFile` still accepts the older array-only format — a bare JSON array of file entries is wrapped as `{files: parsed}` on read — so projects stored by previous versions remain loadable.
+The `inconsistencyRequestId` records the request id of the inconsistency detection: it equals the main project request id when inconsistencies come from the same SWATTR run, is a separate id when the wizard started a dedicated inconsistency detection, and is absent when none was requested or the separate run could not be started (the extras spread means no key is written). `readMetadataFromFile` still accepts the older array-only format — a bare JSON array of file entries is wrapped as `{files: parsed}` on read — so projects stored by previous versions remain loadable.
 
 ### Stored-name rule
 
@@ -114,12 +114,12 @@ The `inconsistencyRequestId` records the request id of the inconsistency detecti
 | `TraceLinks` | `TraceLinks` |
 | `Inconsistencies` | `Inconsistencies` |
 
-The shared `Architecture Model` name is the central convention of this subsystem: because the file name alone no longer reveals whether a stored model is PCM or UML, `project.meta.json` is the only record of the actual format and of the original file names. The form validators cap projects at one architecture model (PCM or UML combined), which is what prevents two models from colliding on the shared name — the storage layer itself would silently overwrite, since a second write to the same handle replaces the first file.
-
 Two invariants follow from the write design:
 
 - **Writes are not transactional.** `storeProjectFiles` and `storeProjectMetadata` are two independent calls; a failure between them can leave files without metadata, and a failure inside `storeProjectFiles` can leave a partial set of files.
-- **Metadata and file bodies can diverge in the new-project flow.** The wizard stores file bodies only for `result.usedFiles` (the files actually included in the multipart request(s)) but writes metadata for all of `formData.files`, so metadata can list an artifact whose body was never stored.
+- **Metadata and file bodies can diverge in the new-project flow.** The wizard stores file bodies only for `result.usedFiles` (the files actually included in the multipart request(s)) but writes metadata for all of `formData.files`, so metadata can list an artifact whose body was never stored — the metadata entry resolves to a `loadProjectFile` `null` and the panel shows its "not found" fallback.
+- **Read-back is lossy when metadata is lost.** `convertStringToFileType` defaults the shared stored name `"Architecture Model"` to UML and maps unknown type strings to `FileType.NONE`, for which `getResultViewOption` has no panel mapping — and the architecture viewer dispatches on the returned type (`parsePCM` vs `parseUMLModel`), so a stored PCM model renders correctly only while its metadata entry survives.
+- **The `Architecture Model` name is a deliberate ambiguity.** `getStoredFileName` returns it for both PCM and UML; the file name alone no longer reveals the stored format, so `project.meta.json` is the only record of the actual format and of the original file names. The form validators cap projects at one architecture model (PCM and UML combined count toward a single limit), which is what prevents two models from colliding on the shared name — the storage layer itself would silently overwrite, since a second write to the same handle replaces the first file.
 
 ## The `ClientFileStorage` API
 
@@ -150,8 +150,6 @@ Two consequences matter for callers:
 - The directory lookup in `loadProjectFile` uses `create: true`, so probing an unknown project id creates an empty OPFS directory as a side effect before the file lookup fails and returns `null`.
 - `convertStringToFileType` maps exact `FileType` values to themselves, defaults the shared name `"Architecture Model"` to `UML`, and maps anything unknown to `FileType.NONE`. Combined with the metadata fallback, a stored architecture model whose metadata entry is lost is read back as UML.
 
-The architecture-model viewer depends on this resolution: it calls `loadProjectFile` with `ARCHITECTURE_MODEL_UML` as the fallback and then dispatches to `parsePCM` or `parseUMLModel` based on the returned `fileType` — so a stored PCM model renders correctly only while its metadata entry survives.
-
 ### Error asymmetry between the two readers
 
 `loadProjectFile` converts `NotFoundError` into `null` so viewers can render a "not found" fallback, but `loadProjectMetaData` performs no error handling at all: a missing project directory or unreadable meta file rejects its promise. The `/view-provided/[id]` page calls `loadProjectMetaData` outside its `try`/`catch` (which only wraps the trace-link and inconsistency parsing), so opening a stale or nonexistent stored-project URL leaves the page in its loading state instead of showing the error banner — and that banner's Retry button is rendered with `retryAllowed={false}` anyway. `loadInconsistencyRequestId` is the tolerant counterpart: it wraps the metadata read in a `try`/`catch` and degrades to `undefined`.
@@ -160,21 +158,24 @@ The architecture-model viewer depends on this resolution: it calls `loadProjectF
 
 ### New-project wizard (`MultiStepFormNewProject`)
 
-On the final wizard step ("Calculate Trace Links"), `handleSubmit` first calls `fetchArdocoApi`, which decides which files are actually submitted to the backend and returns them as `usedFiles` (for non-SWATTR runs with requested inconsistencies, the documentation and architecture model are always included so the result view can display them alongside the inconsistencies). Only after the backend call succeeds:
+On the final wizard step ("Calculate Trace Links"), `handleSubmit` first calls `fetchArdocoApi`, which decides which files are actually submitted to the backend and returns them as `usedFiles` (for non-SWATTR runs with requested inconsistencies, the documentation and architecture model are always included in `usedFiles` so the result view can display them alongside the inconsistencies). Only after the backend call succeeds:
 
 1. `storeProjectFiles(jsonResult.requestId, result.usedFiles)` stores the submitted file bodies under the backend request id,
 2. `storeProjectMetadata(jsonResult.requestId, formData.files, {inconsistencyRequestId: result.inconsistencyRequestId})` writes metadata for **every** uploaded file plus the inconsistency request id,
 3. `nextStep` redirects to `/view/{encodedRequestId}?type={traceLinkType}&inconsistencies={param}`, where the `inconsistencies` param is `"failed"` when the separate run could not be started, `"false"` when none was requested, `"true"` for a same-run (SWATTR) detection, and the separate request id otherwise.
 
-Failures are surfaced distinctly: a backend error opens the two-button `LoadingErrorModal` (Retry just closes it for a manual retry; View Files Only runs the fallback below), while a storage error opens the single-button `ErrorModalFileUpload` and aborts the redirect.
+Failures are surfaced distinctly, with different recovery affordances:
+
+- A **backend error** (the `fetchArdocoApi` call fails) opens the two-button `LoadingErrorModal` ("An Error Occurred"), whose **View Files Only** button runs the fallback below and whose **Retry** button *merely closes the modal* — it does not re-issue the backend call; the user retries by clicking "Calculate Trace Links" again. Overlay clicks do nothing (`onClose` is a deliberate no-op), so the modal can only be dismissed via its buttons.
+- A **storage error** (either `storeProjectFiles` or `storeProjectMetadata` throws) opens the single-button `ErrorModalFileUpload` (a "Okay"-only dialog also titled "An Error Occurred") and aborts the redirect — no project directory is navigated to.
 
 The **View Files Only** fallback (`viewFilesOnly`) does not retry the backend call. It generates a **fresh `uuidv4()` storage id**, stores **all** `formData.files` with plain metadata (no inconsistency extras — a View-Files-Only project therefore has no stored `inconsistencyRequestId`), and routes to `/view-provided/{storageId}`. The artifacts remain inspectable without a backend result, keyed by a new id rather than the failed request id.
 
 ### Load-project flow (`MultiStepFormLoadProject.handleSubmit`)
 
-The single-step load-project flow generates `storageId = uuidv4()`, stores **all** uploaded files (the `/load-project` route allows every `FileType`, including `TraceLinks` and `Inconsistencies` JSON) plus metadata, and redirects to `/view-provided/{storageId}`. Storage errors here are only logged: the flow still returns the storage id and navigates, so a partially stored project can reach the viewer.
+The single-step load-project flow generates `storageId = uuidv4()`, stores **all** uploaded files (the `/load-project` route mounts the `FormProvider` with `Object.values(FileType)` — every type, including `TraceLinks` and `Inconsistencies` JSON) plus metadata, and redirects via `redirect()` to `/view-provided/{storageId}`. Storage errors here are only logged: `handleSubmit`'s `catch` logs, sets `loading = false`, and the function still returns the storage id, so `nextStep` proceeds to `redirect(...)` and a partially stored project can reach the viewer.
 
-One validation gap is visible at the storage layer: the new-project validator rejects files whose type was never selected (`FileType.NONE`), but `validateExistingProject` for load-project does not. An untyped file in the load flow is therefore stored under the literal `NONE` value `"Select file type"`, comes back from `loadProjectMetaData` as `FileType.NONE`, and makes `getResultViewOption` throw during the `/view-provided` render since no panel mapping exists for it.
+One validation gap is visible at the storage layer: `validateFiles` (new-project) rejects files whose type was never selected (`FileType.NONE`, literal value `"Select file type"`), but `validateExistingProject` for load-project has no such check. An untyped file in the load flow is therefore stored under the literal `NONE` value `"Select file type"`, comes back from `loadProjectMetaData` as `FileType.NONE`, and makes `getResultViewOption` throw during the `/view-provided` render since no panel mapping exists for it.
 
 ## Read paths: how the viewer loads stored data
 
@@ -192,26 +193,26 @@ An id-handling quirk: the metadata call uses the raw route param `id` while the 
 
 When the `inconsistencies` URL parameter is absent (for example on a refreshed or shared link to a backend-polled result), the page calls `loadInconsistencyRequestId(uriDecodedId)` and derives the inconsistency source from the stored metadata: same-run, separate run, or none — mirroring the `inconsistencies` param semantics the wizard encoded into the URL.
 
-### The artifact viewers read from OPFS on both pages
+### The artifact panels read from OPFS on both pages
 
-The three artifact viewers — `DocumentationViewer`, `ArchitectureModelViewer`, and `CodeModelViewer` — load their inputs through the `useDataLoader` hook plus `loadProjectFile`, keyed by the route id. They run identically on `/view/[id]` and `/view-provided/[id]`, which means the panels of a backend-polled result also read the artifacts from the OPFS directory that the wizard stored under the same `requestId`. When a file is missing (`loadProjectFile` → `null`), the viewers render their empty/raw-content fallbacks instead of panel content.
+The artifact panels always re-read their input from OPFS, on both pages. The chain is `ResultDisplay` → `ResultPanel` (one per display option) → `getResultPanel` in `TabContent`, which maps each `DisplayOption` to the panel components `DocumentationViewer`, `ArchitectureModelViewer`, and `CodeModelViewer`; each artifact panel loads through the `useDataLoader` hook plus `loadProjectFile`, keyed by the route id. They run identically on `/view/[id]` and `/view-provided/[id]`, which means the panels of a backend-polled result also read the artifacts from the OPFS directory that the wizard stored under the same `requestId`. (The trace-link and inconsistency panels differ: their parsed data arrives via props/contexts from the page itself — from storage on `/view-provided`, from the poll response on `/view/[id]`.) When a file is missing (`loadProjectFile` → `null`), the viewers render their empty/raw-content fallbacks instead of panel content.
 
 ## Navigation guard and delete-on-leave
 
-`NavigationProvider` wraps every page in `src/app/layout.tsx` and owns three pieces of state: the currently open `currentProjectId`, the pending `nextPath`, and a shared `AbortController`. Its `ConfirmNavigationModal` is rendered globally, next to the page content.
+`NavigationProvider` wraps every page in `src/app/layout.tsx` (inside `ApiAddressProvider`, around `NavBar` and the page content) and owns three pieces of state: the currently open `currentProjectId`, the pending `nextPath`, and a shared `AbortController`. Its `ConfirmNavigationModal` is rendered globally inside the provider — next to the page content, not per page.
 
 The flow:
 
-- `handleNavigation(path)` pushes the route directly when no project is active; when `currentProjectId` is set it instead opens `ConfirmNavigationModal` ("Navigating away will delete the current project's data from your browser.") with **Cancel** and **Leave Page** buttons.
-- Confirming runs `confirmAndNavigate`, which deletes the project's OPFS directory recursively via `deleteProjectDirectory`, clears `currentProjectId`, aborts in-flight requests through the shared controller, and only then calls `router.push(nextPath)`.
+- `handleNavigation(path)` pushes the route directly when no project is active; when `currentProjectId` is set it instead opens the globally rendered `ConfirmNavigationModal` — a headlessui dialog titled **"Leave Page?"** with the copy "Navigating away will delete the current project's data from your browser. Are you sure you want to continue?" and **Cancel** / **Leave Page** buttons. Overlay clicks and Escape trigger the same close-without-deleting path as Cancel (`onClose` is wired to `onCancel`).
+- Confirming runs `confirmAndNavigate`, which — when a project is active — deletes the project's OPFS directory recursively via `deleteProjectDirectory`, clears `currentProjectId`, aborts in-flight requests through the shared controller, and only then calls `router.push(nextPath)`.
 - `abortController()` aborts with the reason `"User is leaving the page or navigating away."` and immediately installs a fresh `AbortController`, so later requests get a usable signal.
-- Cancelling only closes the modal and drops `nextPath`; stored data is untouched.
+- Cancelling (button, overlay, or Escape) only closes the modal and drops `nextPath`; stored data is untouched.
 
 Because `deleteProjectDirectory` swallows and only logs failures, a confirmed navigation proceeds to the new route even if the directory could not be removed — deletion is best-effort, not a precondition of navigation.
 
 ### Abort wiring
 
-The shared controller still exists, but it no longer drives the polling pages. `/view/[id]` runs its `pollForResult` loop (`GET /api/get-result/{id}` every 5 seconds for up to 240 seconds) and its separate inconsistency poll on **local per-effect `AbortController`s** whose cleanup aborts them when the effect re-runs or the page unmounts; `fetchResult` swallows `AbortError`. A confirmed leave therefore ends polling through page **unmount** (the route change triggers the effect cleanup), not through the shared abort. The modal's **Retry** path creates its own local controller that the guard cannot cancel. The only remaining consumer of the shared controller is `/view-provided`'s error banner, whose Retry button passes `controller.signal` but renders with `retryAllowed={false}`.
+The shared controller still exists, but it no longer drives the polling pages. `/view/[id]` runs its `pollForResult` loop (`GET /api/get-result/{id}` every 5 seconds for up to 240 seconds) and its separate inconsistency poll on **local per-effect `AbortController`s** whose cleanup aborts them when the effect re-runs or the page unmounts; `fetchResult` swallows `AbortError` (an aborted run must not set the error state of the run that replaced it). A confirmed leave therefore ends polling through page **unmount** (the route change triggers the effect cleanup), not through the shared abort. The modal's **Retry** path creates its own local controller that the guard cannot cancel. The only remaining consumer of the shared controller is `/view-provided`'s error banner, whose `ErrorDisplay` Retry button would pass `controller.signal` — but it renders with `retryAllowed={false}`.
 
 ### Project-id registration asymmetry
 
@@ -270,10 +271,10 @@ sequenceDiagram
 
 ## Failure semantics and operational implications
 
-- **Local artifacts are ephemeral by design.** The backend returns only trace-link and inconsistency JSON from `/api/get-result/{id}`; it never re-serves the uploaded artifact files. Clearing browser storage (site data) or confirming the leave dialog therefore permanently removes the locally stored artifacts — there is no way to re-fetch them for the viewer.
+- **Local artifacts are ephemeral by design.** The backend returns only trace-link and inconsistency JSON from `/api/get-result/{id}`; it never re-serves the uploaded artifact files, and the artifact panels always re-read them from OPFS on both view pages. Clearing browser storage (site data) or confirming the leave dialog therefore permanently removes the locally stored artifacts — there is no way to re-fetch them for the viewer.
 - **Stale ids fail asymmetrically.** `loadProjectFile` turns a missing file into `null` (viewers show fallbacks), while `loadProjectMetaData` rejects; because `/view-provided` calls it outside its error handling, a deep link to an expired stored project id stalls the page in its loading state.
 - **Partial storage is possible.** The two-step, non-transactional write can leave files without metadata (new-project) or a partially stored project that still navigates to the viewer (load-project).
-- **No dedicated tests.** The repository has no unit-test script or storage-specific test suite; CI verification for this subsystem is the `npm run build` gate, so changes to the storage contract need manual browser verification.
+- **No dedicated tests.** The repository has no test script or storage-specific test suite (only `dev`, `build`, `start`, and `lint` in `package.json`); CI verification for this subsystem is the `npm run build` gate, so changes to the storage contract need manual browser verification.
 
 ## Related pages
 

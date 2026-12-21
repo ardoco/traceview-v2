@@ -4,8 +4,8 @@ title: ARDoCo backend API
 description: The boundary between TraceView and the ARDoCo REST backend — the X-Target-API proxy middleware, the endpoint catalog (pipeline start, find-inconsistencies, get-result, configuration, health), multipart payload contracts, and API address management.
 tags: [ardoco, api, middleware, proxy, integration]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-16T15:06:02.471Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
   - id: openwiki-source-8d46e58add4326fa55236087
     resource: repo://src/app/layout.tsx
@@ -23,6 +23,8 @@ sources:
     resource: repo://src/components/multiStepForm/steps/projectDetailsStep/ProjectDetailsStep.tsx
   - id: openwiki-source-b667c765083db63ac4342e49
     resource: repo://src/components/NavBar.tsx
+  - id: openwiki-source-b205d8f1694ac744abcc4379
+    resource: repo://src/components/traceLinksResultViewer/views/tracelinks/parser/TraceLinkParser.tsx
   - id: openwiki-source-d55116dae43f2a76193b5de8
     resource: repo://src/contexts/ApiAddressContext.tsx
   - id: openwiki-source-0326381582d5ae33b962835e
@@ -35,7 +37,9 @@ sources:
     resource: repo://src/util/ArdocoApi.tsx
   - id: openwiki-source-e051603d633d250ba9408670
     resource: repo://src/util/ClientFileStorage.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-16T15:06:02.471Z" }
+  - id: openwiki-source-b60decb03ea1c257f6cfbbf7
+    resource: repo://test/test-sadsam-json.json
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # ARDoCo backend API
@@ -69,11 +73,11 @@ Only after all three checks pass does the middleware rewrite to `` `${targetUrl.
 
 `ApiAddressContext` (`src/contexts/ApiAddressContext.tsx`) is the single owner of the backend address and is mounted in the root layout around the entire application, so every call site reads the same value.
 
-- **localStorage as an external store.** The address is not React state hydrated in an effect; it is exposed through `useSyncExternalStore`. A module-level listener set plus the window `storage` event forms the subscription, `getSnapshot` returns `localStorage.getItem('apiAddress') || DEFAULT_API` (default `https://rest.ardoco.de`), and `getServerSnapshot` returns `null`. Server rendering and the first hydration therefore see `null`, which the `NavBar` renders as `Connected API: loading`; afterwards every subscriber reads the stored address — or the default — directly from localStorage, so there is no separate copy of the value to fall out of sync.
+- **localStorage as an external store.** The address is not React state hydrated in an effect; it is exposed through `useSyncExternalStore`. A module-level listener set plus the window `storage` event forms the subscription, `getSnapshot` returns `localStorage.getItem('apiAddress') || DEFAULT_API` (default `https://rest.ardoco.de`), and `getServerSnapshot` returns `null`. Server rendering and the first hydration therefore see `null`, which the `NavBar` renders as `Connected API: loading`; afterwards every subscriber reads the stored address — or the default — directly from localStorage, so there is no separate copy of the value to fall out of sync. `setApiAddress` persists the cleaned address and then notifies the module-level listeners explicitly (the `storage` event only covers other tabs).
 - **Input cleaning.** `setApiAddress` cleans the user input before doing anything with it: the regex `replace(/\/api\/?.*$/, "")` strips a trailing `/api` path (so `http://host:8081/api` or `http://host:8081/api/` becomes `http://host:8081`), and a trailing slash is removed. This lets users paste either a bare base URL or a full API root.
 - **Health-check gate.** The cleaned address is probed with `GET /api/health` through the middleware (`X-Target-API: cleanedAddress`). Only when the response is `ok` does the provider persist the cleaned address to `localStorage`, notify the store listeners — making it the active address everywhere — and return `true`. A failed probe or a thrown network error returns `false` and leaves the active address unchanged.
 - **`EditApiAddressModal`** (`src/components/EditApiAddressModal.tsx`) validates locally before probing: an empty input warns "URL cannot be empty." and a value that fails `new URL(input)` warns "Please enter a valid URL format (e.g., http://example.com)." If `setApiAddress` then fails, the modal shows "Could not connect to the API at this address." and stays open; on success it closes. The input is re-synced to the current address whenever the address changes (adjusted during render) and reset when the modal closes.
-- **`NavBar` indicator** (`src/components/NavBar.tsx`). Both the desktop header and the mobile menu show a `Connected API: <address>` pill with a pencil button that opens the edit modal; the mobile variant closes the menu before opening it.
+- **`NavBar` indicator** (`src/components/NavBar.tsx`). The desktop header and the mobile menu render the same `ApiAddressDisplay` pill: `Connected API: <address>` with the address in `font-mono` — falling back to `loading` while the server snapshot is still `null` — and a pencil button that opens the edit modal; the mobile variant closes the menu before opening it.
 
 ```mermaid
 flowchart TD
@@ -89,7 +93,7 @@ flowchart TD
 
 *Validation gates a new backend address must pass before it becomes active; a failed probe keeps the previous address.*
 
-Changing the address has a global effect: `ProjectUploadContext` re-fetches `/api/configuration` whenever `apiAddress` changes, the `/view/[id]` page restarts polling (its fetch callback depends on `apiAddress` and `id`), and the separate inconsistency outcome is keyed by `{apiAddress}|{requestId}`, so a changed address discards results fetched from the old backend.
+Changing the address has a global effect: `ProjectUploadContext` re-fetches `/api/configuration` whenever `apiAddress` changes, the `/view/[id]` page restarts polling (its fetch callback depends on `apiAddress` and `id`), and the separate inconsistency outcome is keyed by `{apiAddress}|{requestId}`, so a changed address puts that panel back into loading and drops its old error while a fresh poll runs.
 
 ## Endpoint catalog
 
@@ -126,6 +130,8 @@ Whether inconsistency detection is offered at all is a file-availability decisio
 ### `GET /api/get-result/{id}`
 
 Called by `pollForResult` in `src/app/view/[id]/page.tsx` to drive the asynchronous pipeline run; the lifecycle is documented in [Result polling lifecycle](#result-polling-lifecycle) below. On `status: "OK"` the payload carries `traceLinkType`, `result.traceLinks`, and — when inconsistency detection was part of the run — `result.inconsistencies`. The page polls this endpoint a second time (with the separately URL-encoded inconsistency `requestId`) when a separate inconsistency run was started; only that run's inconsistencies are consumed, its SAD-SAM trace links are ignored.
+
+**Sample payload in the repository.** `test/test-sadsam-json.json` is the only backend-payload sample in the repository and nothing in `src/` references it: a complete SAD_SAM result with top-level `requestId`, `status: "OK"`, `message`, `traceLinkType`, and a top-level `traceLinks` array of `{sentenceNumber, modelElementUid, confidence}` entries. Its shape differs from what `pollForResult` consumes — the trace links sit at the top level instead of under `result`, and the entry fields (`modelElementUid`, `confidence`) are not the `RawTraceLink` fields the parser reads (`modelElementId`/`modelElementName`/`codeElementId`/`codeElementName`) — so it is illustrative material for the trace-link parse path rather than a captured `get-result` response. Used verbatim as a `get-result` mock it would leave `response.result.traceLinks` undefined, which parses to an empty list rather than failing.
 
 ## Submission payload contract (`fetchArdocoApi`)
 
@@ -176,9 +182,9 @@ Called by `pollForResult` in `src/app/view/[id]/page.tsx` to drive the asynchron
 - Any other status throws `An error occurred while running the pipeline in ARDoCo: \n{data.message}` — the backend's message is surfaced verbatim.
 - When the time budget is exhausted it throws `The result is still processing. Please try again later.`
 
-**Abort ownership.** Polling runs on local `AbortController`s, not on the shared `NavigationContext` controller: the mount effect creates a controller, calls `fetchResult` and aborts it on cleanup, so unmounting — or any dependency change, since `fetchResult` depends on `apiAddress` and `id` — ends polling, and a superseded (aborted) run never touches state. `AbortError`s are swallowed, so polling ends silently. Leaving a project still confirms the navigation modal, deletes the OPFS project directory and aborts the `NavigationContext` controller, but no request consumes that signal anymore: the only remaining consumer, `/view-provided`'s error banner, forwards it to a retry callback that is rendered with `retryAllowed={false}`.
+**Abort ownership.** Polling runs on local `AbortController`s, not on the shared `NavigationContext` controller: the mount effect creates a controller, calls `fetchResult` and aborts it on cleanup, so unmounting — or any dependency change, since `fetchResult` depends on `apiAddress` and `id` — ends polling. `AbortError`s are swallowed so polling ends silently, and the `finally` block only clears the loading state when the signal is still live, so a superseded (aborted) run cannot clobber the state of the run that replaced it; the separate-run effect guards both its success and error writes with the same `signal.aborted` check. **Retry** starts a fresh local controller. Leaving a project still confirms the navigation modal, deletes the OPFS project directory and aborts the `NavigationContext` controller, but no request consumes that signal anymore: the only remaining consumer, `/view-provided`'s error banner, forwards it to a retry callback that is rendered with `retryAllowed={false}`, so the button never renders.
 
-**Separate inconsistency polling.** When the result view knows about a separate inconsistency run (from the URL parameter or the stored project metadata via `loadInconsistencyRequestId`), a dedicated effect polls `/api/get-result/{encodeURIComponent(requestId)}` for it alongside the trace-link polling, with its own controller. The outcome is keyed by `{apiAddress}|{requestId}` so loading and errors are derived during render and invalidated when the address or id changes; only the parsed inconsistencies are used, and failures are recorded in `separateOutcome` (falling back to "The inconsistency detection failed.") rather than in the page-level error.
+**Separate inconsistency polling.** Where the inconsistencies come from is decoded from the `inconsistencies` URL parameter by `toInconsistencySource`: `false`/absent → none, `true` or the trace-link `requestId` itself → same run (SWATTR), `failed` → the separate run could not start, anything else → a separate run id (when the parameter is absent, the stored project metadata is consulted via `loadInconsistencyRequestId`). When a separate run is known, a dedicated effect polls `/api/get-result/{encodeURIComponent(requestId)}` for it alongside the trace-link polling, with its own controller. Its outcome is stored under the key `{apiAddress}|{requestId}`; during render the current key is compared against the stored one, so a changed address or id puts the panel back into loading and drops the old error while a fresh poll runs. Only the parsed inconsistencies are used, and failures are recorded in `separateOutcome` (falling back to "The inconsistency detection failed.") rather than in the page-level error.
 
 Polling errors and the timeout surface in `LoadingErrorModal` with **Retry** (clearing the error and restarting `fetchResult` with a fresh local `AbortController`) and **View Files Only** (clearing the error and stopping the loading state, rendering the panels without parsed trace links).
 
@@ -236,4 +242,4 @@ sequenceDiagram
 - **All backend traffic flows through the middleware.** There are no direct cross-origin fetches; if `X-Target-API` is ever absent from a request the middleware rejects it with `400` before any backend call happens.
 - **Inconsistency detection is available for every pipeline but driven by file availability.** SWATTR returns trace links and inconsistencies from one run; the other pipelines get a second parallel SWATTR-shaped run whose failure degrades gracefully (`inconsistencyError`) instead of failing the submission. Gating lives in three places — form state (`ProjectUploadContext`), the UI (`ProjectDetailsStep` checkbox), and the request builder (`fetchArdocoApi` file check) — so changing one layer alone cannot enable an impossible run.
 - **The address is validated before it is trusted.** An address only becomes active after a successful `/api/health` probe; the previously active address survives a failed change.
-- **Every polling effect owns its abort controller.** Restarting polling (address change, retry) or leaving the page aborts in-flight polls; aborted runs never write state, and the shared `NavigationContext` controller — still aborted, together with the OPFS directory deletion, on confirmed navigation — no longer carries any request signal.
+- **Every polling effect owns its abort controller.** Restarting polling (address change, retry) or leaving the page aborts in-flight polls; superseded runs cannot clobber the replacing run's state, and the shared `NavigationContext` controller — still aborted, together with the OPFS directory deletion, on confirmed navigation — no longer carries any request signal.

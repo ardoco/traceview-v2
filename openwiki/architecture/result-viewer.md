@@ -4,9 +4,11 @@ title: "Result viewer"
 description: "The traceLinksResultViewer subsystem: resizable panel layout and chrome, the five view modules (documentation, architecture model, code model, trace links, inconsistencies) with their parsers and data models, OPFS-backed data loading through useDataLoader, and the JSON export buttons."
 tags: [architecture, result-viewer, trace-links, inconsistencies, d3, panels]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-23T17:35:55.991Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
+  - id: openwiki-source-0bcc48eb44982dd51d08550d
+    resource: repo://src/app/globals.css
   - id: openwiki-source-a1639c9a3e7858fc041e3486
     resource: repo://src/app/view-provided/%5Bid%5D/page.tsx
   - id: openwiki-source-480c0862686116627e432a75
@@ -49,6 +51,8 @@ sources:
     resource: repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLComponentNode.tsx
   - id: openwiki-source-6518434bb402eed18d45dd92
     resource: repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLEdge.tsx
+  - id: openwiki-source-4fe24389cf20d047fbabab78
+    resource: repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLInterface.tsx
   - id: openwiki-source-1958ed4bdfa8433efb9601b3
     resource: repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLViewer.tsx
   - id: openwiki-source-bd745522a282f598a7544259
@@ -95,12 +99,14 @@ sources:
     resource: repo://src/util/DownloadFileComponent.tsx
   - id: openwiki-source-b2674f11a5f554c55297d247
     resource: repo://src/util/useDataLoader.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-23T17:35:55.991Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # Result viewer
 
 The result viewer is the subsystem under `src/components/traceLinksResultViewer/` that renders an ARDoCo trace-link run: a resizable multi-panel workspace whose panels show the documentation, the architecture model, the code model, the recovered trace links, and (optionally) the detected inconsistencies. It consists of the panel chrome (`ResultDisplay`, `ResultPanel`, `FullScreenResultDialog`, `SearchResultMessage`, `Loading`, `TooltipInstruction`), the single `DisplayOption` → viewer mapping in `TabContent`, and five self-contained view modules (`views/documentation`, `views/architectureModel`, `views/codeModel`, `views/tracelinks`, `views/inconsistencies`), each conventionally split into `parser/`, `dataModel/`, and `viewer/` subfolders.
+
+All chrome and viewer styling goes through the ARDoCo design tokens declared in `src/app/globals.css`: `bg-page`/`bg-surface*` backgrounds, `text-ink*`/`text-accent` text, `border-line*` borders, the `highlight-*` token classes for trace-link/inconsistency highlight fills, and JetBrains Mono via `font-mono` where identifiers are shown.
 
 The viewer is mounted by [two result routes](../architecture.md): `/view/[id]` (backend-polled run) and `/view-provided/[id]` (stored project). Both wrap `ResultDisplay` in `HighlightProvider` and `InconsistencyProvider`, and the cross-panel highlight behavior those contexts implement is documented separately in [Highlighting](highlighting.md); this page covers layout, chrome, data sourcing, and the view modules themselves.
 
@@ -122,17 +128,17 @@ The panel list itself is derived per route:
 
 `ResultDisplay` (`src/components/traceLinksResultViewer/ResultDisplay.tsx`) is the root component. It receives `id`, `traceLinkType`, and `displayOptions`, and composes:
 
-- a horizontal `react-resizable-panels` `Group` with up to **three** `ResultPanel`s (`displayOptions.slice(0, 3)`) and a green `Separator` between adjacent panels; only the **first and last** panels are collapsible (`collapsible={index === 0 || index === panelsToRender.length - 1}`, `collapsedSize={0}`),
+- a horizontal `react-resizable-panels` `Group` with up to **three** `ResultPanel`s (`displayOptions.slice(0, 3)`) and a thin `Separator` (`w-0.5 bg-line-strong`) between adjacent panels; only the **first and last** panels are collapsible (`collapsible={index === 0 || index === panelsToRender.length - 1}`, `collapsedSize={0}`),
 - one `FullScreenResultDialog` driven by shared `selectedDialogView` state,
 - one `SearchResultMessage` toast (see [Highlighting](highlighting.md) for its `MessageSource`/timestamp arbitration).
 
 Because `displayOptions` can be longer than three (TransArC with inconsistencies yields five: `TRACELINKS, CODE_MODEL, ARCHITECTURE_MODEL, DOCUMENTATION, INCONSISTENCIES`), options beyond the first three are not lost — every `ResultPanel`'s dropdown lists **all** `displayOptions`, and the fullscreen dialog has a tab per option. Which panel shows what initially follows the option order: each `ResultPanel` seeds its local state from its `defaultView` prop (its index's option).
 
-`ResultPanel` (`ResultPanel.tsx`) is a resizable `Panel` (`minSize={10}`) whose sticky header holds a Headless UI `Select` over all `displayOptions` — labels come from `displayOptionName(option, traceLinkType)`, where the tracelinks option is rendered as `"<name> (<alternative_name>) Trace Links"`, e.g. `TransArC (sad-sam-code) Trace Links` — plus a fullscreen button (`ArrowsPointingOutIcon`) that opens the dialog for the panel's currently selected view. The panel body is `getResultPanel(selectedPanel, id, 10)`: the `headerOffset=10` keeps the viewer-internal sticky bars (sort/filter headers) below the panel dropdown.
+`ResultPanel` (`ResultPanel.tsx`) is a resizable `Panel` (`minSize={10}`) whose sticky header (`sticky top-0 bg-page`) holds a Headless UI `Select` over all `displayOptions` — labels come from `displayOptionName(option, traceLinkType)`, where the tracelinks option is rendered as `"<name> (<alternative_name>) Trace Links"`, e.g. `TransArC (sad-sam-code) Trace Links` — plus a fullscreen button (`ArrowsPointingOutIcon`) that opens the dialog for the panel's currently selected view. The panel body is `getResultPanel(selectedPanel, id, 10)`: the `headerOffset=10` keeps the viewer-internal sticky bars (sort/filter headers) below the panel dropdown.
 
-`FullScreenResultDialog` (`FullScreenResult.tsx`) is a fixed-position Headless UI `Dialog` with a manual `TabGroup`: one `Tab` per display option (labeled with `displayOptionName`), a close (`XMarkIcon`) button, and one `TabPanel` per option rendering `getResultPanel(option, id, 0)` — header offset 0, since there is no panel dropdown above. Tab changes flow back into `selectedDialogView` via `onSelectView(displayOptions[index])`, so reopening the dialog keeps the last selected view.
+`FullScreenResultDialog` (`FullScreenResult.tsx`) is a fixed-position Headless UI `Dialog` (`fixed inset-0 z-1000 bg-page`) with a manual `TabGroup`: one `Tab` per display option (labeled with `displayOptionName`; the selected tab is `text-accent border-accent`, unselected tabs are `text-ink-muted` with a `bg-surface-2` hover), a close (`XMarkIcon`) button, and one `TabPanel` per option rendering `getResultPanel(option, id, 0)` — header offset 0, since there is no panel dropdown above. Tab changes flow back into `selectedDialogView` via `onSelectView(displayOptions[index])`, so reopening the dialog keeps the last selected view.
 
-Two small shared chrome pieces round out the subsystem: `Loading.tsx` provides `LoadingMessage` (centered gray title text) and `ErrorMessage` (red `An error occurred: <error>` text), and `TooltipInstruction` renders an absolutely positioned "?"-badge whose hover/focus/click tooltip lists key-combo → explanation pairs (positioned bottom-right by default; each viewer supplies its own instructions; Escape or blur closes it).
+Two small shared chrome pieces round out the subsystem: `Loading.tsx` provides `LoadingMessage` (centered `text-ink-muted` title text) and `ErrorMessage` (`text-danger`, `An error occurred: <error>`), and `TooltipInstruction` renders an absolutely positioned "?"-badge whose hover/focus/click tooltip lists key-combo → explanation pairs (key combos in `kbd.font-mono`; positioned bottom-right by default; each viewer supplies its own instructions; Escape or blur closes it).
 
 ```mermaid
 flowchart TD
@@ -232,10 +238,11 @@ Failure semantics are split by layer: a **missing** file (`loadProjectFile` → 
 
 **Viewer.** `UMLViewer` (`views/architectureModel/viewer/UMLViewer.tsx`) is d3-powered SVG rendering:
 
-- `processUMLData` simplifies the graph before layout: an interface that is provided exactly once and used exactly once becomes a **pass-through** — it is removed from node rendering and replaced by a `virtual:mergedEdge` between provider and user, drawn by `UMLEdge` as paired provided/required **lollipop** symbols (`LollipopEdges.tsx`) labeled with the interface name and connected by a dashed line. Interfaces with exactly one attached edge are hidden as nodes and their edges drawn as short links.
-- Positions come from a d3 force simulation in the `useForceLayout` hook (`forceLink` distance 200, `forceManyBody` −400, `forceCollide` radius 120, weak centering); on `end` the simulation computes a padded bounding box and the SVG `viewBox` is set to it, so the layout auto-fits. `d3.zoom` allows pan/zoom.
-- Component boxes (`UMLComponentNode.tsx`) are canvas-measured, camelCase-wrapped label rectangles with the `<<component>>` stereotype and a component glyph, filled with a trace-link/inconsistency highlight gradient when applicable. Interface nodes render as plain text labels (names longer than 20 characters are truncated with an ellipsis) whose hovered name opens the interface tooltip (`InterfaceTooltip.tsx`: provided/required label plus operations — note the operations list branch is inverted, so an interface *with* operations displays a "-" placeholder, and every current call site labels the tooltip "Provided"). The lollipop symbols themselves are drawn by `UMLEdge` on the edges touching interfaces, not on the interface nodes.
-- Every click path (component, interface, merged edge) calls `highlightElement(id, DisplayOption.ARCHITECTURE_MODEL)` plus `highlightInconsistencyWithModelId(id)`, wiring the model panel into the cross-panel highlight engine.
+- `processUMLData` simplifies the graph before layout: an interface that is provided exactly once and used exactly once becomes a **pass-through** — it is removed from node rendering and replaced by a `virtual:mergedEdge` between provider and user, drawn by `UMLEdge` as paired provided/required **lollipop** symbols (`LollipopEdges.tsx`) labeled with the interface name and connected by a dashed line (`strokeDasharray 4`) when the two symbols leave a gap. Interfaces that are only provided or only used once (`singleInterfaces`) are also dropped as nodes, and `UMLViewer` marks their edges `isShortLink` so `UMLEdge` draws them as short links instead.
+- Positions come from a d3 force simulation in the `useForceLayout` hook (`forceLink` distance 200 with strength 2, `forceManyBody` −400, `forceCollide` radius 120 with strength 1.2, weak `forceX`/`forceY` centering at 0.05 plus `forceCenter`); on `end` the simulation computes a bounding box padded by 20 % on each side and the SVG `viewBox` is set to it (default `-10 -10 600 800` before the first layout), so the layout auto-fits. `d3.zoom` allows pan/zoom.
+- Component boxes (`UMLComponentNode.tsx`) are canvas-measured, camelCase-wrapped label rectangles (max width 200, min width 140, 12 px font) with the `<<component>>` stereotype and a UML component glyph in the top-right corner. Their fill is a `linearGradient` whose stops read the highlight tokens from `globals.css`: `var(--color-highlight-tracelink)` and `var(--color-highlight-inconsistency)` (or `var(--color-highlight-none)`), with the border switching to `var(--color-highlight-tracelink-text)`/`var(--color-highlight-inconsistency-text)` at stroke width 3 when the box is the click origin (`lastClickedSource`), else `var(--color-ink-faint)`. Edges and lollipops style from the same tokens (`UMLEdge.tsx`): trace-link/inconsistency highlighting or hover switches stroke/fill to the `-text` highlight colors (hover: `var(--color-ink)`), thickens strokes 1.5 → 2.5, and grows the lollipop radius 6 → 8; arrow markers get per-state ids (`arrow-traceLinks`, `arrow-inconsistencies`, …).
+- Interface nodes render as plain text labels (names longer than 20 characters are truncated with an ellipsis) whose hovered name opens the interface tooltip (`InterfaceTooltip.tsx`: provided/required label plus operations — note the operations list branch is inverted, so an interface *with* operations displays a "-" placeholder, and every current call site labels the tooltip "Provided"); a hovered, trace-link-highlighted, or inconsistency-highlighted interface name turns `var(--color-accent)`/the `-text` highlight colors and bold. The lollipop symbols themselves are drawn by `UMLEdge` on the edges touching interfaces, not on the interface nodes. The hover tooltip is positioned by the viewer and clamped to the container with CSS `min()`: `left: min(calc(100% - 240px), x)` / `top: min(calc(100% - 150px), y)`, styled with `var(--color-surface-2)`, `var(--color-line-strong)`, and a 240 px max width.
+- Every click path (component node, interface label, merged edge) calls `highlightElement(id, DisplayOption.ARCHITECTURE_MODEL)` plus `highlightInconsistencyWithModelId(id)`, wiring the model panel into the cross-panel highlight engine.
 
 When no parsed model is available the panel falls back to raw/not-found text; parse errors surface as `ErrorMessage`.
 
@@ -252,7 +259,7 @@ When no parsed model is available the panel falls back to raw/not-found text; pa
 
 **Viewer.** `ACMViewer` (`views/codeModel/viewer/ACMViewer.tsx`) renders the tree as a d3 tree layout (`nodeSize` 18 × 240): children of depth-2 nodes start collapsed, but `buildInitialTrees` also builds a full-tree copy once, and that expanded copy is what highlight computation and the bounding-box code see. `d3.zoom` (scale extent 0.05–8) is installed and an initial transform fits the drawn bounding box into the SVG (scale clamped to 1–1.5 so labels stay readable, 50 px padding; if the whole tree fits at that scale it is centered, otherwise the view starts at the root).
 
-Interactions: a plain click on `ACMNode` calls `highlightElement(node.data.id, DisplayOption.CODE_MODEL)`; **Ctrl/Cmd+Click** toggles the node's subtree between `children` (visible) and `_children` (collapsed) in the tree state and forces a re-render via a copied reference — with an extra `contextmenu` handler because macOS browsers turn Ctrl+Click into a right-click event. When trace links are highlighted (matched by `codeElementId` against the full tree), every ancestor path edge of the matching nodes is drawn as a thick highlighted `ACMLink`, and a render-time check auto-expands any collapsed ancestors of the highlighted nodes in the visible tree so the matched elements become visible.
+Interactions: a plain click on `ACMNode` calls `highlightElement(node.data.id, DisplayOption.CODE_MODEL)`; **Ctrl/Cmd+Click** toggles the node's subtree between `children` (visible) and `_children` (collapsed) in the tree state and forces a re-render via a copied root reference. The Ctrl/Cmd+Click gesture has extra platform handling: macOS browsers fire `contextmenu` (left button) instead of `click` for Ctrl+Click, so a `contextmenu` handler toggles there and a ref guards against double toggling in browsers that fire both events (the ref resets on `pointerdown`, because d3-zoom stops mousedown propagation). Highlighted nodes render a larger circle with the highlight color. When trace links are highlighted (matched by `codeElementId` against the full tree), every ancestor path edge of the matching nodes is drawn as a thick highlighted `ACMLink` (stroke `var(--color-highlight-tracelink-text)`, width 4 vs 1.5), and a render-time check (adjusting state during render, no effect) auto-expands any collapsed ancestors of the highlighted nodes in the visible tree so the matched elements become visible, again forcing a re-render via a copied reference.
 
 ### Tracelinks
 
@@ -270,10 +277,10 @@ Unknown types log an error and yield an empty list; exceptions are caught and al
 **Viewer.** `TraceLinkView` reads `traceLinks`, `traceLinkType`, `highlightedTraceLinks`, and `loading` from the trace-link context — it holds no own data loading. Its sticky header (top offset `headerOffset`) offers:
 
 - type-dependent sort options: `Code`, `Model`, and `Sentence` comparators exist, but per pipeline the irrelevant one is removed (SAD_SAM has no code, SAD_CODE no model, SAM_CODE no sentence); comparisons fall back to element ids, and sentence sort treats missing numbers as largest. The dropdown offers `None` plus the applicable comparators;
-- a **Highlights** toggle — when active, re-sorting (which also re-runs via a memo whenever `traceLinks`, the sort method, or the toggle changes) moves currently highlighted links to the top;
-- `DownloadFileComponent` exporting `tracelinks.json`.
+- a **Highlights** toggle that, when active, moves currently highlighted links to the top of the sorted list (a stable partition after sorting);
+- `DownloadFileComponent` exporting `tracelinks.json` (payload `{ traceLinkType: <pipeline name>, traceLinks: <sorted links> }`, so the export reflects the current sort and highlight priority).
 
-The sorting dropdown also resets to `"Sort By"` whenever a new `traceLinks` array arrives (checked during render, not in an effect). Rows (`TraceLinkItem`) show Code / Model / Sentence fields driven by the same type flags, carry the element id as a title tooltip, and on click reset the inconsistency highlight then call `highlightSingleTraceLink(link)`. While `loading`, the panel shows "Generating trace links, this may take a few moments..."; an empty result set shows "No trace links found."
+The displayed list is a memo over `traceLinks`, the sort method, the `highlightedTraceLinks` set, and the toggle, so re-sorting re-runs whenever any of those changes. The sorting dropdown also resets to `"Sort By"` whenever a new `traceLinks` array arrives (checked during render, not in an effect). Rows (`TraceLinkItem`) show Code / Model / Sentence fields driven by the same type flags, carry the element id as a title tooltip, and on click reset the inconsistency highlight then call `highlightSingleTraceLink(link)`; a highlighted row gets the `bg-highlight-tracelink` token class, and the click origin a `border-highlight-tracelink-text` border. While `loading`, the panel shows "Generating trace links, this may take a few moments..."; an empty result set shows "No trace links found."
 
 ### Inconsistencies
 
@@ -284,7 +291,7 @@ The sorting dropdown also resets to `"Sort By"` whenever a new `traceLinks` arra
 - a type filter (`All Types`, the two `InconsistencyType` values);
 - `DownloadFileComponent` exporting `inconsistencies.json`.
 
-The displayed list is a memoized filter + sort: primary by type, then by sentence number (text-absent-from-model) or model element id (model-absent-from-text), falling back to `reason`. While loading it shows "Generating inconsistencies, this may take a few moments..." and with zero items "No inconsistencies found." Each `InconsistencyItemDisplay` row shows type, sentence number or model id, and reason; a click resets the trace-link highlight and calls `highlightSingleInconsistency(inconsistency)`. A `TooltipInstruction` explains the two inconsistency meanings.
+The displayed list is a memoized filter + sort: primary by type, then by sentence number (text-absent-from-model) or model element id (model-absent-from-text), falling back to `reason`. While loading it shows "Generating inconsistencies, this may take a few moments..." and with zero items "No inconsistencies found." Each `InconsistencyItemDisplay` row shows type, sentence number or model id, and reason; a click resets the trace-link highlight and calls `highlightSingleInconsistency(inconsistency)`. A `TooltipInstruction` explains the two inconsistency meanings. The sticky filter bar uses the same `headerOffset` top-offset pattern as the trace-link panel. Error states render the shared `ErrorMessage` with the context's error string (e.g. a failed separate inconsistency run).
 
 ## JSON exports
 

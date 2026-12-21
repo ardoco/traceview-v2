@@ -1,11 +1,11 @@
 ---
 type: "Reference"
 title: "Domain model"
-description: "TraceView domain concepts: artifact/file types, the four supported trace-link pipeline combinations, trace-link and inconsistency data models, the trace link configuration object, and project/run identity."
-tags: [domain, traceability, pipelines, artifact-types, tracelinks, inconsistencies]
+description: "TraceView domain concepts: artifact/file types, the four supported trace-link pipeline combinations, trace-link and inconsistency data models, inconsistency availability and execution modes, the trace link configuration object, and project/run identity."
+tags: [domain, traceability, pipelines, artifact-types, tracelinks, inconsistencies, configuration]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-16T15:06:02.471Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
   - id: openwiki-source-480c0862686116627e432a75
     resource: repo://src/app/view/%5Bid%5D/page.tsx
@@ -37,7 +37,7 @@ sources:
     resource: repo://src/util/ClientFileStorage.tsx
   - id: openwiki-source-b60decb03ea1c257f6cfbbf7
     resource: repo://test/test-sadsam-json.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-16T15:06:02.471Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # Domain model
@@ -121,8 +121,8 @@ Both extend the base class with a `reason` string and participate in the id sche
 
 Inconsistency detection needs exactly two artifacts — documentation and an architecture model — and is **not** tied to a single pipeline anymore. `canFindInconsistencies` in `TraceLinkTypes.tsx` is satisfied by `hasArchitectureDocumentation && hasArchitectureModel` regardless of the selected trace-link type. This availability rule is enforced in the UI in two places:
 
-1. `ProjectUploadContext.updateFormData` resets `findInconsistencies` to `false` whenever the uploaded files lose the documentation + architecture-model combination (`src/contexts/ProjectUploadContext.tsx`).
-2. The "Find Inconsistencies" checkbox in `ProjectDetailsStep` is disabled unless `canFindInconsistencies(formData.files)` holds (`src/components/multiStepForm/steps/projectDetailsStep/ProjectDetailsStep.tsx`). Its tooltip explains the split: for SWATTR the inconsistencies are part of the same run, for other approaches they come from a separate SAD-SAM analysis (`src/components/inputComponents/InconsistencyCheckbox.tsx`).
+1. `ProjectUploadContext.updateFormData` resets `findInconsistencies` to `false` whenever a form update would leave the uploaded files without the documentation + architecture-model combination, so the flag can never survive the loss of a required artifact (`src/contexts/ProjectUploadContext.tsx`).
+2. `ProjectDetailsStep` derives `isFindInconsistenciesDisabled` from `!canFindInconsistencies(formData.files)` and passes it to the `InconsistencyCheckbox` as `disabled`, so the "Find Inconsistencies" checkbox cannot be toggled when the required artifacts are absent (`src/components/multiStepForm/steps/projectDetailsStep/ProjectDetailsStep.tsx`). The checkbox's tooltip explains both the availability rule ("This option is available when documentation and an architecture model are uploaded") and the execution split: for approaches other than SWATTR the inconsistencies come from a separate SAD-SAM analysis and may differ slightly from the shown trace links (`src/components/inputComponents/InconsistencyCheckbox.tsx`).
 
 How inconsistencies are actually obtained depends on the pipeline, decided in `fetchArdocoApi`:
 
@@ -160,7 +160,9 @@ Either id is used as the OPFS (Origin Private File System) directory key in `src
 
 - `src/components/dataTypes/` for file, display, message-source, and trace-link-type definitions
 - `src/util/ArdocoApi.tsx` for pipeline validation, endpoint construction, parallel inconsistency runs, and configuration submission
-- `src/contexts/ProjectUploadContext.tsx` for form state and the configuration fetch
+- `src/contexts/ProjectUploadContext.tsx` for form state, the reset invariant, and the configuration fetch
 - `src/components/traceLinksResultViewer/views/` for result domain models and parsers
 - `src/app/view/[id]/page.tsx` for polling, inconsistency-source resolution, and result assembly
 - `test/test-sadsam-json.json` for the get-result payload shape
+
+Related pages: [Project forms](architecture/project-forms.md), [Result viewer](architecture/result-viewer.md), [Highlighting](architecture/highlighting.md), [Workflows](workflows.md).
