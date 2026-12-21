@@ -4,8 +4,8 @@ title: "Workflows"
 description: "End-to-end TraceView user journeys with verified control flow: the root redirect into the four-step create wizard, load-existing-project, backend result polling with same-run and separate inconsistency runs, the locally stored view-provided path, and project cleanup on navigation."
 tags: [workflows, user-journey, submission, result-polling, navigation-guard]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-16T15:06:02.471Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
   - id: openwiki-source-0d5b307dc3c3ba953f2497f6
     resource: repo://src/app/load-project/page.tsx
@@ -57,7 +57,7 @@ sources:
     resource: repo://src/util/ArdocoApi.tsx
   - id: openwiki-source-e051603d633d250ba9408670
     resource: repo://src/util/ClientFileStorage.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-16T15:06:02.471Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # Workflows
@@ -92,7 +92,7 @@ The nav bar (`src/components/NavBar.tsx`) offers **New Project** (`/new-project`
 
 Each step object carries a `validation()` function from `FormValidation` (`src/components/multiStepForm/FormValidation.tsx`), and the current step's errors are rendered inline via `DisplayErrors`. Two gates protect the flow:
 
-- **Step navigation.** A step can be selected in the `Stepper` only if it lies before the current step, or if the user already reached it and every preceding step currently validates (`isStepReachable`). **Next** is disabled while the current step has errors.
+- **Step navigation.** The wizard tracks the furthest step the user has reached (`furthestStep`) and passes an `isStepReachable` predicate to the `Stepper`; the Stepper renders only reachable steps as clickable buttons (its built-in default allows jumping to earlier steps only). In the wizard a step is selectable when it lies before the current step, or when the user already reached it and every preceding step currently validates — going back is always possible, while jumping forward requires the intermediate steps to be error-free at selection time. **Next** (or **Calculate Trace Links** on the summary step) is disabled while the current step has errors or a submission is in flight.
 - **Summary re-validation.** The summary step re-runs the file and details validations and reports which steps need fixing ("You need to resolve the issue at step 1 …"), and the **Calculate Trace Links** button is disabled while summary errors exist or a submission is in flight.
 
 The file rules are: at least two files with a type for each, at most one file per type except architecture models (at most one PCM/UML combined); the details rules are a project name plus a selected trace-link type.
@@ -117,7 +117,7 @@ The result page needs both query parameters: `type` selects the trace-link type 
 
 `/load-project` (`src/app/load-project/page.tsx`) wraps `MultiStepFormLoadProject` (`src/components/multiStepForm/MultiStepFormLoadProject.tsx`) in `FormProvider` with **all** `FileType` values allowed — including `TRACELINKS` and `INCONSISTENCIES` result JSON. It is a single-step wizard ("Upload Files", titled "Upload the Project Files and Trace Links") validated by `FormValidation.validateExistingProject`: at least one file, no more than one file per type, and at most one architecture model (PCM/UML combined).
 
-On **Visualize Trace Links**, the flow generates a `uuidv4` storage id and calls `storeProjectFiles` and `storeProjectMetadata`. Storage errors are only logged — `handleSubmit` still returns the id, so the redirect to `/view-provided/{encodedId}` proceeds even when nothing was persisted; the missing project directory then surfaces as the viewer's load-failure banner. The **Exit** button on the only step routes back to `/new-project`, not to a landing page.
+On **Visualize Trace Links**, the flow generates a `uuidv4` storage id and calls `storeProjectFiles` and `storeProjectMetadata`. Storage errors are only logged — `handleSubmit` still returns the id, so the redirect to `/view-provided/{encodedId}` proceeds even when nothing was persisted. The viewer does not compensate for this: its `loadProjectMetaData` call runs before the guarded block that reports "Failed to load data", and `loadProjectMetaData` throws when the OPFS directory is missing — so a never-persisted project fails to load without any user-visible error, while parse and file-load failures inside the guarded block do surface in the banner. The **Exit** button on the only step routes back to `/new-project`, not to a landing page.
 
 ## 4. Viewing a backend run: `/view/[id]`
 
@@ -165,13 +165,13 @@ Like `/view/[id]`, the page registers the decoded project id in `NavigationConte
 
 ## 6. Leaving a project
 
-`NavigationContext` (`src/contexts/NavigationContext.tsx`) owns the leave-project lifecycle. When a `currentProjectId` is set, `handleNavigation` (used by the nav bar's desktop links, its mobile menu dialog, and the logo) stores the target path and opens `ConfirmNavigationModal`, which warns: "Navigating away will delete the current project's data from your browser. Are you sure you want to continue?" Confirming then, in order:
+`NavigationContext` (`src/contexts/NavigationContext.tsx`) owns the leave-project lifecycle. When a `currentProjectId` is set, `handleNavigation` (used by the nav bar's desktop links, its mobile menu dialog, and the logo) stores the target path and opens `ConfirmNavigationModal`, which asks **"Leave Page?"** and warns: "Navigating away will delete the current project's data from your browser. Are you sure you want to continue?" Confirming (**Leave Page**) then, in order:
 
 1. Deletes the project's OPFS directory via `deleteProjectDirectory` (the deleted data is gone permanently — see [Client-side project storage](architecture/client-storage.md)),
 2. Clears the current project id,
 3. Aborts the shared `AbortController` (with reason "User is leaving the page or navigating away.") and resets it with a fresh controller for future use,
 
-and only then pushes the stored path via the router. Cancelling closes the modal without any cleanup.
+and only then pushes the stored path via the router. Cancelling (**Cancel**, overlay click, or Escape) closes the modal without any cleanup.
 
 ## Project lifecycle
 
@@ -262,4 +262,4 @@ sequenceDiagram
 - **Step validation must stay aligned with wizard copy.** Each step's `validation()` in `FormValidation` (and `validateExistingProject` for load-project) is what the stepper actually enforces; if step order, rules, or messages change, update both the validation functions and the explanatory copy in [Quickstart](quickstart.md).
 - **Abort semantics moved.** Polling controllers are local to `/view/[id]`'s effects and cancelled via unmount cleanup; the shared `NavigationContext` abort-and-reset survives but currently has no active consumer (the only nominal consumer, view-provided's error banner, renders no Retry button). If you reintroduce shared-signal polling, preserve the distinction between initial mount, retry, and the separate-run effect.
 - **Panel ordering differs between the two result routes.** `/view/[id]` always places `TRACELINKS` first and appends `INCONSISTENCIES` last (ensuring the two artifact panels inconsistencies refer to); `/view-provided/[id]` derives options from stored metadata order instead.
-- **load-project storage failures are silent.** The viewer redirect happens even when the OPFS writes failed; only the viewer's error banner will tell the user. Make new failure paths explicit rather than copying this pattern.
+- **load-project storage failures are silent.** The viewer redirect happens even when the OPFS writes failed, and a never-persisted project then throws in the viewer *before* its guarded load block — no banner, no error, just an empty loading end-state. Make new failure paths explicit rather than copying this pattern.

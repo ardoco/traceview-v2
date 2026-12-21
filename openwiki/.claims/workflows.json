@@ -1,30 +1,34 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:21c7394db6438e331389dabc7fc78a05a593954a9dcd2ea00a55912065a04c1b",
+  "pageVersion": "sha256:3e3c3a738ccba782d6b326f41dcaa73e8c3a0d2f0a8c47eb843e99559ef8767f",
   "claims": [
     {
       "id": "claim_db248350227d48b8bfb1acf49d9028e5",
-      "statement": "The /new-project route wraps MultiStepFormNewProject in FormProvider with allowedFileTypes set to every FileType except TRACELINKS and INCONSISTENCIES, and the wizard defines four steps (Upload Files, Project Details, Configuration, Summary), each carrying a validation() function from FormValidation whose errors render inline via DisplayErrors; a step is selectable in the Stepper only when it precedes the current step or was already reached with all preceding steps valid (isStepReachable), Next/Calculate Trace Links is disabled while the current step has errors, the summary step re-runs the file and details validations and reports which steps need fixing, and the Calculate Trace Links button is disabled while summary errors exist.",
+      "statement": "The /new-project route wraps MultiStepFormNewProject in FormProvider with allowedFileTypes set to every FileType except TRACELINKS and INCONSISTENCIES, and the wizard defines four steps (Upload Files, Project Details, Configuration, Summary), each carrying a validation() function from FormValidation whose errors render inline via DisplayErrors. The wizard passes an isStepReachable predicate to the Stepper (which only renders reachable steps as clickable buttons and defaults to earlier-steps-only when the prop is absent): in the wizard a step is selectable when it precedes the current step, or when the user already reached it (furthestStep) and every preceding step currently validates. Next/Calculate Trace Links is disabled while the current step has errors or a submission is in flight; the summary step re-runs the file and details validations and reports which steps need fixing, and the Calculate Trace Links button is disabled while summary errors exist.",
       "evidence": [
         {
           "resource": "repo://src/app/new-project/page.tsx#L10-L14",
-          "version": "repo-lines-v1:sha256:184ed0fe482b415a0a90f609c9f291f6901655d1a59ff2199b651dac09dc4f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2MTM3MTZlZWY0ZDZkMWFjMDAyMmFmNzc2MTYwZmI3Yzk2NzFjYWM3NjMzMGFmYjUxZTIzYTE3Mzk0ZDNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIzYmIwNGRlZjUxNDIzNDhjZDU5Y2FhNDRkY2I3YjM5YWRjZjVlMmJjOGM3YWQ3ODA4ZWRhZGJmNTIxZWEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU2ODMxMjhjOWJlYjFhZTI0M2M3ZDI3MzljNWY2OGEwZjZmOTVmZDhkMjA4MTkzNTE5YTc1MTcwOGFhZWNlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlMGQ2YzY2MDNlOGRhMDAzY2UxYzdhMzVkMzAxMmY3YjdhMjhiYWMyZjYwODBhMTgwMjI4MzMwOGIwZThjNiJ9"
+          "version": "repo-lines-v1:sha256:184ed0fe482b415a0a90f609c9f291f6901655d1a59ff2199b651dac09dc4f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2MTM3MTZlZWY0ZDZkMWFjMDAyMmFmNzc2MTYwZmI3Yzk2NzFjYWM3NjMzMGFmYjUxZTIzYTE3Mzk0ZDNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIzYmIwNGRlZjUxNDIzNDhjZDU5Y2FhNDRkY2I3YjM5YWRjZjVlMmJjOGM3YWQ3ODA4ZWRhZGJmNTIxZWEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U2M2YyZDU1OGFiZDUxZmJhMmIyMTA5MTYxMzI3YzdkNzJlOTg2NzM1ZjkxODA2YzgzNjA1NDBkZTIyYzNlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlMGQ2YzY2MDNlOGRhMDAzY2UxYzdhMzVkMzAxMmY3YjdhMjhiYWMyZjYwODBhMTgwMjI4MzMwOGIwZThjNiJ9"
         },
         {
           "resource": "repo://src/components/multiStepForm/FormValidation.tsx#L7-L105",
           "version": "repo-lines-v1:sha256:a94e2a2126317108951646acd5c9579829b287829bbfe2c01b4e1d7dcb983eaa:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0N2QwNjFjZjYzYmFiYmY1N2YwMDI5MmUzMmVmMGQ2NGVlZjExMGRmODY0NTA2MDExNDhmOWNlMjBlMTFkN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YWRjYjc1Yjk1NDY0OGQyYzgyMTI2YjYwMGViZTE2NWMzMDkxMzMwNDhmNzdiMmQxMjg4ODg0NjlkNmMyZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L198-L206",
-          "version": "repo-lines-v1:sha256:a643be54808d30d1efe16fd67934a67f092f721ec20728ee3b1f9d3eae8cb21c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM2OTRmNTU1YWRhMzRlMzJkMjdhODE0NjljN2ViZmE5OGZhNDMwNjJjOTg0ZTY5MWU1YTZlMmVhZmY5NjhkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZlZGQwODc5YjhjMjM5YzVlYWJmM2Y0OWJlOTA4NjU2MmIzYTRmNDZhMTY3NDRlODY5ZTZmMjJmODZjNDc4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk4YzVhZGEwODhlYTQ2MWNmY2NkNGUzMGMzMDAwZmIyMDFmMDBlNWNmNDk3N2NiZjI4YTUxODI4MmFlNjVhYiJ9"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L160-L167",
+          "version": "repo-lines-v1:sha256:fc7f4f2ebeec1b2002b2af80be3901ec74de5be66ecf13fdfcf83b5240142641:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVlM2IxMTFhOGViMTA4OTRmOTg3NTBhMjM2M2I4YzBjMjViNWYxMTFiOGJiYjJhZDdjNWYzNTkzYTM1NjZlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM5MDY4ZWFhOTJjYWM3Nzc3NDc4YjIwNjkyMmQzMTg1YmEyNzlkYWNkZTFlZDk5NjQ1ZjEzMjUyMmU2NTQwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhhZjQxZWRlMzZiYTg2YTliMjQxYTRhNzgwNzAxZDAxNjBlMmE1MjI0ODAzODczYmU1Y2FhNjMzZjg1MmY3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAyZDU0MmNlM2MzOWEwM2E0MjAxZmFiZTdlYTU1M2VmYzZmY2M0MmQ5YjMyMzg1MmQxN2VjNzllNmRjMzFjOCJ9"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L52-L77",
-          "version": "repo-lines-v1:sha256:cf4b80ac9c91b53fbaa1399f5c6663283d359ebe7d48be42c9886d2c1144935b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWFmZWQzNDBjN2Q3MDFjYzRhNmRlN2Y3ZTI4ZGQ5M2U3OWE1MGY3NjRjMmFjZWQ1MTgwYzc1NmE2YzVjYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZTkyYmJjZDYxYTgxNDBiNTU4YmQ1MjdjOTU2MzgyNzM1YWI0NmI0NDVhZThhOTQxYTA0ODI4YzU4NjUyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2YjYyN2I5YTBkNDNjOTFkZWJhMjgyZDhlNjEyOTIyNzBiN2VmOTI4MDYzMmZmMTU2ZmM0MmFjNWI1NDY5YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MGU5NDg3N2E5NzhmZjA5NGEyYzljNWE0ZmY1OTIwM2U2NjlhNWEwZTM5N2QzZDY2ZmY5NTZmZTM3MTgzZjIifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L206-L212",
+          "version": "repo-lines-v1:sha256:50e900e9d47ee2d452da803eedc46ab4a5b528857367b12ddff0aaf0ad2e8094:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ5ZTBjN2IwNjE4ZTliODljOGNlYjFmMWRkZWIxMDA3ODkwZjlhMjRmNTY1MmNhMzZhZDg4OTVkYTJmZThlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzAzZTJhYTdjNWExZTc3ZmE0YjUxNTQ1OTExYjUxNDhiZjg4YjYxNzM0ZWMyNjkyYTdmM2M5ODkzMzYxZjdkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQ2NGNiY2VkMzdiOTc1MTMxY2U0MDRiM2Y0MDA2MGFiYzMyMGU1ZWIzYTA4NzExODNmYTY0MzdlZGFiYWY4MCJ9"
         },
         {
-          "resource": "repo://src/components/multiStepForm/stepProgressBar/Stepper.tsx#L15-L41",
-          "version": "repo-lines-v1:sha256:a15ebfd34c4eace0b2ed27fb78d191b1d5bf4f3e4fa3ba9a16c9deff0750ca75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZmFkODg2OTY2NTcyNjI4NDBmMzZhYWFiNjFiNzJhMWE3ZTY1YWYwNjRmZTI5Mjk5M2YzNDBjNGZkNTRiMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5MjFjYzY4ODA0MDQ5Y2NmNjg4Njg5ZWQyYzIxNjI5YzM1NjZlYzY1OTg4ZDVjMzc3MmZmNjg1YTUwNjE3OWIifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L45-L83",
+          "version": "repo-lines-v1:sha256:c417460f5487971e3dc3cf81fb98c84f526ca5c7ca1f90e1c5a7dd46ef285bec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMjI0NzI0OGZkMzU1YWU2NWEwNmIzZDA4ZWQ2YzFlZGIwOGQyNWQwMjViYmFkZDJkNzgzODkyOGYyODYwMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNTZjMDE0ZGZiNWUyNTJmYjU4Y2U1ZWUxZjFjYWQyOGFlNTBjNjk4OGEzZTRmMWU3MjVjZGVmZjAzYWQ0OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmN2M4ZjBiY2IxOTMxNTQ1M2YwZTU2MTdmNTQwMTYwNGY0ZTZmNDNmMmRmOGY2MTI0YzZhNjc3MmRjNmQwNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2ZDYxNGZmMjZhNTM3YTNjYjYzNTY5NDIzY2ZhMzIxOTg5YWU3NGY4MjliZDMzN2JjNjZlOGIzN2RmM2QxY2QifQ"
+        },
+        {
+          "resource": "repo://src/components/multiStepForm/stepProgressBar/Stepper.tsx#L1-L41",
+          "version": "repo-lines-v1:sha256:d921bb546cc15951d81623d76660516cae150bbdbdf2fdf69a36acc031565281:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZDZkNTAzODRlYTliZjQzNzFjNDUyOWI0OGYzNjY0ZTM5MWJkN2U0YzZmMDkxNGUzMjgxMTg3M2I2MDQxYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5MjFjYzY4ODA0MDQ5Y2NmNjg4Njg5ZWQyYzIxNjI5YzM1NjZlYzY1OTg4ZDVjMzc3MmZmNjg1YTUwNjE3OWIifQ"
         }
       ]
     },
@@ -68,23 +72,19 @@
       "evidence": [
         {
           "resource": "repo://src/components/LoadingErrorModal.tsx#L12-L42",
-          "version": "repo-lines-v1:sha256:252220c769b79d2aaa8a310a05f87d20cc62e33f19fb3a35a304c3f34b9bc03f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NGEyODFhZDllY2NhMjU5OGQ3YjJmMDZhOWU4MDBkYjhlNTM4NWU2OWNkZGI1ODVlMThjNzBiMGNiYjUzYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlM2UxNzQwMDAzNTc2Zjg1ZThmOTI2MjY0ZWRlZjllNjU2ZWI5ZmZiYjBhYTUzNDBkNDk2NTA5NTMwYTMxOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMTE1ZWViNDI3ZDRmMDYyMDBiMzdlMDM0OWY3ODA0ZjE2YWY1N2VjNTEwZDc2NDM0NzUxMDliYTkxZjQxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZTk0YjU1NDgwNDRhNDdmYjc0Nzg4MThiMTUzZDA2ZmMyZjkxNWRlNTk0OGUyNzE4Y2IyYTQyNTkyNjg0MzMifQ"
+          "version": "repo-lines-v1:sha256:f17f1dd717045853167ab9b8192b9b9b8550ddd53b8de32c986d51e755f30cbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NGEyODFhZDllY2NhMjU5OGQ3YjJmMDZhOWU4MDBkYjhlNTM4NWU2OWNkZGI1ODVlMThjNzBiMGNiYjUzYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlM2UxNzQwMDAzNTc2Zjg1ZThmOTI2MjY0ZWRlZjllNjU2ZWI5ZmZiYjBhYTUzNDBkNDk2NTA5NTMwYTMxOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMTE1ZWViNDI3ZDRmMDYyMDBiMzdlMDM0OWY3ODA0ZjE2YWY1N2VjNTEwZDc2NDM0NzUxMDliYTkxZjQxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZTk0YjU1NDgwNDRhNDdmYjc0Nzg4MThiMTUzZDA2ZmMyZjkxNWRlNTk0OGUyNzE4Y2IyYTQyNTkyNjg0MzMifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L123-L148",
-          "version": "repo-lines-v1:sha256:38a48ae5be010ac317997b84a9b177577e7218ad63b83559cf75bf842823889a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZDhkMzNiMmY2MmVkOTE4NGVjNDYyYTg2MGFiMzE4YTlkMmY2ZWU4MTUzMGZmMTkwZGIyNmNlZjcxMWJiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNjY5OGRmYzQ0YTEwODY0OGVhMDEyNTIzMGNiMjQ3M2U2ZmI5N2ZlZWU3MTQyNmUzYTUyZjIwNDYyMDhkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMzlkZjQ0MzBlOGVkNjNkMjU5NDU1YWFmNmE5YTNiNjQwMmNhYzU4NjE5N2VjZjZjMDZiMjBmYzkzZjUyOGEifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L123-L149",
+          "version": "repo-lines-v1:sha256:daf36d23f854d75bcb72f484863ea18116fef7d58ee42518c3d39eceaccd5517:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZDhkMzNiMmY2MmVkOTE4NGVjNDYyYTg2MGFiMzE4YTlkMmY2ZWU4MTUzMGZmMTkwZGIyNmNlZjcxMWJiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhY2YyMTk0MzIxZmY4Y2ZhOGJjMjE5ZDdlYzY0NjJmNzc5MDA4Y2FkNzg1OTJhYTM4ODc4OWFiZjgyZjJjNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNjY5OGRmYzQ0YTEwODY0OGVhMDEyNTIzMGNiMjQ3M2U2ZmI5N2ZlZWU3MTQyNmUzYTUyZjIwNDYyMDhkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmM2ZjYWU3NmU1OTkwMTU4YTAxOWM5MzlmMjc5MDQ3NmZiNjBlMmQ2MjdlYzA4ZWJmMDkwYmQ5ODAxNjdhOTcifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L153-L167",
-          "version": "repo-lines-v1:sha256:4a1c703118bbf7d889b2ef731fac883b13c51119b67809babf37cd40415afa61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTM5MzNhYjkzNzMzZTJiMDJiMjUxOTc3ZTc1OTI5MDQ0Y2YxZTk5NGJmMWVkNDg5NDE5NzUwMjM4ODYwZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjOTA2OGVhYTkyY2FjNzc3NzQ3OGIyMDY5MjJkMzE4NWJhMjc5ZGFjZGUxZWQ5OTY0NWYxMzI1MjJlNjU0MDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmM2ZjYWU3NmU1OTkwMTU4YTAxOWM5MzlmMjc5MDQ3NmZiNjBlMmQ2MjdlYzA4ZWJmMDkwYmQ5ODAxNjdhOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMmQ1NDJjZTNjMzlhMDNhNDIwMWZhYmU3ZWE1NTNlZmM2ZmNjNDJkOWIzMjM4NTJkMTdlYzc5ZTZkYzMxYzgifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L151-L166",
+          "version": "repo-lines-v1:sha256:afbe1df68d10f967abe92523be849d8752c48d1112225b8489738bb50c095779:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZmIyNTY2MzE2NzRlYWRhNzU3N2MxYjM2ODg1YmRiMTNkOTI5MzEwZjJkNjIzYzE5YWVjODg5NTY3MjI1YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlM2MzZTMyMTJlM2QwODU3ZDBkZmVlNzQxM2M4NjU1N2RiZDgyYTQyMzEzYjkwN2FlZjFhZGI3ZjQxOWU0YWUifQ"
         },
         {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L210-L218",
-          "version": "repo-lines-v1:sha256:8e8c7c1292ab23e575b7f3c0273c2387a10015e2c9917aeda0f4a929969d3a60:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM5M2ViZjg5MzA2OWNmZjk0OWE2MzQ5MjdmOTk4ZDAwNjE3MTk2YzMxOGVkYzdjYTVlZTQ2YmM0M2YzNDMxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk4YzVhZGEwODhlYTQ2MWNmY2NkNGUzMGMzMDAwZmIyMDFmMDBlNWNmNDk3N2NiZjI4YTUxODI4MmFlNjVhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVmYTYxYzhiZjQwZGQ5ZDAzOTY0MTgzZDI1MmQ4OTQ1OWExODY5ODE3YjYwNzEyODBkMzg1ZmU1NmI4MDRiMyJ9"
-        },
-        {
-          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L229-L245",
-          "version": "repo-lines-v1:sha256:fb4b9bcec0d73e8213724de146ee2aba6333abada0920e697784b45c30f60e4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzIxZWM4MmQyZWMwNWJiNWI1ZTJmYzYxNmFmNTg5ODllNjRiOTBjMmYyZjMzZjZhYjk3N2E2ODM4ZWY4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2YxNmViOTBjNjk3NzBiMzNmYWZhNWJlNGVlMzM1NDBkZWRkY2MwN2EyMDIzY2E5OTQ5YjlhYWRmMzRkNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNWNhYjhkN2ZmOWRkNzhmODdkMjEyMjM5NDBiZWZlZjJmYmYyYTBmZGZiMjIwYTc3ZDAwMjRhZDA2NmY2M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNTg2NjVhOGUwMWU1YjU4NzFlYTIzNzhkNTVkNDMzZWFjNTdkNDYyYWQ2YmYyNTUwODk3MzkwMzM5ZDkyNDQifQ"
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L229-L264",
+          "version": "repo-lines-v1:sha256:d374447fe2d1d0daf97fa5442d4f8e5a43e7b63c9b1921fcb1bee27fee0e0aab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzIxZWM4MmQyZWMwNWJiNWI1ZTJmYzYxNmFmNTg5ODllNjRiOTBjMmYyZjMzZjZhYjk3N2E2ODM4ZWY4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNWNhYjhkN2ZmOWRkNzhmODdkMjEyMjM5NDBiZWZlZjJmYmYyYTBmZGZiMjIwYTc3ZDAwMjRhZDA2NmY2M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://src/app/load-project/page.tsx#L10-L14",
-          "version": "repo-lines-v1:sha256:8a43fc5ea87324f9ad954accd72987526780f92daac2bb982d1ea405b0b3abc7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMyZWRlNjNjYzhjZTQzNzQ0Mjg1ZjZkNDY3OThkZDBkOGVlZDliN2I2ODMyOWY5OGZmN2RiMmU3MDdkMjAwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVhOGY4MjA2Y2NjNGQ2MjcwN2ZlYjhlNmNlZGIyMzgwY2UxMGU5YjE5NWE3NTIzYjE2OWVjZjcyZWZlMWIxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxNjFmZGVjNGQ2MmNlY2E1NWU3NGExYjc0NDEwNTNkZThlNDljNmVmOGI2ZGVlYjg0Mjk0N2I2YzkwOTkzNiJ9"
+          "version": "repo-lines-v1:sha256:61595d10c0d73bcadffcac9ac8be927559bc2e18cece46b98e8b802efa67da74:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEyZjQ1MGRhZjQ2MDBiODg5OTdjYzBmNjNlNDZkZDNlNWY1NGI4MWVlNWU4MmZjMzc3ZjU1MWRlYTYzOGQ4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVhOGY4MjA2Y2NjNGQ2MjcwN2ZlYjhlNmNlZGIyMzgwY2UxMGU5YjE5NWE3NTIzYjE2OWVjZjcyZWZlMWIxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxNjFmZGVjNGQ2MmNlY2E1NWU3NGExYjc0NDEwNTNkZThlNDljNmVmOGI2ZGVlYjg0Mjk0N2I2YzkwOTkzNiJ9"
         },
         {
           "resource": "repo://src/components/multiStepForm/FormValidation.tsx#L39-L64",
@@ -198,19 +198,19 @@
     },
     {
       "id": "claim_e2ba710c783c4bdeacdad049431796fc",
-      "statement": "NavigationContext owns the leave-project lifecycle: when a currentProjectId is set, handleNavigation opens ConfirmNavigationModal warning that navigating away deletes the project's browser data; confirming sequentially deletes the OPFS project directory via deleteProjectDirectory, clears the id, aborts the shared AbortController with reason \"User is leaving the page or navigating away.\" and resets it with a fresh controller, and only then routes to the stored path; cancelling closes the modal without cleanup.",
+      "statement": "NavigationContext owns the leave-project lifecycle: when a currentProjectId is set, handleNavigation opens ConfirmNavigationModal, which asks \"Leave Page?\" and warns that navigating away deletes the project's browser data; confirming sequentially deletes the OPFS project directory via deleteProjectDirectory, clears the id, aborts the shared AbortController with reason \"User is leaving the page or navigating away.\" and resets it with a fresh controller, and only then routes to the stored path; cancelling (button, overlay click, or Escape) closes the modal without cleanup.",
       "evidence": [
         {
-          "resource": "repo://src/components/ConfirmNavigationModal.tsx#L19-L39",
-          "version": "repo-lines-v1:sha256:756d3986b791a4bbdf606a8364894ba59500592e9c73e0f6811254495179d738:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZDUxZTk1YjZhMTFmYzhmYmQ2OTdkOTViNWVjZmYwM2EzNzYyNWNmZWE2NjY4ODc0Zjg3MjVmZTc4OWE2YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OGEyNzI2NWU1MzE0YWU3YWM3YTljM2Q1NjVmZmI1MmEyOWZmYjllOGE0MTllODI0ODIyNjljZmZkM2MxMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMGMwN2RhM2E0YWJiNmUwZjdkZDlmN2QyYjA4YTc1YzFjZDJlZWY1YmE0OTE0YWIzYjhiMmNkMmRiMDVjZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMzhlNTJkOTE3MmZiMzJmMjQxMGZjZDM4MzcyODIwODZkNmNhYzcxNDI0YjM3MjFjM2EzODVlODBhYTI0NGIifQ"
+          "resource": "repo://src/components/ConfirmNavigationModal.tsx#L10-L46",
+          "version": "repo-lines-v1:sha256:2c54e34f02bf0793c2b7b56a03acfc2936dd3e0d3970b793c93b9d3919216330:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlOTZjNzk3NWRmYzBlNWM5ZDY3ZGVmOTBjZDAyYTlkMmE3Y2ZmMTI2MmNmNzhlNGVkZTg4MDYzZmYwZWY2NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/contexts/NavigationContext.tsx#L25-L56",
           "version": "repo-lines-v1:sha256:83c15586b6bf40c9f31e902c6ce29b2829e4d492f92b5ce0c0109c11c2f2b48c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2OTcyNjEzMTljNTA3NmI1NzhmZDhhMjViZDk1ZDcxN2ViYWYwNjc2Y2VhMDYyMzcyMWY3M2M4ZjNlZDdkYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDhhNTYyODc5NWZlNTU3MTgxMWM1OTZiZGJhYTk2YmI2NDBkZDNkOGNhZTJmZWQyMjk3OGQ3ZjYzZWYxNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjM2EwY2ZlNGNjNDE5YzIzN2IxMDQ1OWNlNzU0ZDQ5YzYwMjZhYTE2NTJiNDhjZmIxMzQxOTRlNzI5MjViOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1OGQzNDFkNGI2MjVmMmIxZjUyYTMwZTM5NTExNTNjMGQxMTc5NTM3OTZhZmNlOTIyZmU2NDgzZTY0ZTcxMTUifQ"
         },
         {
-          "resource": "repo://src/util/ClientFileStorage.tsx#L123-L133",
-          "version": "repo-lines-v1:sha256:9dd7027f265403864fa4f0f1b91a1e00183fc989158a13fd7d9b394dbc0ab55e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YjJiNTJlODM5MDQ5MjA5MGE3NDA4NGY5NmRlMDI1NmMzYWIzZThlOTM1NWY5M2UxZTc2YWRjZWQ0MzNmZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+          "resource": "repo://src/util/ClientFileStorage.tsx#L121-L132",
+          "version": "repo-lines-v1:sha256:6ab61c0de3f2bd59127be5214fa405f020d0f1c86cdb221a54000d8c4f7513d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOTMzNmQ4YTVlMjM1MDcxYTkxZWI5Y2MwOTkwNjc3YjNjZGZkOGU2NGQ1YTY2NjVhMWJhMzczMGNhMDVjY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZTZiYzA1MzRmMDE0ZTcyOWVhZDc2MWZlOWI3YTY2NjMzZmIxMTA3MjBmMjk3MjNjOTM4MThhNmNhY2FjYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
         }
       ]
     },
@@ -246,7 +246,7 @@
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L133-L176",
-          "version": "repo-lines-v1:sha256:361c02f84e63bc48ce801bddae7b653cce7193c754559ae2d123d840aea9ec58:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMGZmMDBjMmQ3MTNmMmZjZjc1Yzg4NjI4OThiZDBhMzU2ODFkODIyMzhkOWQyOTFjYjcwODE4Y2VkM2I3ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMDc1MmJjZjg3MWRkZjJhMWQ5ZDhhMWY3NDUxZjM3ZDYwNTM5YzI0ZmU4YjMxNjAzZDM5NTdkY2VjNGQyMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZjllMDk3ZDRmOWYyZmIzODQ1YTI0ZjEyNmY0OWUyMTczODVmMDNiNjhhNGI5NzVhY2YzODdkMDI4YjA1YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiMzlhMDk3ZmQ5MjJmODc1M2Q3ZjdlMzdlZmUwNjU2ZjVhYjUzM2RlNTg2YWRlZjA1MzE4YzEwNTk4MzI0NGMifQ"
+          "version": "repo-lines-v1:sha256:4f810dfe91b8857362db9d9074e99c3ea20aca8455cb971da6ba48bae6740ccb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMGZmMDBjMmQ3MTNmMmZjZjc1Yzg4NjI4OThiZDBhMzU2ODFkODIyMzhkOWQyOTFjYjcwODE4Y2VkM2I3ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMDc1MmJjZjg3MWRkZjJhMWQ5ZDhhMWY3NDUxZjM3ZDYwNTM5YzI0ZmU4YjMxNjAzZDM5NTdkY2VjNGQyMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZjllMDk3ZDRmOWYyZmIzODQ1YTI0ZjEyNmY0OWUyMTczODVmMDNiNjhhNGI5NzVhY2YzODdkMDI4YjA1YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiMzlhMDk3ZmQ5MjJmODc1M2Q3ZjdlMzdlZmUwNjU2ZjVhYjUzM2RlNTg2YWRlZjA1MzE4YzEwNTk4MzI0NGMifQ"
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L16-L21",
@@ -254,7 +254,7 @@
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L23-L46",
-          "version": "repo-lines-v1:sha256:9f6a7904ad0ec3a94df7f2d7d7c4fbdf638413b4b4204bd72ec9cf09bff01250:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZWRmNDVmMjZjYmU4NmI5OTUwNDRlYWYzMGJiZWM5MjU5MzI0NGVkMDc0ZWI2MTI5YTRlNDE3OGM0ODc4ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNDE0MzY3NjZiMmY4YzRmZDcwNzZlOWE3YmUyZmIzYzI0NTcyODIyOGJjYjlkYzNhNzZmNTFhNWE0MGMxZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNWMyNDRjZTU3OWU2ZTE0N2U4ZTJmNTk5YTE3OTAyZjkzNmU5ZmVhZGJkYTRiZjNkMmNjYWQ1YmNjOGRmZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxZjY2MDg0NDMxNWI1ZTQ3YmU4NWE4NzlhODBiNThkZmM1ZGZhMGNlNWNjNWQzNWE1YmQzZDJmY2RmZWI5ZjIifQ"
+          "version": "repo-lines-v1:sha256:52d5d383f631fefed37e1afa1640e328e1a7fd73b78bca29707ec078c28165b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZWRmNDVmMjZjYmU4NmI5OTUwNDRlYWYzMGJiZWM5MjU5MzI0NGVkMDc0ZWI2MTI5YTRlNDE3OGM0ODc4ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNDE0MzY3NjZiMmY4YzRmZDcwNzZlOWE3YmUyZmIzYzI0NTcyODIyOGJjYjlkYzNhNzZmNTFhNWE0MGMxZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNWMyNDRjZTU3OWU2ZTE0N2U4ZTJmNTk5YTE3OTAyZjkzNmU5ZmVhZGJkYTRiZjNkMmNjYWQ1YmNjOGRmZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxZjY2MDg0NDMxNWI1ZTQ3YmU4NWE4NzlhODBiNThkZmM1ZGZhMGNlNWNjNWQzNWE1YmQzZDJmY2RmZWI5ZjIifQ"
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L73-L83",
@@ -282,7 +282,7 @@
       "evidence": [
         {
           "resource": "repo://src/app/load-project/page.tsx#L10-L14",
-          "version": "repo-lines-v1:sha256:8a43fc5ea87324f9ad954accd72987526780f92daac2bb982d1ea405b0b3abc7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMyZWRlNjNjYzhjZTQzNzQ0Mjg1ZjZkNDY3OThkZDBkOGVlZDliN2I2ODMyOWY5OGZmN2RiMmU3MDdkMjAwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVhOGY4MjA2Y2NjNGQ2MjcwN2ZlYjhlNmNlZGIyMzgwY2UxMGU5YjE5NWE3NTIzYjE2OWVjZjcyZWZlMWIxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxNjFmZGVjNGQ2MmNlY2E1NWU3NGExYjc0NDEwNTNkZThlNDljNmVmOGI2ZGVlYjg0Mjk0N2I2YzkwOTkzNiJ9"
+          "version": "repo-lines-v1:sha256:61595d10c0d73bcadffcac9ac8be927559bc2e18cece46b98e8b802efa67da74:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEyZjQ1MGRhZjQ2MDBiODg5OTdjYzBmNjNlNDZkZDNlNWY1NGI4MWVlNWU4MmZjMzc3ZjU1MWRlYTYzOGQ4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYyMTVmZDAzY2ZjMmJlZWJmODA0YTE3YWM1ZTk0Nzk1MWY3Y2QyZGMwNTYwNTIyNDk5YzYwNmZkYmNkNzE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVhOGY4MjA2Y2NjNGQ2MjcwN2ZlYjhlNmNlZGIyMzgwY2UxMGU5YjE5NWE3NTIzYjE2OWVjZjcyZWZlMWIxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxNjFmZGVjNGQ2MmNlY2E1NWU3NGExYjc0NDEwNTNkZThlNDljNmVmOGI2ZGVlYjg0Mjk0N2I2YzkwOTkzNiJ9"
         },
         {
           "resource": "repo://src/components/multiStepForm/steps/fileUploadStep/FileUploadStep.tsx#L23-L43",
@@ -365,10 +365,50 @@
           "version": "repo-lines-v1:sha256:bbb1c944cab6276bdcc2494db66d461f89f0bc34081c7278c4e024a2342886be:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyMDFiMjQ0YmZmMTViMmQyYTM4NTExNmM0ZTY4YWZmYjk2Yjk1MWJjODdhMWJhYmI4N2JkNDFjOWYwMjkzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA3ODQwYjhhZjAwNWY0ODJkNDk2YTM1ZTUyMzYwYTUxNTJkNTZmZWQ2NDk2MWU1ZjBiZWFjNTZmODRlNmE1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA1NmExOGZiNzA5OTE0N2M3OTNkYmU4ODdhZGI5ZTdmMTM3MDFiMDQ2MmNjOWI2MTJkNzBhNTFlNTgzYmM3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkzZDlmNGM3YTIzZDViMTk1YWRjNTQ0MWJiMTY5ODU2M2FlMDE1NjI0MzczMjA2YTg1M2QyNmFiNzA4OWMzZSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_aa19353224bb476f9726297250e81c2d",
+      "statement": "The /view-provided/[id] viewer awaits loadProjectMetaData outside the try block that feeds its 'Failed to load data' banner, and loadProjectMetaData itself throws when the OPFS project directory does not exist — so a project that was never persisted (load-project's silent storage failure) fails to load without any user-visible error, while parse and file-load failures inside the guarded block do surface in the banner.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/view-provided/%5Bid%5D/page.tsx#L116-L123",
+          "version": "repo-lines-v1:sha256:60395d61a63f88e8fd4c227cea9f2f50728f768c029b3e49fb3304e23e04e1e2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA1N2JjM2VmMzZkZDZjMDBjMzgwM2UxMTY4MDAxMmQ4OWNhNTk0ZjdkYWZiODYwMjIwMWNlZmZhMjNmNDU5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM1MmZmOTgzNjE2OTQ1ZTA5YWI1MmM2ZGM1YmMzODU2ZmIyYTY5N2JlNWJjMDI4ZWI3MWYyYjNlMmVmYzM4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZmY2VhNTViYTQ0MGZkNDU2OTI5NzkzYmI2NTFlOTE5YTQyN2EwYTkyMTI5NTU3OTJhNWY1ZmYzYmZjM2IyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjliMGJkYWUzNjhmNjNkZGEwMzU3MmRjMjM1M2RjZDdkNzBmN2IxZGY5ZTIxYTY2NGYxOWIyYzEzODA0OGRmZCJ9"
+        },
+        {
+          "resource": "repo://src/app/view-provided/%5Bid%5D/page.tsx#L77-L102",
+          "version": "repo-lines-v1:sha256:88fe189baa2d9946941b513772e0698f11833f0fcf2e7cbbf2e9c216681c14b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMTBkODc1YTIxNTU4NmI1OThjMzU0NjY2NzUzNzQ2Y2U5YzM3NmM2ZjFhYzY0NzVkYTY0N2Q2MTYwNjI5ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YTQ0ZmRjYTNmMTI4NDBjNDdhM2RkMjhhYTJjZGYwZmYwYTBmMzczNmM1OTQxNzUyNGFlYzhhMjc0NWVmYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhZGYyZTcyN2ZkNmU0YzQ3ZmRiZmJiMTc0N2NjODc0ODNjZmYwZjMxZjc0YmZmYTBhNDFhYTIxOTA0MmY2NDgifQ"
+        },
+        {
+          "resource": "repo://src/util/ClientFileStorage.tsx#L97-L111",
+          "version": "repo-lines-v1:sha256:6239f7457088d6cdc27e495f2a00335636a9943614ca87fe8f0bbda3ebbde327:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZWEzZWQxMjlhNzVmZmYyMmY5ZTE1ODFmZTQ5NDY1OTY5N2Q2MTgyMTk3MDZiZjJiZmQyOTg2YzFlNzQ0YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjZjFiMTdmMTNiOTJlYjhlNGUzY2FhYjdmNGMxYzZhYzUwNDhkZGU3ZGYyYzQwNTVmYjlhZmMzMzBhZThhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMmI5ZDVlZDM2YjQ5MDJmZDU4Y2Q1ODcyMDBjNzJiMTM3MTc4ZmFkYmIzM2Q4OTVhY2QzZjA4ZGE2NDg4NGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57f97d6d3ddc4f8f9fec60d907b44572",
+      "statement": "Both form redirects agree on the result-view parameter contract: the wizard's inconsistenciesParam maps the separate-run outcome to \"failed\" (inconsistencyError), \"false\" (no run requested), \"true\" (same request id as the trace-link run, SWATTR), or the separate run's id, and load-project redirects without the parameter; /view/[id] decodes the value back into none/same/failed/separate via toInconsistencySource, treating \"true\" or a value equal to the trace-link request id as the same run.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/view/%5Bid%5D/page.tsx#L75-L91",
+          "version": "repo-lines-v1:sha256:a483d72a659300c99c9657f923149dbe43f7a779862a59b069b955646628adb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYWExNDU3OGUxZGRjZmZiNTUxMWFiN2NjNjRhMGM5ZDQyYWUxMTc4YmFlYWUzNTg1N2IzNjVjZjhhZWE0N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MTFiMjQ2MDYyODQ2ZjE2Y2M3NzZlNjU0YjU4N2JiYzlmZmQyZGIxYTViOGUzNWQzZDQ1YmY3YWQ2NTMzODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxNDFhMjZiOWUxODIyMzNlNTMwY2M3MzJjZGI5NmE4Y2NkN2VmM2VhZmNlMzNhMDZkZjBjOGI5Yjk1MzNiOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNGVlYzA5MGQxOGI2MTNlYjYxYzlmOGZlZWU4NWY1YTExZjViNDg0YjYwMjQ0NTEwMGNiODVhNzE1Nzk1M2QifQ"
+        },
+        {
+          "resource": "repo://src/components/multiStepForm/MultiStepFormLoadProject.tsx#L22-L33",
+          "version": "repo-lines-v1:sha256:23c7ad825505f04120b8a084d4eee72a545b41373b47743a48d12723e7165c2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYWU1NTU4NTQwZjAxYzE5Zjk5OTI4M2UyMmZhMDJjYTRjODQ5MmU5ZjMxNzA4M2IxMTgwYjVhZWEzYWZjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYWI1NmFjMGE4NjliZjgwOWVlZTFiZGRjZTM4OGFmMDc3YzlmYjM2NzI1MjFkYzdmYzk1ZTIwOWExMTc3Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMjcyODdlNjZkZGZlOTQ0NGIzMzQ5MTlmYjFiOTg4NmZkZmU2NDUyMmRjMmNkY2UzOTE1N2JiOGM3MmUwOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNGI4MDllMDA3M2M0ZWU4ZmQ5YWQxMjFmYTliNWNlZjc5YmUzN2FhNzEzMWJiM2U4ZTJkMjM5NmI2ZTA4YjUifQ"
+        },
+        {
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L13-L20",
+          "version": "repo-lines-v1:sha256:f80861f448755927e672299a2237fb735b6edf9b8571c4f24bc90dac1d2e22bf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA0MjYyYmNiZjg1NjFmYTgwNTNjNDQ2YTAwNDBlZmRmNmE5NjRlYTljMmNiNmE2YjY1YzdhZTU5MTM4OTcxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY1MjE4NTZlZjRjNjQ0MTI1NzMxNDVhN2JhZGZmYjg2ODkyZmMzN2YyY2I0ZDJlNjRiN2RmYThmMGU5MmM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE2NGNiM2NlMWE2Y2M3MmRjYzk0NGNhNDA5N2YyMzUxYTg0MGExYWI0ZTMyMDc3NTliZGYyMWExNzZmN2MxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk0MjAzM2YwYzNjMWViODMwNzBmOWFlNGZkZGU4ZmUzOTgyMWMyNjRiY2ExZWFiMzVlZmJiOTk5NmE0Y2Q5YyJ9"
+        },
+        {
+          "resource": "repo://src/components/multiStepForm/MultiStepFormNewProject.tsx#L96-L115",
+          "version": "repo-lines-v1:sha256:14b14925a1aeb323739ec880b866435953f7a6bf8cd2440c9226e6d2022da858:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWFkYjhlZTFjYjRmYjc2NmM0Y2ZlYmVmY2VhYzY2YTI5OTYxODE1MmEzNGQzZTllMzU0ODIyNTZlNTlhMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDE0OTEwODY3YjIyOGYwZTNhMGM4MTBmZjU5Y2NiMDUxMWExZWMyZGU3YWI2NjQzMDE2ZDcxNTVjOGRjYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYjZlODM1YjIzNGUwNmZlMmIwM2U4MzRjODA3NmYwYjg1ZmJiZGY3MmY1NWRlNjYwZmZkNTE5NzhjYmRjNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzN2U3NGE3NDZmM2U0ZmE5OGQ3Y2I5OGRiMDdkMzBiZmY2NWNlZjY3NmYxN2FiMWVhNDkzYWM0ODQ5MDY4MTQifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-16T15:06:02.471Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T14:30:10.188Z"
   }
 }

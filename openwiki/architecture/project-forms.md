@@ -4,8 +4,8 @@ title: "Project forms and wizard"
 description: "The multiStepForm subsystem: the four-step new-project wizard and the single-step load-project form, the Step contract, FormValidation rules, file-type preselection, the three-source Configuration step, and the error modal family."
 tags: [forms, wizard, validation, file-upload, configuration, error-handling]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-16T15:06:02.471Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
   - id: openwiki-source-0d5b307dc3c3ba953f2497f6
     resource: repo://src/app/load-project/page.tsx
@@ -57,7 +57,7 @@ sources:
     resource: repo://src/contexts/ProjectUploadContext.tsx
   - id: openwiki-source-23142502da3ac732ed7c0575
     resource: repo://src/util/ArdocoApi.tsx
-generated: { by: "openwiki/0.9.0", at: "2026-11-16T15:06:02.471Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # Project forms and wizard
@@ -164,8 +164,8 @@ The **Find Inconsistencies** checkbox (`InconsistencyCheckbox`) is disabled unle
 
 `ConfigurationStep` lets the user run with the backend's default configuration or supply their own. The chosen source is local `ConfigurationMethod` state with three values: `DEFAULT`, `FILE_UPLOAD`, and `MANUAL_INPUT`.
 
-- **Source selector.** `ConfigurationSourceSelector` offers two buttons. "Use Default Configuration" switches to `DEFAULT` and immediately invokes the reset handler; "Customize Configuration" switches to `FILE_UPLOAD` and also renders active while `MANUAL_INPUT` is selected, treating both as customizing. While customizing, `CustomizationTabs` shows the Upload File / Manual Input tab pair.
-- **Default source.** An effect seeds `formData.traceLinkConfiguration` from `originalTraceLinkConfiguration` whenever the current configuration is unset while the default source is active. **Reset to Default** restores `originalTraceLinkConfiguration` and clears the uploaded-file state.
+- **Source selector.** `ConfigurationSourceSelector` offers two buttons. "Use Default Configuration" switches to `DEFAULT` and immediately invokes the reset handler; "Customize Configuration" switches to `FILE_UPLOAD` and also renders active while `MANUAL_INPUT` is selected, treating both as customizing. While customizing, `CustomizationTabs` shows the Upload File / Manual Input tab pair, the active tab highlighted with the `text-accent` token.
+- **Default source.** An effect seeds `formData.traceLinkConfiguration` from `originalTraceLinkConfiguration` whenever the current configuration is unset while the default source is active. **Reset to Default** restores `originalTraceLinkConfiguration` and also clears the selected configuration file and any parse error, so a stale upload cannot survive a reset.
 - **Upload source.** `FileUploadSection` reuses `DragAndDrop` in single-file mode. The selected file is read as text with `FileReader`; a successful `JSON.parse` replaces `formData.traceLinkConfiguration` wholesale, while a parse or read failure sets a `fileParseError` that the section displays, leaving the previously loaded configuration untouched. On success the section hints that the manual-input tab can now be used to edit the imported values.
 - **Manual input source.** `ManualInputSection` renders one `TextInput` per configuration key (labels are title-cased, with `::` separators spaced out); each edit merges that single key back into `traceLinkConfiguration`. A download button exports the current configuration as `ardoco_configuration.json` (pretty-printed JSON, served via `DownloadFileComponent`'s blob download), and **Reset to Default** restores the backend baseline.
 - **Loading and error states.** While the context's configuration fetch is in flight the step renders `LoadingState`; if `configurationError` is set it renders `ErrorState` with the error message and a retry hint. In both states the source UI is not shown at all.
@@ -187,7 +187,7 @@ flowchart TD
 
 ## Step 4 — Summary
 
-`SummaryStep` is read-only. It lists the project name, the selected trace-link type (or a none marker), the inconsistencies flag as enabled/disabled, the uploaded files with their types, and a collapsible configuration preview. The preview shows only the first three configuration entries; empty values are surfaced with an explicit default/empty marker, and when more entries exist a See More / See Less toggle expands and collapses the list. Key labels are title-cased for display.
+`SummaryStep` is read-only. It lists the project name, the selected trace-link type (or a none marker), the inconsistencies flag as enabled/disabled, the uploaded files with their types, and a collapsible configuration preview. The preview shows only the first three configuration entries; empty values are surfaced with an explicit default/empty marker, and when more entries exist a See More / See Less toggle expands and collapses the list. Key labels are formatted for display: `::` separators become a `›` breadcrumb, words are title-cased, and a standalone `url` is normalized to uppercase.
 
 ## Submission, storage, and the error modals
 
@@ -201,7 +201,7 @@ Success redirects to `/view/{encodedRequestId}?type={traceLinkType}&inconsistenc
 The two failure branches use different modals:
 
 - **API failure** opens `LoadingErrorModal` (`src/components/LoadingErrorModal.tsx`), an overlay-click-immune dialog with two actions. **Retry** merely closes the modal — the user stays on the Summary step and can press Calculate again. **View Files Only** closes the modal and takes a purely local escape hatch: it generates a fresh `uuidv4` storage id, stores **all** uploaded files plus metadata under it (no second API call is made), and routes to `/view-provided/{storageId}` so the artifacts remain inspectable without a backend result. A storage failure on this path opens `ErrorModalFileUpload` instead of redirecting. The same modal component is reused by the `/view/[id]` polling page.
-- **Storage failure** (after a successful API call) opens `ErrorModalFileUpload`, defined alongside the wizard component: a single-Okay dialog that only dismisses itself. The user remains on the Summary step and can retry the submission manually.
+- **Storage failure** (after a successful API call) opens `ErrorModalFileUpload`, defined alongside the wizard component: a single-Okay dialog that only dismisses itself. The user remains on the Summary step and can retry the submission manually. Both dialogs share the token-styled dialog vocabulary — `bg-surface` panels with `border-line` borders, a `text-danger` heading, and `bg-accent` primary buttons — so error presentation needs no per-page styling.
 
 ## The load-project form
 

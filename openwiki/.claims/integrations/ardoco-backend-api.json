@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:edc4aa8ba46fe0e18abec1dae50a4cc831503ea46fb6633f9aebbc4ade45cde9",
+  "pageVersion": "sha256:3661b9ecfc158ecc15db4db019ccb68cf8ceb0576eca0364094f22e9d2a701f8",
   "claims": [
     {
       "id": "claim_32d02b5a747643218024ccbbbd1ad102",
@@ -27,12 +27,12 @@
       "statement": "ApiAddressContext is the single owner of the target ARDoCo backend address: it is mounted around the whole application in the root layout, and exposes the address through useSyncExternalStore over localStorage — getSnapshot returns localStorage.getItem('apiAddress') || 'https://rest.ardoco.de' (DEFAULT_API) on the client and getServerSnapshot returns null during server render/hydration, so NavBar shows 'Connected API: loading' until the client snapshot is available; a module-level listener set plus the window storage event drive re-reads, so all consumers read the same stored value without a copied React state.",
       "evidence": [
         {
-          "resource": "repo://src/app/layout.tsx#L33-L41",
+          "resource": "repo://src/app/layout.tsx#L32-L40",
           "version": "repo-lines-v1:sha256:1bafe7e367f4d65db84cc6d8ab037826b470dbdb6b0ab2ed085aac09701c1756:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUwMGQ0YzdhNzM0MmM4NWZhMTdlYmM0MTE2ZTEyZTlmZmZmZWViYjY3MmViNGJjMGYzNjE1YzJkZGRmZDg1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5MjU5ZTdkMjM0MjUxYWUxMjg5ZDdlZTI2NmE4ZjI3NTA2MDM5MTZjYmIwY2IwMDRmMzYxMDE4NGI4YTgyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhiZjM2Mzk5ZDA1NmFkNmY2ZDUxYjNlOTNjZTlhODMzZmJhNmVhMWQzMWIxMTk1MTQyOTc0Yjc2MWFiN2ZlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk0YWE5YmRjZjg4YzAzZDJjOWY2MmUxYTNiOGJhNDRhZTQ3YTFkYjg5MTcxNWZjMmNlNTRiN2JiNTQ2ZjZkYiJ9"
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L51-L59",
-          "version": "repo-lines-v1:sha256:e0a92c8411b85589d07a032f20aeacaa02dfb3f9d899a88b0ffb189ad507772d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkzNjFjNjIzMjAyZWI2YjdlN2VlNjRlNGUwYWJhMTIzYTc3OThjYzBiYmQ0YWMwZjY3ODUzY2IwMDVhYjhjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJmNjBlOTJiMGQ0YjllZjljYzk1ZWMxNTE5ZmU4MjgwYWNmZTJlYTNiNzNjZTAzZDk0NWQ1MDc4ODcwMzRmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGI4YjVhZTQxM2VkY2RkYTAwZjNlYThlMjc5ZGQwNWUwNmVmYTI3NzQzYjc1MTE0ZWJmNDBlZmEwZDg1M2MxZiJ9"
+          "version": "repo-lines-v1:sha256:7907106e6d09da9df4286e424494b9ac0e3efb9ee947f093bc53157f62436f79:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc4MGM0NGVlYTVkNjNkZWJlNmViZjYxZTgxM2UyODM2ZTZkNmM1MDFiZWE3Njg5YTcyMTkyYWNiZGI2YWJjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJmNjBlOTJiMGQ0YjllZjljYzk1ZWMxNTE5ZmU4MjgwYWNmZTJlYTNiNzNjZTAzZDk0NWQ1MDc4ODcwMzRmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGI4YjVhZTQxM2VkY2RkYTAwZjNlYThlMjc5ZGQwNWUwNmVmYTI3NzQzYjc1MTE0ZWJmNDBlZmEwZDg1M2MxZiJ9"
         },
         {
           "resource": "repo://src/contexts/ApiAddressContext.tsx#L5-L37",
@@ -64,7 +64,7 @@
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L105-L110",
-          "version": "repo-lines-v1:sha256:82817e8c579c3ec9b90b04f2dfff9dfd58445a07970feec9e7baa86777001ae6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4NjY2NzEzZDY4OGQwNmFmOTBiMDY2NzZhYTdhYzA2NmE1ZDM5YzhiYWVjZjg1NDdmNDg1OGJjNDBjODFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5NWUxM2IyMzlkZjk0MDJjMzVlMjNmZTE0MWRiM2Q4MDZkM2I3ZGQ5NzMxZWI3N2Y1ODc5ZjVjMDVmYWVkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ3OTM0OTM3OGU2MmUwOGQzYTgzMTY0OWFmNzk3NDYxZmQ3NGVjOTA2ZWRmOTIyNDNiZjdkMzM3YTE4MmM5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY1ODI5ZjMxMjRkZDE4MGVmN2MwNWQwYzhhYjBkMWJkODMyODdjYmNkNjE2NGU0ODQ4ODAxNzE3MTJmNmNiNyJ9"
+          "version": "repo-lines-v1:sha256:f1378ba4d0d933d2b60637610685bb4f24a17b4ae5b4a4c1f3f0857a37bd5aa2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4NjY2NzEzZDY4OGQwNmFmOTBiMDY2NzZhYTdhYzA2NmE1ZDM5YzhiYWVjZjg1NDdmNDg1OGJjNDBjODFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5NWUxM2IyMzlkZjk0MDJjMzVlMjNmZTE0MWRiM2Q4MDZkM2I3ZGQ5NzMxZWI3N2Y1ODc5ZjVjMDVmYWVkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ3OTM0OTM3OGU2MmUwOGQzYTgzMTY0OWFmNzk3NDYxZmQ3NGVjOTA2ZWRmOTIyNDNiZjdkMzM3YTE4MmM5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY1ODI5ZjMxMjRkZDE4MGVmN2MwNWQwYzhhYjBkMWJkODMyODdjYmNkNjE2NGU0ODQ4ODAxNzE3MTJmNmNiNyJ9"
         },
         {
           "resource": "repo://src/components/NavBar.tsx#L155-L162",
@@ -320,7 +320,7 @@
         },
         {
           "resource": "repo://src/app/view-provided/%5Bid%5D/page.tsx#L135-L145",
-          "version": "repo-lines-v1:sha256:32a48dc5cc24eb672d557180d122875f44c3b091686a70df3fd44629a8717f77:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZDkyNGIzZDhhMjQ5MmYyMmMzNDI4ODQxYWIzMDg5OTVkZTI3NDg2ZDQ0MWNmYmE1YjE1ZWZjMmNhODk4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYTEyYjQwZGQ5OGE4ZjJhMDAwZTc3MGI1YWQ1N2I1Y2UyZWI0OTNhNTZiNDI0MzExNTRiYTM1OGIwOTg0ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZTk1OTM2OGVjYjIwOWUyNjljYTk4Mzc0M2NiMzM5NGJlNjlmNDM2NDgxMmI1NDIyNzhlYmQyMWIyMWFjMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NmE5ZTU0ODg3ZjMwMDk3MjAzMmJiNWM1ZGEzNjg3MjFlMzkyNDNkOTA3NzY0NDM5MWM1ZTliZTgwMzRhNGYifQ"
+          "version": "repo-lines-v1:sha256:73ee3fd22e89567309b73e14fcb0452f08a6a655a7ccd8b0a2254724d17e29f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZDkyNGIzZDhhMjQ5MmYyMmMzNDI4ODQxYWIzMDg5OTVkZTI3NDg2ZDQ0MWNmYmE1YjE1ZWZjMmNhODk4ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYTEyYjQwZGQ5OGE4ZjJhMDAwZTc3MGI1YWQ1N2I1Y2UyZWI0OTNhNTZiNDI0MzExNTRiYTM1OGIwOTg0ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZTk1OTM2OGVjYjIwOWUyNjljYTk4Mzc0M2NiMzM5NGJlNjlmNDM2NDgxMmI1NDIyNzhlYmQyMWIyMWFjMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NmE5ZTU0ODg3ZjMwMDk3MjAzMmJiNWM1ZGEzNjg3MjFlMzkyNDNkOTA3NzY0NDM5MWM1ZTliZTgwMzRhNGYifQ"
         },
         {
           "resource": "repo://src/app/view/%5Bid%5D/page.tsx#L186-L191",
@@ -331,10 +331,58 @@
           "version": "repo-lines-v1:sha256:e51142ef619f974d1650df76fa0f2f50cbbeb564d53c7a7e4418441126477b30:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMmI1NDIwMDRkODcyYzg0MWY2NzFjMmZiYzlhNzliMDk0ZTlhZDIzOWZlZTYxMDBlMjE5OGM1YmU5ODA5NzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ODc4MWYxNmYwNWQ5NGU1ZTYyOTVhNmM1NDMzMzliMTU2N2U3Y2ZhODVkYjg5MjQ3M2I3NjQ1Mjc3NTkyNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NWU1MjY4NWI0MzIwYmZjMTkwY2I4ODcxMWYwZjU2NjJhOWM4YTJhZGI0YmU4ZTJhYTk4YzZmZjRmN2RjODUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_851026f826c143dca88bb726c1866c17",
+      "statement": "The frontend's /api/* surface consists of exactly four components: ApiAddressContext fetches GET /api/health, ProjectUploadContext fetches GET /api/configuration, fetchArdocoApi posts to /api/{pipeline}/start (endpoint built from the pipeline's api_name) and to the /api/find-inconsistencies/start constant, and pollForResult fetches /api/get-result/{id}; no other component issues backend requests — /view-provided in particular reads only locally stored OPFS files — so all backend traffic flows through the proxy middleware.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/view/%5Bid%5D/page.tsx#L44-L49",
+          "version": "repo-lines-v1:sha256:5eef6bc3b93293fd989bd33e3648d3aedf783b6f95f78d26b445d2e8be355e7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyZDhlMzBmMTkyMzYzYmE2OTNhYmY5NzA0M2QzMzI2NTkzMWJlYmY3NjQxY2JlOWE2NWRhNTRiMjFkNWM4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGViM2U5M2RkZDc0YmNkYWE0OWY0NmIzMzk5ZjU3MjZlZjI1ZDg2ZDRiNGMzY2E1NDRlY2I4M2EyZWQzMzE0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM1Yzc0MDdkMjBmMmQ0MWQ3NDZlOWRjOTBkY2EwMWZhYTZmYWQ5NzJmNmY1ZWExMGY2ODU2MzQ2MDJlMGI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJmM2ZlZWRjZGYwNWZmNThiMmQyYzRmYjFkNDY5NGI5ZGZjMTBiMTE5OWU2MTk0YmQ3NzgwNDE5MjRkMjcxYiJ9"
+        },
+        {
+          "resource": "repo://src/contexts/ApiAddressContext.tsx#L43-L49",
+          "version": "repo-lines-v1:sha256:91e18c97e3afe2848531c2332e8a8ee06e7deab18610d4d089d6646b98a7d1f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg3OGEwN2Y1ZTcwYWEyNTU1NmVhMDBhZWRmZWE0ZGY5ZWY5OWVlODZkMjc0Mjc1ZTAzYjdlOTdiNGZjYWQ0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg0ODA0ZTUxNTVhYjc1MWM3M2QzY2VhODEwY2Q1ZWM3ZmMzZDgzZjFjZTFiMGRiNmY0ZTczZmI1ZTM4NmMxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE3MTc1YjFkNmI3MzYwNTM4YjRlY2IxOGMzODNlNjBjNTNjNTRlYTU3ZDQ3ZmFhZjBkYWI1YWJlMTY2NmU1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmJlZGNlYjczOThlMGFkZDlmN2IxNDk1ZGZlMjA2NjA4MTkzYzM3MjdmOTE4ZjZkYWFkMjM0Njk3NWUzMjg0ZSJ9"
+        },
+        {
+          "resource": "repo://src/contexts/ProjectUploadContext.tsx#L65-L71",
+          "version": "repo-lines-v1:sha256:88c57582cb6860b06ac6742f76979e088e247405c7b278f692c623386fc9f1d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyNTM3YmQzOTJkMDE3OTMxZGU5ZDUyNGFiNGQxZDViNzhhNzVhZTY4YzBkOWU5NGQ1ODY0MDZmOGM1ODYwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5OWU3YzQ5NzEzYzMzNzY2NzcxMjkxZGJjY2MzNzY0YzQ5OTU3ZTk3ZTQ2ODI3ZTc4MjEzOWIzYWJmOTk0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmMDNlYjY5OTMwNWFlNDNmOGUxNjAxNTlhNGY5NDk2ZTAwNjEyNTFlNGY0MGIwMDI1Y2ZjMjA5ZmUwMDA3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc4NGQxZGY1MGU3OGViZTQ1YTc5ZWMyYmMzNWNkNDc5YjhlNmY2MDEwZDgzMWU3ZTUxMjAzZmMxOTNhNTI5NiJ9"
+        },
+        {
+          "resource": "repo://src/util/ArdocoApi.tsx#L143-L145",
+          "version": "repo-lines-v1:sha256:0fa906a42b3d5a32947ebd63e24ab84933e990dbd6a90587db94fc3fe55cc2c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZThlZmNkODUyOTY4N2M2NWU2Yjk0YTVlZDYyMTYwYmYyMzgxOTBlOWE5OGYwOWExYTcxZDE2NzJmMTJkYmM1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWEwNGI1ODYzZmNiMTUzNTYyOTYwMGRmZWM0MzQ4ZGMxMzM0NGU4MGViNjRlNmQ2Yzg3MzUwN2Q1ODUzNGU3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODMwMTFlYTc3Y2JmNDdkYTFhMzE1OTM4NWQ5MDVkNmE1NmYyMjllNzNmNTQ5NTVhY2Q0ODdhY2NmOGM1OTZiMyJ9"
+        },
+        {
+          "resource": "repo://src/util/ArdocoApi.tsx#L31-L36",
+          "version": "repo-lines-v1:sha256:ddc4a255fbaf34d261c609342f0560d0585e195e38c2c5445989863f9cd129eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJkYzg0M2UzYTUxMzI5ZDZmZjEzZDNkYWY3Yjk2ODY4Njg3MTRkMTYyMjc2OTMyZTIzOGZiYTMwNWJjYjgzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDc3MmM0OGE5Yzc1ZDdlNTY3Nzg3Yzc2YzFlNDQ1OGRiYWQzMjU4NDgxN2UzMDVmOWE2MGFjYTc1NDE1YTE1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_68dbc4f187354ba099b916bcc608afb8",
+      "statement": "test/test-sadsam-json.json is a standalone SAD_SAM sample payload whose shape differs from the runtime contract the result page consumes: it carries requestId, status, message, traceLinkType and the traceLinks array at the top level with entries of {sentenceNumber, modelElementUid, confidence}, whereas PollResponse expects trace links under result.traceLinks and the parser reads RawTraceLink fields (modelElementId/modelElementName/codeElementId/codeElementName, no confidence); it is referenced by no source file and serves as illustrative material for the parse path — fed verbatim as a get-result mock it would leave result.traceLinks undefined, which parses to an empty list rather than failing.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/view/%5Bid%5D/page.tsx#L21-L30",
+          "version": "repo-lines-v1:sha256:77594dc1ad1f5fa10b151d01eb69732450c74298d60e843b3669f95a55c06e15:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlOWQxMmJmODRjYTUyYWM0MDA5ODg0NmE3OTQwNWUyN2E0MzFmZjRmNjVkZWRhYTAxODlmZTMyMmU0ZjQ5MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjOGQ0NmEwMThiOTc4M2M0ZjkxNGY1YTRlOTU4ZTMzYWRmYTIyM2NhNDNjOTJjNzZhZmEyYzBiNTVkMDQzMmUifQ"
+        },
+        {
+          "resource": "repo://src/components/traceLinksResultViewer/views/tracelinks/parser/TraceLinkParser.tsx#L17-L19",
+          "version": "repo-lines-v1:sha256:dd50a69f425e95091d668923c4fa76a2069dd136d2f66e056ba52f034816ff46:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZjg3YTQ3MzE2YzcwOGM1NTAyMDk4ZTlhZjZjNDQ1MzRlYjgwYmVhZGNmNjA2MzAyOGVmY2E4NTkzN2FiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU3Nzg1YzU5YjM2YjNhZDNmZmIzYmYyZmQ4MTI4YjQxNmMzN2NhMmE5YmRhYTVhOTM2YzdiMDYzNWE0MTY5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ2MTExZmM4NGI1ZTgwZDRiNjU4NWQzMmU0ZjE3NDNjOTQwMWY4MjhiMDZmZDlmMGEwNDUxYTBmYTU5ZTIwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGUwODhkOWZiZWRjOGFiYzI4MGVmZGY0NjMxYWQ1MWMyODU2YTY4MzZmY2U0NzMwZGYzZTBhYWYyMWJkMjQzZSJ9"
+        },
+        {
+          "resource": "repo://src/components/traceLinksResultViewer/views/tracelinks/parser/TraceLinkParser.tsx#L7-L13",
+          "version": "repo-lines-v1:sha256:03b706c362ba803ccafab47d373a84830ade076c2c9ae8379aaaef8d927be53d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM0M2Y5NGRlNGFiMTZiZTgyMDgzOTljMmMxYjAxMWZkNjRlM2FmNTczOGNjOTVlYTFjMWNhZGNhOTgwMGE1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZlYTc1YjhiZjU2Nzg4YzlkNzBkMjQzNzU1ZmY5ZmE1N2YwMTAzZTJiZjQzYTlmYTg1OGY0ZDNhNTJiNjQzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ2MTExZmM4NGI1ZTgwZDRiNjU4NWQzMmU0ZjE3NDNjOTQwMWY4MjhiMDZmZDlmMGEwNDUxYTBmYTU5ZTIwNSJ9"
+        },
+        {
+          "resource": "repo://test/test-sadsam-json.json#L1-L14",
+          "version": "repo-lines-v1:sha256:c1b268b897460fbb3560fefe0f37172b48f17414d16ba2e452f5ab79cdd9f597:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMGVkZGVkZGMxYTc1NDMzNzRmNDYxMDRiNmZmMmY5NDFjNTJiNTY1OGIxODE5ZGI0ZTU0M2U0ZmRhNTIwZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTAwOGNhZTg5ZjhmMWQyYWI3ZWM2ZDU4YzI1YzljMWI4MmYzODQ2OWI1ZTQ3ODM2NGNjNzZmN2ZhMmY2ZGIifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-16T15:06:02.471Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T14:30:10.188Z"
   }
 }

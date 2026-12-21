@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:76124e6cc48cf621c289c3c3ed2b041f4aa2744513e8ac1364d50b59c1ad321f",
+  "pageVersion": "sha256:bd39552db9146323a9361ff20b89611212bf08215d87f6b97029f8cdc1de8ca7",
   "claims": [
     {
       "id": "claim_2e61c383fa4f41918f1232fdda2ffc94",
@@ -131,8 +131,8 @@
       "statement": "The toast auto-hides 2 seconds after the latest trigger via setTimeout (re-arming the timer on each new message), and each new message restarts the animate-blink animation by removing the class, forcing a reflow with void el.offsetWidth, and re-adding it inside requestAnimationFrame; the keyframes in globals.css are a 0.01 s opacity flash.",
       "evidence": [
         {
-          "resource": "repo://src/app/globals.css#L93-L101",
-          "version": "repo-lines-v1:sha256:60ebfb896b7ed71449a48ba52fd976f394ba9f0e303a84c648e4f6f7db978520:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODczMjc3NWVlZTc3MDAxOGRiN2Q3OWQwMzVhMDE2MzAxNWEwMTZkZTE3ZWJiZjg4ODQ5MDJlYzZkMWQ5ZmNmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA2MTQyNjQ1YmMzN2IwMjZlZTZkZWE1YjY0MDYxNWVjNjk4MjlhMTU0NjRiZTZiNTUyMzM2ZDE3NTRjNWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2IwMmZhNjBhZTc3ODdhZmU4YjI4MzRlNmIzNmE2ZjAwZWQ3ZGNkNDk4YTczMTFjNjc3ZDM2N2VjNWY4NzJiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YxODIwYWU3YmFhMzM1ZTNkMzY0MGEzODVmYjVlOTgyOWFiMDE3MDE2YWRhYWVlMTQzMzU2NGVjMzY2ZGFiNSJ9"
+          "resource": "repo://src/app/globals.css#L155-L164",
+          "version": "repo-lines-v1:sha256:7c88c63ec05e3ee3ada913213e7f06ce2c82325f4faf03915504791d1f1c3b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YTJiYWVjNzAxYjg3YTZjNTRkMTM5ZmVkNWI1YmYwMDYyOWFkMGM0ZmNlNGY5ODg4OTcxMDdhZjVmMWMzMGMifQ"
         },
         {
           "resource": "repo://src/components/traceLinksResultViewer/SearchResultMessage.tsx#L96-L120",
@@ -154,11 +154,11 @@
         },
         {
           "resource": "repo://src/components/traceLinksResultViewer/views/documentation/viewer/SentenceView.tsx#L48-L51",
-          "version": "repo-lines-v1:sha256:c4a27d0bd24b444bbe90b0542646d68b5c31ce07a3c0a652458855bf775795a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgzMTc5YWE4YjQ4NDZlMzJlNjI0NWM4Y2YzNzUxMTI1NGRhYjQ2ZTI3MmNmYWExZjMyM2VjOTAxNzdlZjczMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUwMTAwYzljYTVjZmQ5Yjg4MWVjMzE0MDg5NjQ2MGRhZTI3NmRmOGE4ODAxZmRiYTQ2ZjQ4NGFlZDhhYjNmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZkMGJlYTk3NmM0ODFjNTNmZGI2ZTIyMDRjNTUwMTdmNDZhYTBiMWFlODI2ZjljNTJkZDQyY2E2M2IwNmE4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM4M2IxZTA1NzAyNWRiMzQxYTcyMmRjNGViMGU1NzYxMDczZDAzZDQzMTBlMzE1ZTM3MGMwM2IyMmYwMWFmMyJ9"
+          "version": "repo-lines-v1:sha256:c4a27d0bd24b444bbe90b0542646d68b5c31ce07a3c0a652458855bf775795a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgzMTc5YWE4YjQ4NDZlMzJlNjI0NWM4Y2YzNzUxMTI1NGRhYjQ2ZTI3MmNmYWExZjMyM2VjOTAxNzdlZjczMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUwMTAwYzljYTVjZmQ5Yjg4MWVjMzE0MDg5NjQ2MGRhZTI3NmRmOGE4ODAxZmRiYTQ2ZjQ4NGFlZDhhYjNmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZkMGJlYTk3NmM0ODFjNTNmZGI2ZTIyMDRjNTUwMTdmNDZhYTBiMWFlODI2ZjljNTJkZDQyY2E2M2IwNmE4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UxMTJlOWJjMjIxNzQ3NWU0YjVhNjA1M2IwNTI1NTRiOTViOTg4NTU5YjA4Mzc3ZDUwNTA0NzUxZDE5Zjc2YiJ9"
         },
         {
-          "resource": "repo://src/components/traceLinksResultViewer/views/inconsistencies/viewer/InconsistencyItemDisplay.tsx#L39-L42",
-          "version": "repo-lines-v1:sha256:138404a1021c7b240981c2582ad45777eec105af84f8229f15ecc6f75cb0ed7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFjYWUyMzI1YTVlODE0MmI0MDZiZDcyMjA0NmU0ZGJlMDM4NWYzYzE2Mjg0MGU0N2VkNjYxNjllMWVjNmYxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU5ZGU2ZTVmMWY5NTNjNTNkMTE3MWQxYmJlNjdkMTBhMWM4Njc3ODY5OGIyYjUyOTQ3MTc5YmNiYWUyY2MyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQzYWEzMmRlNjY5NDlkMzA1Y2VmNWZhMzQ1OGU2ODg5NTkwYzQxM2VjOWMwYWFiMGNjNWI4ZjExNmU4NzhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA3YWRiMjZhY2I2Y2QyNGFiNWNiZjg4MzA4ODhjNTYzODc1YjM4M2IzYzNhYjFlMDI0NTgwNGQzZmY0ZjViMyJ9"
+          "resource": "repo://src/components/traceLinksResultViewer/views/inconsistencies/viewer/InconsistencyItemDisplay.tsx#L34-L41",
+          "version": "repo-lines-v1:sha256:40320f9bd39a96cd57b4297325579948360cfcabf51c5740cfd940eed546da63:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ0NGEzMWQ4ZWM3ZTg4Zjg1NTcxNTI2YmYyN2M5NTg4MjBkZmZkMjlmNjg1MjFkMGMwNWI3NzA1YTFmMThiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg2ODAzMWIyNTA5NmFjZjM0YWEwNjBkNTg5NTM0NGFjYWNmZDUzMjIwNjI3MTA3Y2M2NzgzY2RmNjk0NGI0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgxZTE3OGM2OTQ4NTllNjUwYWNjY2JlYzc1OTVlMjgyNzg5NDRkMjFkNDhmOWQxZDlhNmMyNjgxZGE5ODJlYSJ9"
         },
         {
           "resource": "repo://src/components/traceLinksResultViewer/views/tracelinks/viewer/TraceLinkItem.tsx#L43-L46",
@@ -197,12 +197,12 @@
       "statement": "When both engines highlight the same item, SentenceView renders a horizontal gradient from the trace-link color to the inconsistency color, and UMLComponentNode fills its rect with a matching left-to-right gradient plus a 3 px origin stroke; a sentence that is the origin but matched neither engine still gets a neutral highlight-source border.",
       "evidence": [
         {
-          "resource": "repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLComponentNode.tsx#L97-L137",
-          "version": "repo-lines-v1:sha256:ab80ab0999b5e16c494336fa68f1b178a51bc6e2def0b90bfd07a8a5506344a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MjE0MGRhNGYxNjIxZjdkMTJlYzJhZDA4OTJkMjg2YmRlYmRlMGUzNjBlNjk2MDYxMjk3N2ZkZmM5OTA5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNDE0MzY3NjZiMmY4YzRmZDcwNzZlOWE3YmUyZmIzYzI0NTcyODIyOGJjYjlkYzNhNzZmNTFhNWE0MGMxZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0Y2I2NTJiMDMwYjdhOTNmOTgzMTVmMWNlMzJlMTAxNjQ3OTM1NjhmMTkwZjZiMDRiZmQyNTgzYjY5YmE3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwZTgyODllYmVmMDBmY2NlMDkyMDIwYTBhYmZkZDk5Nzc1NDRiNWY1ZWU1NDI5ZjI4ZDI0ZmY4MGUzNWRhNDcifQ"
+          "resource": "repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLComponentNode.tsx#L97-L136",
+          "version": "repo-lines-v1:sha256:b57ecb5946a3c8810c039a0664b0ec572e6050849f4196906db45b6be05efaa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MjE0MGRhNGYxNjIxZjdkMTJlYzJhZDA4OTJkMjg2YmRlYmRlMGUzNjBlNjk2MDYxMjk3N2ZkZmM5OTA5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlOGQ2NzI1YWFlNWEzMGY5MDExYzUzODRiN2QzYmEzODM5NjAzZmQ4OTZlNjJhZWU0YWRlOGNiOWJkNWI0M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0Y2I2NTJiMDMwYjdhOTNmOTgzMTVmMWNlMzJlMTAxNjQ3OTM1NjhmMTkwZjZiMDRiZmQyNTgzYjY5YmE3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMGNhNTgyZmVlYjhlM2MzYjY3ZjE1MTNjNWMxMTlhYThiMTc4MThjMzk1MGFiODgyNjA5OWFjZjFiNjM3MjcifQ"
         },
         {
-          "resource": "repo://src/components/traceLinksResultViewer/views/documentation/viewer/SentenceView.tsx#L15-L39",
-          "version": "repo-lines-v1:sha256:6d9665de872d4cf0e3241d2d5a19873a72d7498d0999aa92e9ed8002819085e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODAzNDAyYzQzYzg4ZjdlMzQyZjBkNDgyYWZlNGVjYmMwZWM5YjJlYzRjOGZmMDZhMGFlZGNlYzkwODRlMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhN2U3MDU5MjkzYWU5MTViZDhmMmRjNWY3ZGZkY2E5ODgzMGQ2MWQyMTVjMjY5ZWU3MjE2YzIxYzk1NjI4OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OTViMzJkMGJiOWE2YzcxNjYxZWM4NTIzMzRjOGIyMTM4MzAxMDYxZmUwMjcyOTA3Y2U0MWIzYmM4NTdkZjkifQ"
+          "resource": "repo://src/components/traceLinksResultViewer/views/documentation/viewer/SentenceView.tsx#L14-L40",
+          "version": "repo-lines-v1:sha256:78b7c4b4217d639edf0c324eacbc13785e80d3d316dee62a4741913dcd76c055:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5MWM3MjViN2Y0MDk2ZGNiY2M3NTE2MjhlZDY1ODMwZGQ1NjljYmUwOTQwNmFmYzJlOWY5MjY2NDVjOGFmZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWI3NTZiYzBhMDg1NDY2MDUxNDI3YjBiN2YyNmVkNGZiZjhmYzkwYzFiMDI3NmY3N2U2MDg2MTQ4ZmNlZjQifQ"
         }
       ]
     },
@@ -259,8 +259,8 @@
           "version": "repo-lines-v1:sha256:ce2a274c72b08f7d87ed7b5109e46e9c4ba1eab28f329587e46a4872a1b6ef1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZGEzOTg5MjQ2NjUwY2U2NTEzYjNmZGE2NWY3ZTY3Nzg5MmJiZWI3MTgwYmRiOTljZTVmYjJmMTMyZjIzNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTU4YTUwOGI3NTQwNTNlOTFiY2RlMTA0YzliNGZlYmZiZGIzM2Q4NmYyMTNhYmFjYTJiMzQ2OGE5NWIxNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYzEyZWEwYWNiNzY2NWY5NjQ1MzQ3Yzg4NzdhYjdjMTIxM2JhNmZhMjZiYzJhNTk5NmQwNWZkMjI5NWJmZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MGMyY2YwMDgzMGRlZjUzNjhkZjk2YjZlNGI0ZjM2ZjcyNTFlZjUyMDQ3MGE4MDE2YzdkZWMxYjBlMmM2M2IifQ"
         },
         {
-          "resource": "repo://src/components/traceLinksResultViewer/ResultDisplay.tsx#L22-L48",
-          "version": "repo-lines-v1:sha256:ed5b57969096c61d3f71f8c400aa9f4d4ad0addba27c9517dcf7591526173592:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDJiODQ2YWNjZGFjYjQzNmNhMzMwYThkMTUyYWQ3NDBmOWFjN2U3MzNmNGViMjg1YzkzNWM2YTQyY2E0MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNDE0MzY3NjZiMmY4YzRmZDcwNzZlOWE3YmUyZmIzYzI0NTcyODIyOGJjYjlkYzNhNzZmNTFhNWE0MGMxZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1MGRhZDZkYzBjNDM2NWFlOWI4OGEwNzFiM2Q1ODdiMjk0MDI4MmFhOTcyOGIyNzAzOTc3ZjAzOTZmMmM2NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5OThjMTk5OGY2ZjUyNmJjMzFkOTZjYTY5ZTA0MDk3NzYzZjFhNGFjNzEzMWY5YzNhYWYyMTFmZTUzYmMyYTQifQ"
+          "resource": "repo://src/components/traceLinksResultViewer/ResultDisplay.tsx#L19-L55",
+          "version": "repo-lines-v1:sha256:b821a702d09c68549768432b01c5fcfb348bfb4029c87d575e634caa5c2a924f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MGE4NmFkOTY5YTNiYjg5ZmQ1YjM1YzRkYzc2Nzc5NjY5MTc1OWY5MThkZjZhNDUyY2E4OWYxOGY2NThmNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmQxOGExMGE2OTEzZDc4ZGIwNWFiYTkyNDM5NzZjNjM2NWViNGI5ZjNjYWZhZWM0ZDFlN2FmODg4NmM5NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -299,10 +299,42 @@
           "version": "repo-lines-v1:sha256:a3e96a5a3c941e2756534fcaf209ddd606b9fa520d995c038f5ef5680f524e70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTkxY2RmY2ExMDhiMTcxMDBjNjVlNGZkODU2OTBhMGYwN2Q4MTU0ODVkOWU1NGY1Y2VlMzEyYmM1N2IwOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkN2Y2NmE1YzJmNTE3YWQ2MWU4Zjg4OWM3ZGRjNTY0NTY1NTIxMTBlNGQxZTYxZmNlODk4YmI2MDE5MDVjNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMTY1ZjFiY2ZiOTNkNTE5NzJlOWIxNWJmMTY4MGRmZjdhZjQ5OWY4MDRlYjc1NTM1M2I0MDBkZTU3NzQzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3OTFjYTRmYjZiZDA3ODRhZWNmZDY1ZDkzODA0NTIzOGJkOGZiMWQ2YjEyMjJmZDI0NzU2NTRlYWJmYTU0NDkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_2610ddedc47e455b89938f0a26bebb59",
+      "statement": "The highlight palette is defined once in globals.css as the token family --color-highlight-tracelink (#26324a), --color-highlight-tracelink-text (#8fb0ea), --color-highlight-inconsistency (#3a2f1f), --color-highlight-inconsistency-text (#d9a35b), --color-highlight-none (var(--color-surface)), and --color-highlight-source (var(--color-ink-muted)), where the plain variants are opaque fills for rows and nodes and the -text variants are strong tones for text, outlines, edges and small marks; Tailwind v4 derives the bg-highlight-*/text-highlight-*-text/border-*/shadow-* utility families from these tokens, and the two neutral origin utilities (.border-highlight-source 2 px solid, .shadow-highlight-source zero-spread shadow) are declared explicitly.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/globals.css#L165-L172",
+          "version": "repo-lines-v1:sha256:aa7a10572f0ecce9fd507c4f663becbb5e8dba753cb3825e96169d861ed0ec44:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MzNjRiZjc2N2MyZDI5ODlmYTM0NTdiNzJkYjU3NDkwZDUyNWY2MDk2MmI2YjUyYmI2YzVkMTQzZmY3ZTViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/app/globals.css#L40-L52",
+          "version": "repo-lines-v1:sha256:d03e503da994f3e0cc71c754741b4f8d7dfd6c25f22b7f0d5a93c04df4884cbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMWJiMGI3ZWRhNmYwMGJmYWQ4MjdiOTY5ZTEwZjUyNzVmOGJhNmM2MTVlMDQ1ZDQ3ZDM1MTAxYmJhODk1MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMjg0MjZmNTM1NzEwZDcxNmFiMzA4YmU1NDg1ZWEwZjUwY2I1ODU4NjhmOWJjZjQ0YTdiMzIwNzFhOGYxYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YjFiOWI5MWEwOTE4Y2JjZGQxMzY4Mjc5YWQ4YTE5MDEwMzFkM2MxYzgwZDZmMzNiNTYwMTA5ZDk4ZThhZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYTQzZDIxMTk5M2EwMzQyNWQ4MmFiZjRmZGMwOTFiMGQyNDAyM2VhNWQxYTdkMjQ5OGMxMjM2NjU3Mjc1NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1894a129eb9b4d9084897659b2ede667",
+      "statement": "Only interface-bearing UML elements are clickable: the virtual merged edge and the uml:InterfaceRealization lollipop have onClick handlers that call highlightElement(edge.usedInterface.id, ARCHITECTURE_MODEL) plus highlightInconsistencyWithModelId, while the uml:Usage lollipop has no click handler (hover/tooltip only) and the general non-interface edge branch renders without any onClick; because the lollipop-written ARCHITECTURE_MODEL origin marker carries the interface id and component rectangles compare their own component.id, a lollipop click highlights no architecture element anywhere (only its trace-link matches).",
+      "evidence": [
+        {
+          "resource": "repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLComponentNode.tsx#L128-L136",
+          "version": "repo-lines-v1:sha256:a852a70dbe4013c28c28dd8899cf7622c5fa2179e22ccd1f807e7b67dfc164a0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ3YTc5MjdjMzlkMmJmODJjOGJiNzBhZGVhMjZiODhlNjEzODYwZDkyYzJjM2M1NTg4NGRmNTAzMjQ0MTNmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU4ZDY3MjVhYWU1YTMwZjkwMTFjNTM4NGI3ZDNiYTM4Mzk2MDNmZDg5NmU2MmFlZTRhZGU4Y2I5YmQ1YjQzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZkY2M0OTRhYjI4NjU1NGVhY2I3ZmJhODZkZjNmZmI4MjYwMDFhYzZjYzU1ZWVkMjU0ZGQ5YzBjMDhmZDM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMwY2E1ODJmZWViOGUzYzNiNjdmMTUxM2M1YzExOWFhOGIxNzgxOGMzOTUwYWI4ODI2MDk5YWNmMWI2MzcyNyJ9"
+        },
+        {
+          "resource": "repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLEdge.tsx#L140-L146",
+          "version": "repo-lines-v1:sha256:cbc789faa2ea10310dea73805c9feee17713a32ec5fbb415f0244f2109b29448:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdkYmVjMTUyNzk4MzM5OWUyYWJlYmQ0MzU1MTgzY2Y0M2Q3M2IyY2Q5Y2MyMDdmMjExZjVjYmI3YmI5NDJjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkZDg0NzIzMGVkZDk1M2E0YjBmZjQwZWE3ZTg4M2I1NTQ0NmE5OTRmZTdhNjZlYTlkZTFkY2Q3MDM5NzdmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThhY2MyNzJjNTExNTE0ZjEwMDJkNTc1ZDAxNDcxM2ZjNmQwOTUxZDk2ZDk5MWEwNDI0OTJhNmY1NWY4NDA1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhiMGU3NjMzODdiNWUxNmU5NjlhMjcyODg5MjA0ZjQ0MDE1ZjgxNTg4NDI5OWU0MGY2YjE4NWYzOGM2ZTI4OCJ9"
+        },
+        {
+          "resource": "repo://src/components/traceLinksResultViewer/views/architectureModel/viewer/UMLEdge.tsx#L267-L274",
+          "version": "repo-lines-v1:sha256:1d7ca1fbfc67ca8155f33753208e82ec8fa73823abf1a6561c21b531c86c0c5e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDc5Y2MyMzA0NDBmZDQxZTgyMjQyMTg2Nzk2OTg1NTlkMjg5M2JkNjdiNDM4MGFmYWI4MTFiMzhhNTVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MzUxMjhkZmFkNDAxZjRiMGY3YjBlYmFmNzJmNjAwMzczMjIwYmE1MjIwODE0MmNkNzk1MzE4YzQ3ZDM5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI2OTZmNGU0OWNjNWIxNmE5OTdkMGE5Zjg5MjI0Njg2NTJmYWU4MWY2YTgyYzY2MmJkMGE2MjNkMTkwMzY4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAyODZiZDk2YzJjZGI0NDZjMzgxZTVjZThiNDY2N2Q1Y2NmY2FiMDQyOTc4NTNlYmViYTRkNjM3ZTk3MDAyNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-11-16T15:06:02.471Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T14:30:10.188Z"
   }
 }

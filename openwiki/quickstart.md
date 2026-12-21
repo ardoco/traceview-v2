@@ -4,8 +4,8 @@ title: "Quickstart"
 description: "Entry point to the ARDoCo TraceView wiki: what the client is, how to install/run/build it, the route map (/ redirects to /new-project), and the task-routing table into the rest of the wiki."
 tags: [quickstart, navigation, traceview]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-11-23T17:35:55.991Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T14:30:10.188Z
 sources:
   - id: openwiki-source-1bc83e59b3e3c64091f68169
     resource: repo://.github/workflows/docker.yml
@@ -25,6 +25,8 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
+  - id: openwiki-source-0bcc48eb44982dd51d08550d
+    resource: repo://src/app/globals.css
   - id: openwiki-source-8d46e58add4326fa55236087
     resource: repo://src/app/layout.tsx
   - id: openwiki-source-0d5b307dc3c3ba953f2497f6
@@ -39,6 +41,8 @@ sources:
     resource: repo://src/app/view/%5Bid%5D/page.tsx
   - id: openwiki-source-9d7a36e3958a5e4c93079ade
     resource: repo://src/components/dataTypes/TraceLinkTypes.tsx
+  - id: openwiki-source-c787bb6d8d81efd9cd51689e
+    resource: repo://src/components/Footer.tsx
   - id: openwiki-source-eeb0a8745afbccaaef2fd631
     resource: repo://src/components/multiStepForm/FormValidation.tsx
   - id: openwiki-source-c7cbbc82631cbb6c1b9eb17f
@@ -65,7 +69,7 @@ sources:
     resource: repo://src/util/ClientFileStorage.tsx
   - id: openwiki-source-b60decb03ea1c257f6cfbbf7
     resource: repo://test/test-sadsam-json.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-23T17:35:55.991Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T14:30:10.188Z" }
 ---
 
 # Quickstart
@@ -83,7 +87,7 @@ ARDoCo TraceView (npm package `traceview2`) is a browser-based, installation-fre
 
 ## Routes and flows
 
-The Next.js App Router serves four user-facing routes; `/` is a three-line redirect — there is no landing page, and product information lives in the NavBar (About/GitHub links) and the footer.
+The Next.js App Router serves four user-facing routes; `/` is a three-line redirect — there is no landing page, and product information lives in the NavBar (About/GitHub links) and the footer, which credits the ARDoCo developers (Modelling for Continuous Software Engineering group, KASTEL, KIT) and links the introduction video; footer links open in new tabs so a running project is not lost.
 
 | Route | Behavior |
 | --- | --- |
@@ -98,7 +102,7 @@ flowchart TD
     Root["/"] -->|"redirect"| NP["/new-project"]
     NP -->|"multipart POST start"| Backend["ARDoCo REST backend"]
     Backend -->|"requestId"| NP
-    NP -->|"redirect"| View["/view/[id]"]
+    NP -->|"router.push with type and inconsistencies params"| View["/view/[id]"]
     View -->|"polls get-result until OK"| Backend
     LP["/load-project"] -->|"uuid storage id"| VP["/view-provided/[id]"]
     NP -->|"backend error View Files Only"| VP
@@ -107,6 +111,13 @@ flowchart TD
 *Route and data-flow map: the create wizard submits to the backend and lands on `/view/[id]`; the load flow and the wizard's View-Files-Only fallback render purely from browser storage.*
 
 The wizard carries the inconsistency outcome to `/view/[id]` in the `inconsistencies` URL parameter (`true` = same run as the trace links, a requestId = separate run, `failed`, `false`); the view page falls back to the request id stored in the project's OPFS metadata when the parameter is absent. See [Workflows](workflows.md) and [ArDoCo backend API](integrations/ardoco-backend-api.md).
+
+## Look and feel
+
+- The app is branded **ARDoCo TraceView** in the root layout metadata and the NavBar logo link; the favicon is `/ardoco-logo.png`.
+- `src/app/globals.css` defines the ARDoCo website design tokens (a dark-only palette: neutral surfaces, one muted teal accent, depth from borders rather than colour or glow) as Tailwind v4 `@theme` variables; every route inherits them because the root layout imports `globals.css`.
+- The root layout loads JetBrains Mono via `next/font/google` (as the `--font-jetbrains-mono` CSS variable); text and headings use the system UI font stack, while code and identifiers use JetBrains Mono.
+- The NavBar shows the connected API address with a pencil edit button that opens `EditApiAddressModal`; it routes New Project/Load Project plus the external About (https://ardoco.de) and GitHub links through the `NavigationContext` guard, on desktop and in the mobile dialog.
 
 ## Wiki page map
 
@@ -124,7 +135,8 @@ The wizard carries the inconsistency outcome to `/view/[id]` in the `inconsisten
 
 ## Best starting points in source
 
-- `src/app/layout.tsx` — app shell: `NavBar` plus the global `ApiAddressProvider`/`NavigationProvider` wrappers every route inherits, and the ardoco.de font pair.
+- `src/app/layout.tsx` — app shell: `NavBar` plus the global `ApiAddressProvider`/`NavigationProvider` wrappers every route inherits, the `JetBrains_Mono` code font, and the metadata branding.
+- `src/app/globals.css` — the design tokens of the ARDoCo website (https://ardoco.de): a dark-only palette with neutral surfaces, one muted teal accent, the trace-link/inconsistency highlight colours, and the system-UI + JetBrains Mono font stack, exposed as Tailwind v4 theme variables.
 - `src/app/page.tsx` — the three-line redirect from `/` to `/new-project`.
 - `src/proxy.ts` — the app-wide `/api/*` rewrite onto the configured ARDoCo backend.
 - `src/util/ArdocoApi.tsx` — request construction and validation for pipeline submissions.
@@ -180,6 +192,7 @@ npm run lint     # eslint --fix (flat config in eslint.config.mjs)
 
 - Traceability pipeline behavior is centralized in `src/util/ArdocoApi.tsx`: the endpoint comes from the trace-link type's lowercased `api_name`, find-inconsistencies runs as a single call restricted to SAD-SAM (SWATTR), and the other pipelines get a separate SAD-SAM inconsistency run. Change request payload rules there first.
 - The result page polls until the backend answers `OK` and treats only `ACCEPTED` as still-running; result-handling changes must preserve that accepted/polling contract in `src/app/view/[id]/page.tsx`, including the separate polling of a standalone inconsistency run.
+- The root layout wraps every route in `ApiAddressProvider` and `NavigationProvider`; pages are wrapped by the layout, not individually — global state and the navigation guard come from `src/app/layout.tsx`.
 - All backend traffic flows through the `X-Target-API` rewrite in `src/proxy.ts`; the repository defines no local API route handlers.
 - File-type and pipeline-combination rules live in `FormValidation` and the `TraceLinkTypes` `checkCondition` predicates, which treat PCM and UML as one logical architecture-model slot — see [Domain model](domain.md).
 - Projects exist only in the browser: confirming navigation away deletes the project's OPFS directory and aborts in-flight requests, so no server-side project cleanup exists to maintain.
